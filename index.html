@@ -217,6 +217,11 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
 .ws-out{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
 .out-bar .lbl{color:var(--muted);font-weight:600;font-size:.95rem}
 .out-bar select{background:var(--panel);border:none;border-radius:6px;padding:5px 8px;font-size:.9rem;max-width:260px}
+.okno{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg2)}
+.karty{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:52px;flex:none}
+.karta{align-self:flex-end;max-width:300px;background:#fff;color:#1b1c1e;border-radius:10px 10px 0 0;padding:9px 18px;font-size:.95rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.karta.pusta{color:#70747a;font-weight:400}
+.karty select{background:var(--panel);border:none;border-radius:6px;padding:5px 8px;font-size:.9rem;max-width:200px}
 .preview-wrap{flex:1;min-height:0;background:#fff;position:relative}
 .preview-wrap iframe{width:100%;height:100%;border:none;background:#fff;display:block}
 .console{flex:1;min-height:0;overflow:auto;margin:0;padding:14px 16px;background:var(--kod);font-family:var(--mono);font-size:var(--fs);line-height:1.5;white-space:pre-wrap;word-break:break-word}
@@ -1047,14 +1052,14 @@ KLASY.push({
   dzialy: [
   { tytul: "HTML – podstawy", lekcje: [
     { tytul: "Pierwsza strona: nagłówki i akapity", typ: "html",
-      opis: "<p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p>",
+      opis: "<p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;title&gt;Moja strona&lt;/title&gt;</code></td><td>tytuł na karcie przeglądarki; widać go nad podglądem</td></tr><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p>",
       zadania: [
         "Wybierz temat strony: grę, film, sport albo zwierzę. Wpisz go w nagłówku <code>&lt;h1&gt;</code>.",
         "W akapicie <code>&lt;p&gt;</code> napisz dwa zdania o tym temacie.",
+        "Zmień tytuł strony w znaczniku <code>&lt;title&gt;</code>. Nowy tytuł ma się pokazać na karcie nad podglądem.",
         "Pod spodem dodaj podtytuł <code>&lt;h2&gt;</code> o treści „Dlaczego to lubię”, a pod nim akapit z jednym zdaniem.",
         "W dowolnym akapicie pogrub jedno słowo, a inne zapisz kursywą.",
         "<b>(wyzwanie)</b> Dodaj poziomą linię, a pod nią trzecią część strony: własny podtytuł i akapit.",
-        "Kliknij <b>Pobierz plik</b>. Ten plik przyda się za tydzień.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -1087,7 +1092,6 @@ KLASY.push({
         "Pod napisem „Moje top 3” zrób listę numerowaną z trzema punktami.",
         "Na końcu strony zrób listę z kropkami, w której są dwa linki. Oba mają się otwierać w nowej karcie.",
         "<b>(wyzwanie)</b> Na samym dole dodaj link „Wróć na górę”, który przewija stronę do nagłówka <code>&lt;h1&gt;</code>.",
-        "Kliknij <b>Pobierz plik</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -1131,7 +1135,6 @@ KLASY.push({
         "Pod napisem „Obrazek, w który można kliknąć” wstaw <code>images/logo.png</code>. Kliknięcie ma otwierać dowolną stronę.",
         "Popsuj nazwę pliku pierwszego obrazka, np. na <code>foto22.jpg</code>. Zobacz, co pokazuje się zamiast niego, i napraw błąd.",
         "<b>(wyzwanie)</b> Na końcu strony zrób galerię: trzy małe obrazki obok siebie. Każdy ma otwierać inną stronę w nowej karcie.",
-        "Pobierz całą stronę razem z obrazkami: <b>Pliki ▾ → Pobierz cały projekt</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -1170,7 +1173,7 @@ KLASY.push({
         { nazwa: "images/logo.png", obraz: "logo" },
       ], },
     { tytul: "Powtórka: HTML – podstawy", typ: "quiz", dodatkowa: true,
-      opis: R`<h3>Ściąga</h3><details class="sciaga"><summary>Pierwsza strona: nagłówki i akapity</summary><p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p></details><details class="sciaga"><summary>Listy i linki</summary><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;ul&gt; ... &lt;/ul&gt;</code></td><td>lista z kropkami</td></tr><tr><td><code>&lt;ol&gt; ... &lt;/ol&gt;</code></td><td>lista z numerami</td></tr><tr><td><code>&lt;li&gt;punkt&lt;/li&gt;</code></td><td>jeden punkt listy, zawsze w środku ul albo ol</td></tr><tr><td><code>&lt;a href="adres"&gt;tekst&lt;/a&gt;</code></td><td>link: w href jest adres, a w środku tekst do kliknięcia</td></tr></table><h3>Przykład</h3><pre>&lt;ol&gt;
+      opis: R`<h3>Ściąga</h3><details class="sciaga"><summary>Pierwsza strona: nagłówki i akapity</summary><p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;title&gt;Moja strona&lt;/title&gt;</code></td><td>tytuł na karcie przeglądarki; widać go nad podglądem</td></tr><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p></details><details class="sciaga"><summary>Listy i linki</summary><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;ul&gt; ... &lt;/ul&gt;</code></td><td>lista z kropkami</td></tr><tr><td><code>&lt;ol&gt; ... &lt;/ol&gt;</code></td><td>lista z numerami</td></tr><tr><td><code>&lt;li&gt;punkt&lt;/li&gt;</code></td><td>jeden punkt listy, zawsze w środku ul albo ol</td></tr><tr><td><code>&lt;a href="adres"&gt;tekst&lt;/a&gt;</code></td><td>link: w href jest adres, a w środku tekst do kliknięcia</td></tr></table><h3>Przykład</h3><pre>&lt;ol&gt;
     &lt;li&gt;pierwszy punkt&lt;/li&gt;
     &lt;li&gt;drugi punkt&lt;/li&gt;
 &lt;/ol&gt;
@@ -1643,7 +1646,7 @@ KLASY.push({
     { tytul: "Formuły w arkuszu: zakupy", typ: "excel",
       opis: "<p>Każda komórka ma <b>adres</b>: literę kolumny i numer wiersza, np. <code>B2</code>. Formuła zawsze zaczyna się od znaku <code>=</code>. Wpisuj w niej adresy, a nie liczby: gdy zmieni się cena, wynik policzy się sam.</p><h3>Co można wpisać w formule</h3><table><tr><td><code>=B2+C2</code></td><td>dodawanie</td></tr><tr><td><code>=B2-C2</code></td><td>odejmowanie</td></tr><tr><td><code>=B2*C2</code></td><td>mnożenie</td></tr><tr><td><code>=B2/C2</code></td><td>dzielenie</td></tr><tr><td><code>=(B2+C2)*2</code></td><td>nawiasy działają jak na matematyce</td></tr><tr><td><code>=B2*10%</code></td><td>dziesięć procent liczby z B2</td></tr><tr><td><code>=SUMA(D2:D6)</code></td><td>suma wszystkich liczb od D2 do D6</td></tr></table><p><b>Kopiowanie:</b> przeciągnij w dół mały kwadracik z rogu komórki. Formuła skopiuje się i sama zmieni numery wierszy.</p><h3>Gdy coś nie działa</h3><table><tr><td><code>#####</code></td><td>kolumna jest za wąska</td></tr><tr><td><code>#NAZWA?</code></td><td>literówka w nazwie funkcji</td></tr><tr><td><code>#ARG!</code></td><td>w obliczeniach jest tekst zamiast liczby</td></tr><tr><td><code>#DZIEL/0!</code></td><td>dzielenie przez zero albo przez pustą komórkę</td></tr><tr><td>Widać formułę zamiast wyniku</td><td>brakuje znaku <code>=</code></td></tr></table>",
       zadania: [
-        "Pobierz plik <code>zakupy.csv</code> (przycisk na dole strony) i otwórz go w Excelu. Sprawdź, w której komórce jest cena kleju.",
+        "Przenieś tabelę z zakupami do Excela: pobierz plik <code>zakupy.csv</code> albo skopiuj tabelę i wklej ją w komórce A1 (przyciski na dole strony). Sprawdź, w której komórce jest cena kleju.",
         "W D2 policz wartość zeszytów: cena razy ilość. Ma wyjść 35.",
         "Policz tak samo wartość pozostałych produktów. Nie pisz formuł od nowa, tylko skopiuj pierwszą.",
         "W D7 policz, ile kosztują całe zakupy. Ma wyjść 195,66.",
@@ -1663,7 +1666,7 @@ Kredki;12,99;4;
     { tytul: "Funkcje SUMA, ŚREDNIA, MIN, MAX – oceny", typ: "excel",
       opis: "<p>Funkcja ma nazwę, a w nawiasie komórki, na których liczy.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>=SUMA(B2:B7)</code></td><td>suma</td></tr><tr><td><code>=ŚREDNIA(B2:B7)</code></td><td>średnia</td></tr><tr><td><code>=MAX(B2:B7)</code></td><td>największa liczba</td></tr><tr><td><code>=MIN(B2:B7)</code></td><td>najmniejsza liczba</td></tr></table><h3>Co można wpisać w nawiasie</h3><table><tr><td><code>B2:B7</code></td><td>kawałek kolumny</td></tr><tr><td><code>B2:F2</code></td><td>kawałek wiersza</td></tr><tr><td><code>B2:F7</code></td><td>cały prostokąt</td></tr><tr><td><code>B2;D2;F2</code></td><td>tylko wybrane komórki</td></tr></table>",
       zadania: [
-        "Pobierz plik <code>oceny.csv</code> (przycisk na dole strony) i otwórz go w Excelu. W G2 policz średnią Ani. Ma wyjść 5.",
+        "Przenieś tabelę z ocenami do Excela: pobierz plik <code>oceny.csv</code> albo skopiuj tabelę i wklej ją w komórce A1 (przyciski na dole strony). W G2 policz średnią Ani. Ma wyjść 5.",
         "W kolumnie G policz średnie pozostałych osób.",
         "W B8 znajdź najwyższą ocenę z polskiego, a w B9 najniższą. Ma wyjść 5 i 3.",
         "W wierszach 8 i 9 znajdź najwyższą i najniższą ocenę z pozostałych przedmiotów.",
@@ -1683,7 +1686,7 @@ Filip;4;3;3;4;5
     { tytul: "Funkcja JEŻELI", typ: "excel",
       opis: "<p><code>JEŻELI</code> sprawdza warunek i wpisuje jedną z dwóch rzeczy. Trzy części oddzielasz średnikiem: <b>warunek</b>, <b>co wpisać, gdy tak</b>, <b>co wpisać, gdy nie</b>.</p><h3>Przykład</h3><pre>=JEŻELI(A2&gt;=18;\"dorosły\";\"dziecko\")</pre><h3>Co można wpisać jako warunek</h3><table><tr><td><code>A2&gt;=18</code></td><td>co najmniej 18</td></tr><tr><td><code>A2&gt;18</code></td><td>więcej niż 18</td></tr><tr><td><code>A2&lt;=18</code></td><td>co najwyżej 18</td></tr><tr><td><code>A2&lt;18</code></td><td>mniej niż 18</td></tr><tr><td><code>A2=18</code></td><td>równe 18</td></tr><tr><td><code>A2&lt;&gt;18</code></td><td>inne niż 18</td></tr><tr><td><code>A2=\"tak\"</code></td><td>w komórce jest słowo „tak”</td></tr></table><h3>Co można wpisać jako wynik</h3><table><tr><td><code>\"zdane\"</code></td><td>tekst, zawsze w cudzysłowie</td></tr><tr><td><code>10</code></td><td>liczba, bez cudzysłowu</td></tr><tr><td><code>A2*2</code></td><td>obliczenie</td></tr><tr><td><code>\"\"</code></td><td>nic: komórka zostaje pusta</td></tr><tr><td><code>JEŻELI(...)</code></td><td>drugie JEŻELI, gdy możliwości jest więcej</td></tr></table>",
       zadania: [
-        "Pobierz plik <code>oceny_klasy.csv</code> (przycisk na dole strony) i otwórz go w Excelu. W F2 policz średnią Ali. Ma wyjść 5.",
+        "Przenieś tabelę z ocenami do Excela: pobierz plik <code>oceny_klasy.csv</code> albo skopiuj tabelę i wklej ją w komórce A1 (przyciski na dole strony). W F2 policz średnią Ali. Ma wyjść 5.",
         "W G2 użyj <code>JEŻELI</code>: gdy średnia Ali to co najmniej 3, ma się pojawić „zdane”, a w innym wypadku „do poprawy”.",
         "Zrób to samo dla pozostałych osób. „Do poprawy” mają mieć Bartek i Emil.",
         "Zmień granicę z 3 na 4,5. Wynik ma się zmienić tylko u jednej osoby. U kogo?",
@@ -1704,7 +1707,7 @@ Fabian;4;4;5;4;;;
     { tytul: "Powtórka: arkusz kalkulacyjny", typ: "quiz", dodatkowa: true,
       opis: "<h3>Ściąga</h3><details class=\"sciaga\"><summary>Formuły w arkuszu: zakupy</summary><p>Każda komórka ma <b>adres</b>: literę kolumny i numer wiersza, np. <code>B2</code>. Formuła zawsze zaczyna się od znaku <code>=</code>. Wpisuj w niej adresy, a nie liczby: gdy zmieni się cena, wynik policzy się sam.</p><h3>Co można wpisać w formule</h3><table><tr><td><code>=B2+C2</code></td><td>dodawanie</td></tr><tr><td><code>=B2-C2</code></td><td>odejmowanie</td></tr><tr><td><code>=B2*C2</code></td><td>mnożenie</td></tr><tr><td><code>=B2/C2</code></td><td>dzielenie</td></tr><tr><td><code>=(B2+C2)*2</code></td><td>nawiasy działają jak na matematyce</td></tr><tr><td><code>=B2*10%</code></td><td>dziesięć procent liczby z B2</td></tr><tr><td><code>=SUMA(D2:D6)</code></td><td>suma wszystkich liczb od D2 do D6</td></tr></table><p><b>Kopiowanie:</b> przeciągnij w dół mały kwadracik z rogu komórki. Formuła skopiuje się i sama zmieni numery wierszy.</p><h3>Gdy coś nie działa</h3><table><tr><td><code>#####</code></td><td>kolumna jest za wąska</td></tr><tr><td><code>#NAZWA?</code></td><td>literówka w nazwie funkcji</td></tr><tr><td><code>#ARG!</code></td><td>w obliczeniach jest tekst zamiast liczby</td></tr><tr><td><code>#DZIEL/0!</code></td><td>dzielenie przez zero albo przez pustą komórkę</td></tr><tr><td>Widać formułę zamiast wyniku</td><td>brakuje znaku <code>=</code></td></tr></table></details><details class=\"sciaga\"><summary>Funkcje SUMA, ŚREDNIA, MIN, MAX – oceny</summary><p>Funkcja ma nazwę, a w nawiasie komórki, na których liczy.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>=SUMA(B2:B7)</code></td><td>suma</td></tr><tr><td><code>=ŚREDNIA(B2:B7)</code></td><td>średnia</td></tr><tr><td><code>=MAX(B2:B7)</code></td><td>największa liczba</td></tr><tr><td><code>=MIN(B2:B7)</code></td><td>najmniejsza liczba</td></tr></table><h3>Co można wpisać w nawiasie</h3><table><tr><td><code>B2:B7</code></td><td>kawałek kolumny</td></tr><tr><td><code>B2:F2</code></td><td>kawałek wiersza</td></tr><tr><td><code>B2:F7</code></td><td>cały prostokąt</td></tr><tr><td><code>B2;D2;F2</code></td><td>tylko wybrane komórki</td></tr></table></details><details class=\"sciaga\"><summary>Funkcja JEŻELI</summary><p><code>JEŻELI</code> sprawdza warunek i wpisuje jedną z dwóch rzeczy. Trzy części oddzielasz średnikiem: <b>warunek</b>, <b>co wpisać, gdy tak</b>, <b>co wpisać, gdy nie</b>.</p><h3>Przykład</h3><pre>=JEŻELI(A2&gt;=18;\"dorosły\";\"dziecko\")</pre><h3>Co można wpisać jako warunek</h3><table><tr><td><code>A2&gt;=18</code></td><td>co najmniej 18</td></tr><tr><td><code>A2&gt;18</code></td><td>więcej niż 18</td></tr><tr><td><code>A2&lt;=18</code></td><td>co najwyżej 18</td></tr><tr><td><code>A2&lt;18</code></td><td>mniej niż 18</td></tr><tr><td><code>A2=18</code></td><td>równe 18</td></tr><tr><td><code>A2&lt;&gt;18</code></td><td>inne niż 18</td></tr><tr><td><code>A2=\"tak\"</code></td><td>w komórce jest słowo „tak”</td></tr></table><h3>Co można wpisać jako wynik</h3><table><tr><td><code>\"zdane\"</code></td><td>tekst, zawsze w cudzysłowie</td></tr><tr><td><code>10</code></td><td>liczba, bez cudzysłowu</td></tr><tr><td><code>A2*2</code></td><td>obliczenie</td></tr><tr><td><code>\"\"</code></td><td>nic: komórka zostaje pusta</td></tr><tr><td><code>JEŻELI(...)</code></td><td>drugie JEŻELI, gdy możliwości jest więcej</td></tr></table></details>",
       zadania: [
-        "Pobierz plik <code>kino.csv</code> i otwórz go w Excelu. W D2 policz, ile kino zarobiło na pierwszym filmie: cena razy sprzedane bilety. Ma wyjść 3000.",
+        "Przenieś tabelę z filmami do Excela: pobierz plik <code>kino.csv</code> albo skopiuj tabelę i wklej ją w komórce A1 (przyciski na dole strony). W D2 policz, ile kino zarobiło na pierwszym filmie: cena razy sprzedane bilety. Ma wyjść 3000.",
         "W kolumnie D policz to samo dla pozostałych filmów.",
         "W D8 policz, ile kino zarobiło razem. Ma wyjść 13855.",
         "W B8 policz średnią cenę biletu, w C8 największą, a w C9 najmniejszą liczbę sprzedanych biletów.",
@@ -2033,14 +2036,14 @@ KLASY.push({
   dzialy: [
   { tytul: "HTML – podstawy", lekcje: [
     { tytul: "Pierwsza strona: nagłówki i akapity", typ: "html",
-      opis: "<p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p>",
+      opis: "<p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;title&gt;Moja strona&lt;/title&gt;</code></td><td>tytuł na karcie przeglądarki; widać go nad podglądem</td></tr><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p>",
       zadania: [
         "Wybierz temat strony: grę, film, sport albo zwierzę. Wpisz go w nagłówku <code>&lt;h1&gt;</code>.",
         "W akapicie <code>&lt;p&gt;</code> napisz dwa zdania o tym temacie.",
+        "Zmień tytuł strony w znaczniku <code>&lt;title&gt;</code>. Nowy tytuł ma się pokazać na karcie nad podglądem.",
         "Pod spodem dodaj podtytuł <code>&lt;h2&gt;</code> o treści „Dlaczego to lubię”, a pod nim akapit z jednym zdaniem.",
         "W dowolnym akapicie pogrub jedno słowo, a inne zapisz kursywą.",
         "<b>(wyzwanie)</b> Dodaj poziomą linię, a pod nią trzecią część strony: własny podtytuł i akapit.",
-        "Kliknij <b>Pobierz plik</b>. Ten plik przyda się za tydzień.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -2073,7 +2076,6 @@ KLASY.push({
         "Pod napisem „Moje top 3” zrób listę numerowaną z trzema punktami.",
         "Na końcu strony zrób listę z kropkami, w której są dwa linki. Oba mają się otwierać w nowej karcie.",
         "<b>(wyzwanie)</b> Na samym dole dodaj link „Wróć na górę”, który przewija stronę do nagłówka <code>&lt;h1&gt;</code>.",
-        "Kliknij <b>Pobierz plik</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -2117,7 +2119,6 @@ KLASY.push({
         "Pod napisem „Obrazek, w który można kliknąć” wstaw <code>images/logo.png</code>. Kliknięcie ma otwierać dowolną stronę.",
         "Popsuj nazwę pliku pierwszego obrazka, np. na <code>foto22.jpg</code>. Zobacz, co pokazuje się zamiast niego, i napraw błąd.",
         "<b>(wyzwanie)</b> Na końcu strony zrób galerię: trzy małe obrazki obok siebie. Każdy ma otwierać inną stronę w nowej karcie.",
-        "Pobierz całą stronę razem z obrazkami: <b>Pliki ▾ → Pobierz cały projekt</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -2156,7 +2157,7 @@ KLASY.push({
         { nazwa: "images/logo.png", obraz: "logo" },
       ], },
     { tytul: "Powtórka: HTML – podstawy", typ: "quiz", dodatkowa: true,
-      opis: R`<h3>Ściąga</h3><details class="sciaga"><summary>Pierwsza strona: nagłówki i akapity</summary><p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p></details><details class="sciaga"><summary>Listy i linki</summary><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;ul&gt; ... &lt;/ul&gt;</code></td><td>lista z kropkami</td></tr><tr><td><code>&lt;ol&gt; ... &lt;/ol&gt;</code></td><td>lista z numerami</td></tr><tr><td><code>&lt;li&gt;punkt&lt;/li&gt;</code></td><td>jeden punkt listy, zawsze w środku ul albo ol</td></tr><tr><td><code>&lt;a href="adres"&gt;tekst&lt;/a&gt;</code></td><td>link: w href jest adres, a w środku tekst do kliknięcia</td></tr></table><h3>Przykład</h3><pre>&lt;ol&gt;
+      opis: R`<h3>Ściąga</h3><details class="sciaga"><summary>Pierwsza strona: nagłówki i akapity</summary><p>Strona składa się ze <b>znaczników</b>. Większość ma początek i koniec, a koniec ma ukośnik: <code>&lt;p&gt;tekst&lt;/p&gt;</code>. To, co widać na stronie, piszesz w części <code>body</code>.</p><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;title&gt;Moja strona&lt;/title&gt;</code></td><td>tytuł na karcie przeglądarki; widać go nad podglądem</td></tr><tr><td><code>&lt;h1&gt;Temat&lt;/h1&gt;</code></td><td>największy nagłówek, jeden na stronie</td></tr><tr><td><code>&lt;h2&gt;Podtytuł&lt;/h2&gt;</code></td><td>mniejszy nagłówek; jeszcze mniejsze to kolejno h3, h4, h5 i h6</td></tr><tr><td><code>&lt;p&gt;Zwykły tekst.&lt;/p&gt;</code></td><td>akapit</td></tr><tr><td><code>&lt;b&gt;słowo&lt;/b&gt;</code></td><td>pogrubienie</td></tr><tr><td><code>&lt;i&gt;słowo&lt;/i&gt;</code></td><td>kursywa</td></tr><tr><td><code>&lt;br&gt;</code></td><td>nowa linia w tym samym akapicie (nie ma końca)</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>pozioma linia (nie ma końca)</td></tr></table><p>Znaczniki można wkładać jeden w drugi: <code>&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;.&lt;/p&gt;</code></p></details><details class="sciaga"><summary>Listy i linki</summary><h3>Nowe na tej lekcji</h3><table><tr><td><code>&lt;ul&gt; ... &lt;/ul&gt;</code></td><td>lista z kropkami</td></tr><tr><td><code>&lt;ol&gt; ... &lt;/ol&gt;</code></td><td>lista z numerami</td></tr><tr><td><code>&lt;li&gt;punkt&lt;/li&gt;</code></td><td>jeden punkt listy, zawsze w środku ul albo ol</td></tr><tr><td><code>&lt;a href="adres"&gt;tekst&lt;/a&gt;</code></td><td>link: w href jest adres, a w środku tekst do kliknięcia</td></tr></table><h3>Przykład</h3><pre>&lt;ol&gt;
     &lt;li&gt;pierwszy punkt&lt;/li&gt;
     &lt;li&gt;drugi punkt&lt;/li&gt;
 &lt;/ol&gt;
@@ -2259,7 +2260,6 @@ KLASY.push({
         "Dopisz do tabeli kolumnę „Środa”.",
         "Pod napisem „Moje top 3” zrób drugą tabelę. Ma mieć kolumny „Miejsce” i „Nazwa” oraz trzy wiersze.",
         "<b>(wyzwanie)</b> W planie lekcji dodaj wiersz „Długa przerwa”, w którym jedna komórka zajmuje całą szerokość tabeli.",
-        "Kliknij <b>Pobierz plik</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -2302,7 +2302,6 @@ KLASY.push({
         "Utwórz nowy plik <code>kontakt.html</code>. Wpisz w nim swój pseudonim i klasę.",
         "Dodaj „Kontakt” do menu na wszystkich trzech stronach. Z każdej strony ma się dać przejść na każdą inną.",
         "<b>(wyzwanie)</b> Na każdej stronie wyróżnij w menu tę, na której jesteś: ma być pogrubiona i nie ma być linkiem.",
-        "Pobierz całą stronę: <b>Pliki ▾ → Pobierz cały projekt</b>.",
       ],
       pliki: [
         { nazwa: "index.html", kod: R`<!DOCTYPE html>
@@ -3961,21 +3960,22 @@ class Konsola {
    ===================================================================== */
 class PrzestrzenHtml extends Przestrzen {
   domWyniku() {
-    return `<div class="out-bar"><span class="lbl">Podgląd</span>
+    return `<div class="okno"><div class="karty"><div class="karta" title="Karta przeglądarki. Napis bierze się ze znacznika title."></div>
       <select data-r="strona" title="Która strona jest wyświetlana"></select>
       <span style="flex:1"></span>
       <button class="ikb" data-a="pelny" title="Pełny ekran" aria-label="Pełny ekran">${IK.pelny}</button>
     </div>
-    <div class="preview-wrap"><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox allow-forms" title="Podgląd strony"></iframe></div>
+    <div class="preview-wrap"><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox allow-forms" title="Podgląd strony"></iframe></div></div>
     <pre class="console small"></pre>`.replace(/>\s+</g, "><");
   }
   initWynik() {
     const o = this.el.out;
     this.iframe = $("iframe", o);
+    this.karta = $(".karta", o);
     this.kons = new Konsola($(".console", o));
     this.sel = $('[data-r="strona"]', o);
     this.sel.addEventListener("change", () => { this.stan.podglad = this.sel.value; this.scroll = { y: 0 }; this.zapisz(); this.uruchom(); });
-    $('[data-a="pelny"]', o).onclick = e => { e.stopPropagation(); const w = $(".preview-wrap", o); document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen && w.requestFullscreen(); };
+    $('[data-a="pelny"]', o).onclick = e => { e.stopPropagation(); const w = $(".okno", o); document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen && w.requestFullscreen(); };
     window.addEventListener("message", e => this.wiadomosc(e));
     this.scroll = { y: 0 };
   }
@@ -4010,7 +4010,9 @@ class PrzestrzenHtml extends Przestrzen {
     this.kons.czysc();
     const strona = this.stan.podglad;
     if (!strona) { this.pokaz("<p style='font-family:sans-serif;color:#555'>Brak pliku .html – utwórz go przyciskiem +</p>"); return; }
-    const { html, uwagi } = this.zbuduj(strona);
+    const { html, uwagi, tytul } = this.zbuduj(strona);
+    this.karta.textContent = tytul || strona;      // bez tytułu przeglądarka też pokazuje nazwę pliku
+    this.karta.classList.toggle("pusta", !tytul);
     this.pokaz(html);
     for (const u of uwagi) this.kons.linia(u.t, u.k);
   }
@@ -4043,6 +4045,8 @@ class PrzestrzenHtml extends Przestrzen {
     });
     if (!/<!doctype/i.test(zrodlo)) uwaga("ℹ Brak <!DOCTYPE html> na początku pliku.", "info");
     const doc = new DOMParser().parseFromString(zrodlo, "text/html");
+    const tytul = doc.title.trim();
+    if (/<title[\s>]/i.test(zrodlo) && !/<\/title\s*>/i.test(zrodlo)) uwaga("⚠ Brakuje </title>, dlatego reszta strony się nie pokazuje.");
 
     for (const el of $$("link[href]", doc)) {
       const href = el.getAttribute("href");
@@ -4087,7 +4091,7 @@ class PrzestrzenHtml extends Przestrzen {
     s.textContent = SKRYPT_PODGLADU.replace("__STAN__", JSON.stringify(this.scroll || { y: 0 }));
     doc.head.insertBefore(s, doc.head.firstChild);
     const html = (/<!doctype/i.test(zrodlo) ? "<!DOCTYPE html>\n" : "") + doc.documentElement.outerHTML;
-    return { html, uwagi };
+    return { html, uwagi, tytul };
   }
   wiadomosc(e) {
     if (e.source !== this.iframe.contentWindow || !e.data || !e.data.__lab) return;
@@ -4635,7 +4639,10 @@ function wypelnijLekcje(l, el) {
   const p = [];
   if (ws) p.push('<button class="btn" data-l="otworz">Otwórz w edytorze</button>');
   if (l.typ === "scratch") p.push('<a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Otwórz Scratch</a>');
-  doPobrania.forEach((f, i) => p.push(`<button class="btn" data-plik="${i}">Pobierz ${esc(nazwaPliku(f.nazwa))}</button>`));
+  doPobrania.forEach((f, i) => {
+    p.push(`<button class="btn" data-plik="${i}">Pobierz ${esc(nazwaPliku(f.nazwa))}</button>`);
+    if (rozszerzenie(f.nazwa) === "csv" && f.kod !== undefined) p.push(`<button class="btn" data-tabela="${i}">Kopiuj tabelę${doPobrania.length > 1 ? " " + esc(nazwaPliku(f.nazwa)) : ""}</button>`);
+  });
   if (l.scratch) p.push('<button class="btn" data-l="scratch">Zobacz projekt</button>');
   for (const ln of l.linki || []) p.push(`<a class="btn" href="${esc(ln.url)}" target="_blank" rel="noopener">${esc(ln.nazwa)}</a>`);
   if (p.length) p[0] = p[0].replace('class="btn"', 'class="btn primary"');
@@ -4648,6 +4655,11 @@ function wypelnijLekcje(l, el) {
   el.appendChild(pasek);
 
   el.addEventListener("click", async e => {
+    const tb = e.target.closest("[data-tabela]");
+    if (tb) {
+      await kopiuj(doPobrania[+tb.dataset.tabela].kod.trim().split("\n").map(w => w.split(";").join("\t")).join("\n"));
+      return toast("Skopiowano. W Excelu kliknij komórkę A1 i naciśnij Ctrl+V.", "ok", 6000);
+    }
     const pl = e.target.closest("[data-plik]");
     if (pl) { try { await pobierzPlikMaterialu(doPobrania[+pl.dataset.plik]); } catch (er) { toast(er.message, "err"); } return; }
     const a = e.target.closest("[data-l]")?.dataset.l; if (!a) return;
