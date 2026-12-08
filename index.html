@@ -5,137 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Informatyka</title>
 <style>
+/* Spokojny, ciemny wygląd, dobry także dla osób w spektrum autyzmu: szarości i jeden przygaszony niebieski,
+   nic nie miga, nie jeździ i nie zmienia samo miejsca. Nie dodawaj jaskrawych kolorów ani animacji. */
 :root{
   color-scheme:dark;
-  --bg:#18191b; --bg2:#1e1f22; --panel:#27292d; --hover:#303338; --line:#36383e; --text:#f1f2f4; --muted:#a6aab2;
-  --accent:#4cc2ff; --na:#04202e; --ok:#4ade80; --warn:#fbbf24; --err:#f87171; --kod:#0f1012;
+  --bg:#202224; --karta:#27292c; --bg2:#232527; --zazn:#33383d; --line:#393c40; --ramka:#757a80; --obrys:#494d52;
+  --text:#d9dbde; --muted:#abafb5; --accent:#93b1ca; --akcent2:#a9c2d7; --na:#16202a;
+  --ok:#a9c2a5; --ok-tlo:#2a302b; --warn:#cfc7b2; --warn-tlo:#2d2c2a; --err:#d6b0a5; --err-tlo:#332d2c;
+  --przycisk:#313437; --kod:#1d1f21; --kod-tekst:#d9dbde; --strona:#eeeeeb;
   --mono:Consolas,'Cascadia Mono','DejaVu Sans Mono','Courier New',monospace;
-  --fs:16px;
 }
+
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--text);font:16px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;display:flex;flex-direction:column}
 button,select,input,textarea{font:inherit;color:inherit}
+::placeholder{color:var(--muted);opacity:.8}
 button,summary{cursor:pointer}
 a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1:focus{outline:none}
 .hidden,[hidden]{display:none!important}
 .dim{color:var(--muted);font-size:.9rem}
-.ik{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- nagłówek ---------- */
-header.top{display:flex;align-items:center;gap:24px;padding:0 20px;min-height:56px;border-bottom:1px solid var(--line);flex:none}
-.brand{font-weight:700;font-size:1.1rem;color:var(--text);text-decoration:none}
-nav.tabs{display:flex;gap:4px;flex:1}
-nav.tabs button{background:none;border:none;border-radius:8px;padding:8px 14px;color:var(--muted);font-weight:600}
-nav.tabs button:hover{color:var(--text)}
-nav.tabs button.active{background:var(--panel);color:var(--text)}
-.top-right{display:flex;gap:6px;align-items:center}
-body[data-widok="materialy"] .tylko-edytor{display:none}
-.chip{font-size:.8rem;color:var(--muted);white-space:nowrap}
+header.top{display:flex;align-items:center;gap:8px 24px;padding:8px 20px;min-height:56px;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.brand{font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none}
+nav.tabs{display:flex;gap:4px;flex:1 0 auto}
+nav.tabs button{background:none;border:none;border-radius:8px;padding:8px 14px;min-height:40px;color:var(--muted);font-weight:600;white-space:nowrap;flex:none}
+nav.tabs button:hover{color:var(--text);background:var(--przycisk)}
+nav.tabs button.active{background:var(--zazn);color:var(--text);box-shadow:inset 0 -2px var(--accent)}
+.top-right{display:flex;gap:6px;align-items:center;margin-left:auto}
+.top-right>*{flex:none}
+body[data-widok="materialy"] .tylko-edytor,body:not([data-widok="materialy"]) .tylko-lekcje{display:none}
+.chip,.zapis{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.zapis{margin-right:6px}
+.zapis.zle{background:var(--err-tlo);color:var(--err);border:1px solid var(--err);font-weight:700;border-radius:8px;padding:5px 12px}
 
-.btn{background:var(--panel);border:none;border-radius:8px;padding:9px 16px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;line-height:1.4}
-.btn:hover{background:var(--hover)}
-.btn.primary{background:var(--accent);color:var(--na)}
-.btn.primary:hover{background:#7cd3ff}
-.btn.sm{padding:5px 10px;font-size:.9rem}
-.btn:disabled{opacity:.5;cursor:wait}
+/* ---------- przyciski ---------- */
+.btn{background:var(--przycisk);border:1px solid var(--obrys);border-radius:8px;min-height:40px;padding:7px 16px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--text);text-decoration:none;line-height:1.4}
+.btn:hover{background:var(--zazn);border-color:var(--ramka)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--na)}
+.btn.primary:hover{background:var(--akcent2);border-color:var(--akcent2)}
+.btn.grozny{color:var(--err);border-color:var(--err)}
+.btn.grozny:hover{background:var(--err-tlo);border-color:var(--err)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:.9rem}
+.btn:disabled,.btn[aria-disabled="true"],.btn[aria-disabled="true"]:hover{background:var(--bg2);border-color:var(--line);color:var(--muted);cursor:default}
 
 main{flex:1;min-height:0;position:relative}
 .view{display:none;height:100%}
 .view.active{display:flex}
 
 /* ---------- klasy i lista lekcji ---------- */
+#v-materialy,main{scroll-padding:16px 0 120px}
 #v-materialy{overflow:auto}
 #v-materialy.active{display:block}
-.mat-wrap{max-width:800px;margin:0 auto;padding:40px 20px 0}
-.mat-wrap.n{max-width:1000px}
+.mat-wrap{max-width:calc(860px*max(1,var(--z,1)));margin:0 auto;padding:32px 20px 0}
+.mat-wrap.n{max-width:calc(1000px*max(1,var(--z,1)))}
+.przyblizone :is(#matGrupy,#matTresc:not(.lekcja),.lekcja>h1,.lk-body>:not(.pasek)){zoom:var(--z)}
+.mat-wrap:has(.lekcja){padding-top:20px}
 .mat-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-#matSzukaj{background:var(--panel);border:none;border-radius:8px;padding:8px 14px;flex:1;min-width:180px}
-#matTresc{padding-bottom:60px}
-h1{font-size:2rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 24px}
-.wybor{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wybor a{display:flex;align-items:center;justify-content:center;height:130px;background:var(--panel);border-radius:14px;font-size:2.2rem;font-weight:700;color:var(--text);text-decoration:none}
-.wybor a:hover{background:var(--accent);color:var(--na)}
-.klasy{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 28px -12px}
-.klasy a{min-width:44px;height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--muted);font-weight:600;text-decoration:none}
-.klasy a:hover{color:var(--text)}
-.klasy a.active{background:var(--panel);color:var(--text)}
-details.dzial{border-top:1px solid var(--line)}
-details.dzial:last-of-type{border-bottom:1px solid var(--line)}
-details.dzial>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 0;font-weight:600;font-size:1.1rem;color:var(--muted)}
+#matSzukaj{flex:1;min-width:180px}
+#matSzukaj,.out-bar select,.karty select,.gen input:not([type=checkbox]),.gen select,.gen textarea,.pole input,.pole select{background:var(--karta);border:1px solid var(--ramka);border-radius:8px;padding:6px 12px;min-height:40px;color:var(--text)}
+#matTresc{padding-bottom:48px}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 20px}
+.wybor{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wybor a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:140px;background:var(--karta);border:1px solid var(--line);border-radius:14px;font-size:2.8rem;font-weight:700;line-height:1.1;color:var(--text);text-decoration:none}
+.wybor a small{font-size:1.05rem;font-weight:600;color:var(--muted)}
+.wybor a:hover{background:var(--zazn);border-color:var(--ramka)}
+.klasy{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.klasy .btn.active{background:var(--accent);border-color:var(--accent);color:var(--na)}
+details.dzial{border:1px solid var(--line);border-radius:12px;background:var(--karta);margin-bottom:10px;overflow:hidden}
+details.dzial>summary{list-style:none;display:flex;align-items:center;gap:16px;padding:15px 20px;font-weight:600;font-size:1.1rem}
 details.dzial>summary::-webkit-details-marker{display:none}
-details.dzial>summary .ik{transition:transform .15s}
-details.dzial[open]>summary .ik{transform:rotate(90deg)}
-details.dzial>summary:hover,details.dzial[open]>summary{color:var(--text)}
-ol.lekcje{list-style:none;margin:0 0 16px;padding:0}
-ol.lekcje a{display:flex;gap:16px;padding:13px 12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:1.05rem}
-ol.lekcje a:hover{background:var(--panel)}
-ol.lekcje .nr{flex:none;width:1.4em;text-align:right;color:var(--muted)}
+details.dzial>summary:hover{background:var(--zazn)}
+details.dzial>summary:focus-visible,ol.lekcje a:focus-visible{outline-offset:-3px}
+details.dzial>summary b{flex:1;font-weight:600}
+details .zwin,details[open]>summary .rozwin{display:none}
+details[open]>summary .zwin{display:inline}
+details.dzial>summary span{color:var(--accent);font-size:.95rem;white-space:nowrap}
+ol.lekcje{list-style:none;margin:0;padding:0}
+ol.lekcje li{border-top:1px solid var(--line)}
+details.dzial>ol.lekcje{border-top:none}
+ol.lekcje a{display:flex;align-items:center;gap:14px;min-height:54px;padding:9px 20px;color:var(--text);text-decoration:none;font-size:1.05rem}
+ol.lekcje a:hover{background:var(--zazn)}
+ol.lekcje .nr{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--obrys);color:var(--muted);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center}
 ol.lekcje small{color:var(--muted);margin-left:8px}
 
 /* ---------- lekcja ---------- */
-.wroc{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600}
-.wroc:hover{color:var(--text)}
-#matTresc>.wroc{margin-bottom:16px}
-#matTresc.lekcja{padding-bottom:0}
-.lekcja h1{margin-bottom:20px}
+#matTresc.lekcja{background:var(--karta);border:1px solid var(--line);border-radius:14px;padding:22px 36px 0;margin-bottom:24px}
+.lekcja h1{margin:14px 0 14px}
 .lk-body{font-size:1.06rem}
-.lk-body h2,.lk-body h4{font-size:1.25rem;margin:36px 0 8px}
+.lk-body h2,.lk-body h4{font-size:1.25rem;margin:28px 0 8px}
 .tresc p{margin:0 0 14px}
-.tresc code{background:var(--kod);border-radius:5px;padding:2px 6px;font-family:var(--mono);font-size:.92em;color:#b8f0d0;overflow-wrap:anywhere}
-.tresc kbd,.help kbd{background:var(--panel);border-radius:5px;padding:1px 7px;font-family:inherit;font-size:.9em}
+.tresc code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tresc kbd,.help kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-family:inherit;font-size:.9em}
 .tresc table{border-collapse:collapse;width:100%;margin:0 0 18px}
-.tresc td,.tresc th{border-top:1px solid var(--line);padding:9px 16px 9px 0;text-align:left;vertical-align:top}
+.tresc td,.tresc th{border-top:1px solid var(--line);padding:7px 16px 7px 0;text-align:left;vertical-align:top}
 .tresc tr:last-child td{border-bottom:1px solid var(--line)}
-.tresc .opis pre,.podp pre{margin:0 0 18px;padding:14px 16px;background:var(--kod);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:.95rem;line-height:1.55;color:#b8f0d0}
+.tresc .opis pre,.podp pre{margin:0 0 18px;padding:14px 16px;background:var(--kod);color:var(--kod-tekst);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:.95rem;line-height:1.55}
+.tresc pre code{background:none;border:none;padding:0;color:inherit}
 ol.zad{list-style:none;counter-reset:z;margin:0;padding:0}
-ol.zad li{counter-increment:z;position:relative;padding:12px 0 12px 46px}
-ol.zad li::before{content:counter(z);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700}
-.wyz{color:var(--accent);font-weight:600}
-.tresc h3{font-size:1.1rem;margin:28px 0 8px}
+ol.zad li{counter-increment:z;position:relative;padding:10px 0 10px 46px}
+ol.zad li::before{content:counter(z);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--zazn);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700}
+.wyz{border:1px solid var(--ramka);border-radius:5px;padding:1px 7px;font-weight:600}
+.tresc h3{font-size:1.1rem;margin:24px 0 8px}
 .sciaga{border-top:1px solid var(--line)}
 .sciaga:last-of-type{border-bottom:1px solid var(--line)}
-.sciaga>summary{padding:12px 0;font-weight:600}
+.sciaga>summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-weight:600}
+.sciaga>summary::-webkit-details-marker{display:none}
+.sciaga>summary::after{content:"Pokaż";flex:none;color:var(--accent);font-size:.95em}
+.sciaga[open]>summary::after{content:"Ukryj"}
+.sciaga>summary:hover{color:var(--accent)}
 .sciaga>:nth-child(2){margin-top:4px}
 .ws-zad .sciaga{margin-top:0}
-.podp{margin:20px 0 0}
-.podp>summary{color:var(--muted);font-weight:600;margin-bottom:10px}
-.podp>summary:hover{color:var(--text)}
-.pasek{position:sticky;bottom:0;margin-top:36px;padding:14px 0;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:4}
-.pasek .obok{margin-left:auto;display:flex;gap:20px}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.podp{margin:16px 0 0}
+.podp>summary,details.nauka>summary{list-style:none;width:max-content;max-width:100%;white-space:normal}
+.podp>summary::-webkit-details-marker,details.nauka>summary::-webkit-details-marker{display:none}
+.podp>summary{gap:0}
+.podp[open]>summary{margin-bottom:10px}
+.pasek{position:sticky;bottom:0;margin:28px -36px 0;padding:12px 36px;background:var(--karta);border-top:1px solid var(--line);border-radius:0 0 14px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:4}
+.pasek .obok{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 .filebox{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .filebox-h{display:flex;align-items:center;gap:8px;background:var(--bg2);padding:8px 12px;font-family:var(--mono);font-size:.9rem}
 .filebox-h span{flex:1}
-.filebox pre{margin:0;padding:14px 16px;background:var(--kod);overflow:auto;max-height:460px;font-family:var(--mono);font-size:.9rem;line-height:1.5;color:#d4d6da}
+.filebox-h .btn{font-family:'Segoe UI',system-ui,sans-serif}
+.filebox pre{margin:0;padding:14px 16px;background:var(--kod);color:var(--kod-tekst);overflow:auto;max-height:460px;font-family:var(--mono);font-size:.9rem;line-height:1.5}
 .filebox img{display:block;max-width:260px;margin:12px}
 
 /* ---------- powtórka ---------- */
-.qz{border-top:1px solid var(--line);padding:14px 0}
-.qz p{margin:0 0 8px}
-.qz label{display:block;padding:4px 0;cursor:pointer}
-.qz.ok p b{color:var(--ok)}.qz.zle p b{color:var(--err)}
-.qz.ok label.dobra,.qz.zle label.dobra{color:var(--ok);font-weight:600}
-.qwynik{font-size:1.1rem;margin-top:10px}
-details.nauka{margin:0 0 20px}
-details.nauka summary{font-weight:600;color:var(--muted)}
+.qz{border:none;margin:0 0 28px;padding:0}
+.qz legend{font-weight:600;padding:0}
+.qz label{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;margin:6px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.qz label:hover{background:var(--zazn);border-color:var(--accent)}
+.qz label:has(:checked){background:var(--zazn);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.qz input{accent-color:var(--accent);width:19px;height:19px;margin:0;flex:none}
+.qz.brak legend{color:var(--err)}
+.qz.ok label,.qz.zle label{pointer-events:none}
+.qz label::after{margin-left:auto;font-size:.95rem;font-weight:600;white-space:nowrap}
+.qz.zle label:has(:checked){background:var(--err-tlo);border-color:var(--err);box-shadow:none;color:var(--err)}
+.qz.zle label:has(:checked)::after{content:"Twoja odpowiedź: źle"}
+.qz label.dobra,.qz.ok label.dobra:has(:checked){background:var(--ok-tlo);border-color:var(--ok);box-shadow:none;color:var(--ok)}
+.qz label.dobra::after{content:"Dobra odpowiedź"}
+.qz.ok label.dobra::after{content:"Dobrze"}
+.qwynik{font-size:1.35rem;font-weight:700;margin:0}
+.qwynik:not(:empty){margin-bottom:18px}
+details.nauka{margin:28px 0 0}
 details.nauka li{margin:8px 0}
 
 /* ---------- tylko nauczyciel ---------- */
-.warn-box{border:1px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0}
+.warn-box{border:1px solid var(--warn);background:var(--warn-tlo);border-radius:8px;padding:10px 14px;margin:10px 0}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tag{font-size:.8rem;padding:2px 10px;border-radius:99px;background:var(--panel);color:var(--muted);font-weight:600;white-space:nowrap}
+.tag{font-size:.8rem;padding:2px 10px;border-radius:99px;background:var(--bg2);color:var(--muted);font-weight:600;white-space:nowrap}
 .poziomy{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
 .pz{border-radius:10px;padding:10px 14px;background:var(--bg2);font-size:.92rem}
 .pz b{display:block}
 .dla-n{margin-top:36px;border-radius:12px;padding:6px 20px 20px;background:var(--bg2)}
 .dla-n-h{font-weight:700;margin-top:12px}
 .dla-n h4{font-size:1rem;margin:18px 0 6px;color:var(--muted)}
+.dla-n .filebox-h{background:var(--karta)}
 .zr-grupy{display:flex;gap:16px;flex-wrap:wrap}
 .zr-grupy label{display:flex;gap:6px;align-items:center}
-details.grupy{margin-bottom:36px}
-details.grupy>summary{font-weight:600;color:var(--muted);margin-bottom:8px}
+details.grupy{margin-bottom:28px;background:var(--karta);border:1px solid var(--line);border-radius:12px;padding:12px 20px}
+details.grupy>summary{font-weight:600}
+details.grupy[open]>summary{margin-bottom:8px}
 table.gr{width:100%;border-collapse:collapse;font-size:.95rem}
 table.gr td,table.gr th{border-top:1px solid var(--line);padding:8px 14px 8px 0;text-align:left;vertical-align:top}
 table.gr th{color:var(--muted);font-weight:600;border:none}
@@ -145,7 +179,6 @@ table.gr .gn{font-weight:600}
 .gen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gen label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
 .gen label.w{grid-column:1/-1}
-.gen input:not([type=checkbox]),.gen select,.gen textarea{background:var(--kod);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--text)}
 .gen label:has(input[type=checkbox]){flex-direction:row;align-items:center}
 .sb3-info{margin:12px 16px}
 .sb3-frame{width:100%;aspect-ratio:482/412;max-height:70vh}
@@ -163,111 +196,247 @@ table.gr .gn{font-weight:600}
 }
 
 /* ---------- edytor ---------- */
-.ws{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1fr);width:100%;height:100%;min-height:0}
-.ws.z-lekcja{grid-template-columns:320px minmax(0,1fr) minmax(0,1fr)}
-.ws-side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
-.ws-zad{flex:1 1 auto;overflow:auto;padding:16px 18px;font-size:.98rem;border-bottom:1px solid var(--line)}
-.ws-zad .wroc{color:var(--text);margin-bottom:8px;align-items:flex-start}
-.ws-zad .wroc .ik{margin-top:.2em}
-.ws-zad ol.zad li{padding:8px 0 8px 36px;line-height:1.45}
-.ws-zad ol.zad li::before{width:24px;height:24px;top:8px;font-size:.8rem}
-.ws-zad details{margin-top:14px}
-.ws-zad summary{color:var(--muted);font-weight:600}
-.ws-zad .opis{margin-top:12px}
+/* kolumny (--kol, a w wąskim oknie --kol2) ustawia ulozOkna(); --l to zwykła szerokość lewej kolumny */
+.ws{--l:300px;display:grid;grid-template-columns:var(--kol);width:100%;height:100%;min-height:0}
+.ws.z-lekcja{--l:330px}
+@media (min-width:1600px){.ws.z-lekcja{--l:420px}}
+.ws-side{display:flex;flex-direction:column;min-height:0;background:var(--karta)}
+.ws-zad{flex:none;padding:12px 16px;border-bottom:1px solid var(--line);font-size:calc(15.7px*var(--z,1))}
+.ws.z-lekcja .ws-zad{flex:1 1 0;min-height:52%;overflow:auto;padding:0 16px 16px}
+.zad-top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;background:var(--karta);margin:0 -16px;padding:10px 16px}
+.ws-zad h2{font-size:1.1em;line-height:1.35;margin:4px 0 8px}
+.przel{display:flex}
+.przel .btn{border-radius:0}
+.przel .btn:first-child{border-radius:8px 0 0 8px;border-right:none}
+.przel .btn:last-child{border-radius:0 8px 8px 0}
+.przel .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--na)}
+.ws-zad ol.zad li{padding:.5em 0 .5em 2.3em;line-height:1.45}
+.ws-zad ol.zad li::before{width:1.9em;height:1.9em;top:.5em;font-size:.87em}
 .ws-zad td{display:block;border:none;padding:2px 0}
 .ws-zad tr{display:block;padding:8px 0;border-top:1px solid var(--line)}
 .ws-zad .opis tr:last-child td{border:none}
-.side-h{display:flex;align-items:center;gap:4px;padding:8px 10px 4px 18px;font-weight:600;font-size:.9rem;color:var(--muted);flex:none}
-.side-h span{flex:1}
-.ikb{background:none;border:none;border-radius:6px;padding:6px;display:inline-flex;color:var(--muted)}
-.ikb:hover{background:var(--panel);color:var(--text)}
-.files{flex:1 1 0;min-height:130px;overflow:auto;padding:0 0 10px;margin:0;list-style:none}
-.ws.z-lekcja .files{flex:0 0 auto;min-height:0;max-height:35%}
-.files li{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 18px;min-height:36px;font-family:var(--mono);font-size:.92rem;cursor:pointer}
+.ws-zad table:has(th) tr{display:table-row}
+.ws-zad table:has(th) :is(td,th){display:table-cell;padding:6px 12px 6px 0;border-top:1px solid var(--line)}
+.ws-zad h3{font-size:1.05em}
+.ws-zad .opis pre{font-size:.93em;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.plik-btn{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;flex:none}
+.plik-btn .btn{flex:1 1 auto;padding:4px 7px}
+.files{position:relative;flex:1 1 0;min-height:130px;overflow:auto;padding:0 0 10px;margin:0;list-style:none;font-size:calc(1rem*var(--z,1))}
+.ws.z-lekcja .files{flex:0 1 auto;min-height:88px;max-height:max(170px,26vh)}
+.files li{border-left:4px solid transparent}
+.files .nm{display:flex;align-items:center;gap:8px;width:100%;min-height:2.5em;padding:4px 12px 4px calc(12px + var(--poz,0)*18px);background:none;border:none;text-align:left;font-family:var(--mono);font-size:.95em}
+.files .nm span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .nm small{font:600 .84em 'Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.files .nm:focus-visible{outline-offset:-3px}
 .files li:hover{background:var(--bg2)}
-.files li.active{background:var(--panel)}
-.files li .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.files li .ac{display:none}
-.files li:hover .ac,.files li.active .ac{display:flex}
-.files li .ac .ikb{padding:4px;font-size:.85rem}
-.files .folder{color:var(--muted);min-height:0;padding-top:8px;cursor:default}
-.files .folder:hover{background:none}
-.ws-side.drag{outline:2px dashed var(--accent);outline-offset:-4px}
+.files li.folder .nm span{font-weight:700}
+.files li.active .nm span{font-weight:700}
+.files li.active{border-left-color:var(--accent)}
+.files li.wybrany{background:var(--zazn);border-left-color:var(--accent)}
+.files .nm span{white-space:nowrap}
+.files li.wybrany .nm span{white-space:normal;overflow-wrap:anywhere}
+.files .ac{display:none}
+.files li.wybrany .ac{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px calc(12px + var(--poz,0)*18px)}
+.files .ac button{background:var(--przycisk);border:1px solid var(--obrys);border-radius:7px;min-height:2.3em;padding:2px 9px;font-size:.87em;font-weight:600;white-space:nowrap}
+.files .ac button:hover{background:var(--bg2);border-color:var(--ramka)}
+.files .pusty{color:var(--muted);font-size:.87em;padding:2px 12px 6px calc(30px + var(--poz,0)*18px)}
+.files .pusty:hover{background:none}
+.ws.drag .ws-side{outline:3px dashed var(--accent);outline-offset:-5px}
+.ws.drag iframe{pointer-events:none}
 
 .ws-ed{display:flex;flex-direction:column;min-height:0}
-.toolbar,.out-bar{display:flex;align-items:center;gap:8px;padding:0 12px;min-height:52px;border-bottom:1px solid var(--line);flex:none}
-.toolbar .fname{font-family:var(--mono);font-size:.92rem;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toolbar .btn{padding:7px 14px;font-size:.95rem}
-.ed-host{flex:1;min-height:0;position:relative}
-.ed-host .CodeMirror{height:100%;font-family:var(--mono);font-size:var(--fs);line-height:1.55}
-.ed-host .CodeMirror .cm-comment{color:#9aa1ab}
-.ed-host .CodeMirror-linenumber{color:#6b7078!important}
-.ed-host textarea.fallback{width:100%;height:100%;resize:none;border:none;background:var(--kod);color:var(--text);font-family:var(--mono);font-size:var(--fs);padding:12px;tab-size:4;outline:none}
-.bin-view{position:absolute;inset:0;overflow:auto;padding:20px;background:var(--kod);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.bin-view img{max-width:100%;max-height:60vh}
+.toolbar,.out-bar,.karty{display:flex;align-items:center;gap:6px;padding:6px 12px;min-height:54px;background:var(--bg2);flex:none}
+.toolbar{flex-wrap:wrap}
+.toolbar .fname{font-family:var(--mono);font-size:.95rem;font-weight:600;flex:1;min-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolbar .btn{padding:7px 12px;font-size:.95rem}
+.toolbar [data-a="uruchom"]{min-width:104px}
+.ed-host{flex:1;min-height:0;position:relative;background:var(--kod);color:var(--kod-tekst)}
+.ed-host .CodeMirror{height:100%;font-family:var(--mono);font-size:calc(16px*var(--z,1));line-height:1.55}
+.ed-host .CodeMirror,.ed-host .CodeMirror-gutters{background:var(--kod)!important}
+.ws .ed-host .CodeMirror{color:var(--kod-tekst)}
+.ed-host .CodeMirror span{color:inherit}
+.ed-host .CodeMirror :is(.cm-tag,.cm-keyword,.cm-builtin,.cm-def,.cm-meta){color:#a3bdd3}
+.ed-host .CodeMirror :is(.cm-string,.cm-string-2){color:#b5c5ae}
+.ed-host .CodeMirror .cm-comment{color:#979da4}
+.ed-host .CodeMirror .cm-error{background:none;text-decoration:none}
+.ed-host .CodeMirror :is(.CodeMirror-matchingbracket,.CodeMirror-nonmatchingbracket){color:inherit!important;background:#ffffff1f;text-decoration:none!important}
+.ed-host .CodeMirror-linenumber{color:#858a90!important}
+.ed-host .CodeMirror-activeline-background{background:#ffffff08!important}
+.ed-host .CodeMirror-cursor{border-left:2px solid var(--kod-tekst)!important}
+.ed-host .CodeMirror div.CodeMirror-selected,.ed-host .CodeMirror-focused div.CodeMirror-selected{background:#3e4a55!important}
+.ed-host .CodeMirror .linia-blad{background:#453d3a}
+.ed-host textarea.fallback{width:100%;height:100%;resize:none;border:none;background:var(--kod);color:var(--kod-tekst);font-family:var(--mono);font-size:calc(16px*var(--z,1));line-height:1.55;padding:12px;tab-size:4;outline:none}
+.bin-view{position:absolute;inset:0;overflow:auto;padding:20px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:flex-start;gap:12px;z-index:3}
+.bin-view img{zoom:var(--z,1);max-width:calc(100%*var(--z,1));max-height:60vh;order:1}
+.bin-view .card-actions{margin:0}
 
 details.menu{position:relative}
 details.menu summary{list-style:none}
 details.menu summary::-webkit-details-marker{display:none}
-details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--panel);border-radius:10px;padding:6px;min-width:240px;box-shadow:0 10px 30px #0009}
-.menu-list button{display:block;width:100%;text-align:left;background:none;border:none;border-radius:6px;padding:9px 12px;font-size:.95rem}
-.menu-list button:hover{background:var(--hover)}
+details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--karta);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:260px;box-shadow:0 10px 30px #00000040}
+.menu-list button{display:block;width:100%;text-align:left;background:none;border:none;border-radius:6px;min-height:42px;padding:8px 12px}
+.menu-list button:hover{background:var(--zazn)}
 .menu-list hr{border:none;border-top:1px solid var(--line);margin:6px 0}
 
-.ws-out{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
-.out-bar .lbl{color:var(--muted);font-weight:600;font-size:.95rem}
-.out-bar select{background:var(--panel);border:none;border-radius:6px;padding:5px 8px;font-size:.9rem;max-width:260px}
+.ws-out{display:flex;flex-direction:column;min-height:0}
+.out-bar .lbl{font-weight:700}
+.out-bar select{max-width:260px}
 .okno{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg2)}
-.karty{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:52px;flex:none}
-.karta{align-self:flex-end;max-width:300px;background:#fff;color:#1b1c1e;border-radius:10px 10px 0 0;padding:9px 18px;font-size:.95rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.karta.pusta{color:#70747a;font-weight:400}
-.karty select{background:var(--panel);border:none;border-radius:6px;padding:5px 8px;font-size:.9rem;max-width:200px}
-.preview-wrap{flex:1;min-height:0;background:#fff;position:relative}
-.preview-wrap iframe{width:100%;height:100%;border:none;background:#fff;display:block}
-.console{flex:1;min-height:0;overflow:auto;margin:0;padding:14px 16px;background:var(--kod);font-family:var(--mono);font-size:var(--fs);line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.console.small{flex:none;max-height:170px;font-size:.92rem}
+.karty{padding-bottom:0}
+.karta{align-self:flex-end;max-width:300px;background:var(--strona);color:#1b1c1e;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:9px 18px;font-size:.95rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.karta.pusta{color:#5c6066;font-weight:400}
+.karta:empty{visibility:hidden}
+.karty select{max-width:180px;min-height:36px}
+.karty .btn,.karty select{margin-bottom:6px}
+.karty .btn{flex:none}
+.preview-wrap{flex:1;min-height:0;background:var(--strona);position:relative;overflow:hidden}
+.preview-wrap iframe{width:100%;height:100%;border:none;background:var(--strona);color-scheme:light;display:block}
+.przyblizone .preview-wrap iframe{width:calc(100%/var(--z));height:calc(100%/var(--z));transform:scale(var(--z));transform-origin:0 0}
+.ws-out:fullscreen{border:none}
+.ws-out:fullscreen .console{display:none}
+.console{flex:1;min-height:0;overflow:auto;margin:0;padding:14px 16px;background:var(--karta);font-family:var(--mono);font-size:calc(16px*var(--z,1));line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.console.small{flex:none;max-height:170px;background:var(--karta);border-top:1px solid var(--line);border-left:4px solid var(--ramka);font-family:inherit;font-size:calc(15.2px*max(1,var(--z,1)))}
 .console.small:empty{display:none}
-.console .err{color:var(--err)} .console .warn{color:var(--warn)} .console .info{color:var(--accent)} .console .in{color:var(--ok)} .console .dim{color:#82868e} .console .ok{color:var(--ok)}
-.console img{max-width:100%;background:#fff;border-radius:6px;margin:6px 0;display:block}
+.console.small div+div{margin-top:8px}
+.console.small div{color:var(--text)}
+.console .err{color:var(--err)} .console .warn{color:var(--warn)} .console .info{color:var(--accent)} .console .in,.console .ok{color:var(--ok)} .console .dim{color:var(--muted);font-size:inherit}
+.console .po-polsku{display:block;background:var(--err-tlo);color:var(--text);border-left:5px solid var(--err);border-radius:6px;padding:10px 14px;margin:8px 0;font:600 1em/1.45 'Segoe UI',system-ui,sans-serif}
+.console details{margin:0 0 8px;color:var(--muted)}
+.console details pre{margin:6px 0 0;white-space:pre-wrap;font:inherit}
+.console img{zoom:var(--z,1);max-width:calc(100%*var(--z,1));background:#fff;border-radius:6px;margin:6px 0;display:block}
 .stdin-box{border-bottom:1px solid var(--line)}
 .stdin-box summary{padding:8px 14px;font-size:.9rem;color:var(--muted)}
-.stdin-box textarea{width:100%;height:80px;resize:vertical;border:none;background:var(--kod);padding:10px 14px;font-family:var(--mono);outline:none}
+.stdin-box textarea{font-size:calc(1rem*var(--z,1));width:100%;height:80px;resize:vertical;border:none;background:var(--karta);padding:10px 14px;font-family:var(--mono)}
+
+/* ---------- przybliżanie: każde okno ma swój pasek ---------- */
+.zoom{flex:none;display:flex;align-items:center;gap:4px;min-height:38px;padding:3px 8px;background:var(--bg2);border-top:1px solid var(--line);font-size:.85rem;container-type:inline-size}
+@container (max-width:310px){.zoom .ukryj span{display:none}}
+.zoom .ukryj{margin-right:auto;gap:4px}
+.zoom button{min-height:30px;padding:1px 8px;font-size:inherit}
+.zoom .ile{background:none;border:none;border-radius:6px;min-width:50px;padding:1px 4px;color:var(--muted);font-weight:600}
+.zoom .ile:hover{color:var(--text);text-decoration:underline}
+.zoom .btn{background:none;border-color:var(--line);color:var(--muted)}
+.zoom .btn:hover{background:var(--przycisk);color:var(--text)}
+.zoom .btn[aria-disabled="true"],.zoom .btn[aria-disabled="true"]:hover{background:none;opacity:.5}
+.okno-z{display:contents}
+.zoom[data-dla$=":zadania"]{border-top:none;border-bottom:1px solid var(--line)}
+.ws:not(.z-lekcja) .zoom[data-dla$=":zadania"]{display:none}
+header .zoom{container-type:normal;background:none;border:none;padding:0;min-height:0;font-size:.9rem}
+header .zoom button{min-height:36px}
+
+/* ---------- ukrywanie i zmiana wielkości okien ---------- */
+.pokaz{display:none;align-items:center;justify-content:center;flex:none;width:100%;min-height:40px;background:var(--bg2);border:none;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:600}
+.pokaz:hover{background:var(--zazn);color:var(--text)}
+.pokaz:focus-visible{outline-offset:-3px}
+.ukryte>:not(.pokaz){display:none!important}
+.ukryte>.pokaz{display:flex}
+.ws.z-lekcja.wlasne .ws-zad{min-height:90px}
+.ws.z-lekcja.wlasne .files{flex:0 1 calc(var(--wp)*100%);min-height:44px;max-height:none}
+.ws.z-lekcja.bez-zadan .files{flex:1 1 0;max-height:none}
+.dzielnik{display:flex;align-items:center;justify-content:center;background:var(--bg2);border:solid var(--line);border-width:0 1px;cursor:col-resize;touch-action:none;overflow:hidden}
+.dzielnik::after{content:"";width:3px;height:40px;border-radius:2px;background:var(--ramka)}
+.dzielnik:hover{background:var(--zazn)}
+.dzielnik[data-d="pliki"]{flex:none;height:10px;border-width:0 0 1px;cursor:row-resize}
+.dzielnik[data-d="pliki"]::after{width:40px;height:3px}
+.ws:is(:not(.z-lekcja),.bez-zadan,.bez-plikow) .dzielnik[data-d="pliki"]{display:none}
+.ws.ciagnie{user-select:none}
+.ws.ciagnie iframe{pointer-events:none}
+.ws-out:fullscreen .ukryj{visibility:hidden}
+@media (min-width:701px){.ws-ed>.pokaz,.ws-out>.pokaz{flex:1;min-height:0;border:none;writing-mode:vertical-rl;transform:rotate(180deg)}}
+@media (min-width:981px){.bez-lewej .ws-side .pokaz{flex:1;min-height:0;border:none;writing-mode:vertical-rl;transform:rotate(180deg)}}
 
 /* ---------- okna, komunikaty ---------- */
-.toast-box{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:100;align-items:center;pointer-events:none}
-.toast{background:var(--panel);padding:11px 18px;border-radius:10px;box-shadow:0 8px 24px #000a;max-width:90vw}
-.toast.warn{color:var(--warn)} .toast.err{color:var(--err)}
-.modal{position:fixed;inset:0;background:#000a;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:var(--bg2);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:24px 28px;position:relative}
+.toast-box{position:fixed;bottom:50px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:100;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+body[data-widok="materialy"] .toast-box{bottom:88px}
+.toast{display:flex;align-items:center;gap:16px;background:var(--karta);color:var(--text);padding:11px 18px;border:1px solid var(--ramka);border-radius:10px;box-shadow:0 8px 24px #00000059}
+.toast button{pointer-events:auto;background:var(--accent);color:var(--na);border:none;white-space:nowrap;border-radius:7px;min-height:34px;padding:2px 14px;font-weight:700}
+.toast button:hover{background:var(--akcent2)}
+.modal{position:fixed;inset:0;background:#000000b3;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--karta);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px #00000059;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:24px 28px;position:relative}
+.modal-box:focus{outline:none}
 .modal-box.waski{max-width:460px}
-.modal-box h2{margin:0 32px 12px 0;font-size:1.3rem}
-.modal-box .x{position:absolute;right:14px;top:14px;background:none;border:none;font-size:1.6rem;line-height:1;color:var(--muted)}
+.modal-box h2{margin:0 0 10px;font-size:1.3rem;line-height:1.3;overflow-wrap:anywhere}
+.modal-box:has(>.x)>h2{margin-right:110px}
+.modal-box p{margin:0 0 12px}
+.modal-box .x{position:absolute;right:18px;top:18px}
 .modal-box img{max-width:100%;display:block;margin:auto}
-.modal-box code{background:var(--kod);border-radius:5px;padding:2px 6px;font-family:var(--mono);font-size:.92em}
+.modal-box code{background:var(--bg2);border-radius:5px;padding:2px 6px;font-family:var(--mono);font-size:.92em}
+.modal-box dl{margin:0}
+.modal-box dt{font-weight:700;margin-top:14px}
+.modal-box dd{margin:2px 0 0}
+.pole{display:block;margin:0 0 12px;font-weight:600}
+.pole input,.pole select{display:block;width:100%;min-height:46px;margin-top:5px;font-weight:400;font-size:1.05rem}
+.pole-info{min-height:1.5em;color:var(--muted);overflow-wrap:anywhere}
+.pole-info.blad{color:var(--err);font-weight:600}
 
-@media (max-width:980px){
+/* węższe okno: połowa ekranu, powiększenie 150%, tablet – kod i wynik obok siebie, zadania i pliki nad nimi */
+@media (max-width:1150px){
+  .ws,.ws.z-lekcja{--l:290px}
+  header.top{flex-wrap:wrap}
+}
+@media (min-width:981px) and (max-width:1150px){
+  .plik-btn{padding:8px;gap:4px;flex-wrap:nowrap}
+  .plik-btn .btn{padding:4px 5px}
+  .zad-top{flex-wrap:nowrap}
+  .zad-top .btn{padding:4px 7px}
+  .toolbar .btn,.toolbar [data-a="uruchom"]{padding:7px 8px;min-width:0;font-size:.9rem}
+  .toolbar .fname{min-width:56px}
+  .karty select{max-width:120px}
+}
+@media (min-width:981px) and (max-height:600px){
+  .ws.z-lekcja .ws-zad{min-height:44%}
+  .zoom{min-height:32px;padding:2px 8px}
+  .zoom button{min-height:26px}
+}
+@media (min-width:701px) and (max-width:980px){
+  .ws{grid-template-columns:var(--kol2);grid-template-rows:auto minmax(0,1fr)}
+  .ws .dzielnik:not([data-d="kod"]){display:none}
+  .toolbar .btn{padding:7px 9px}
+  .ws-side{grid-column:1/-1;max-height:34vh;border-bottom:1px solid var(--line)}
+  .ws .files{flex:0 1 auto;min-height:60px}
+  .ws.z-lekcja .ws-side{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr) auto;height:max(180px,32vh)}
+  .ws.z-lekcja .ws-zad{grid-row:1/3;min-height:0;border-bottom:none;border-right:1px solid var(--line)}
+  .ws.z-lekcja .ws-side .zoom[data-dla]{grid-row:3;grid-column:1;border:none;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+  .ws.z-lekcja .ws-side .zoom[data-dla$=":pliki"]{grid-column:2;border-right:none}
+  .ws.z-lekcja .plik-btn,.ws.z-lekcja .files{grid-column:2}
+  .ws.z-lekcja:is(.bez-zadan,.bez-plikow) .ws-side{display:flex}
+  .ws.bez-lewej .ws-side{flex-direction:row;height:auto}
+  .ws.bez-lewej .ws-side .pokaz{flex:1}
+}
+@media (max-width:700px){
   main{overflow:auto}
   .view.active{display:block;height:auto}
   #v-materialy{overflow:visible}
   .ws,.ws.z-lekcja{display:block;height:auto}
-  .ws-side{border:none}
-  .ws-zad{max-height:none}
-  .files{min-height:0}
-  .ws-ed,.ws-out{height:65vh;border:none;border-top:1px solid var(--line)}
-}
-@media (max-width:600px){
-  header.top{flex-wrap:wrap;gap:4px 12px;padding:8px 12px}
-  nav.tabs button{padding:8px 10px}
-  .mat-wrap{padding:24px 16px 0}
+  .ws-side{display:block}
+  .ws.z-lekcja .ws-zad{overflow:visible}
+  .ws .files,.ws.z-lekcja .files{max-height:none;min-height:0}
+  .ws-ed,.ws-out{height:max(380px,65vh);border:none}
+  .ws .ukryte{height:auto}
+  .ws .dzielnik{display:none}
+  .toolbar{position:relative}
+  details.menu{position:static}
+  details.menu .menu-list{left:12px;right:12px;min-width:0}
+  header.top{gap:6px 12px;padding:8px 12px}
+  nav.tabs{order:3;flex:1 0 100%}
+  nav.tabs button{flex:1;padding:8px 6px}
+  .zoom,#teacherChip{display:none}
+  .mat-wrap{padding:20px 14px 0}
   h1{font-size:1.6rem}
   .wybor{grid-template-columns:repeat(2,1fr)}
-  .wybor a{height:100px}
+  .wybor a{height:104px;font-size:2.2rem}
+  details.dzial>summary,ol.lekcje a{padding-left:14px;padding-right:14px}
+  #matTresc.lekcja{padding:16px 16px 0}
+  .pasek{margin:24px -16px 0;padding:10px 16px}
+  .pasek .obok{margin-left:0;flex:1 0 100%;flex-wrap:nowrap}
+  .pasek .obok .btn{flex:1;padding:7px 8px}
   .poziomy{grid-template-columns:1fr}
+  .qz label{flex-wrap:wrap}
   .tresc td{display:block;border:none;padding:2px 0}
   .tresc tr{display:block;padding:8px 0;border-top:1px solid var(--line)}
   .tresc tr:last-child td{border:none}
-  .toolbar .fname{display:none}
 }
+@media (forced-colors:active){.active,.wybrany,[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}}
 </style>
 </head>
 <body>
@@ -276,20 +445,20 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
   <a class="brand" href="#materialy">Informatyka</a>
   <nav class="tabs" id="tabs">
     <button data-view="materialy">Lekcje</button>
-    <button data-view="html">HTML</button>
-    <button data-view="python">Python</button>
-    <button data-view="cpp" class="hidden">C++</button>
+    <button data-view="html">Edytor HTML</button>
+    <button data-view="python">Edytor Python</button>
+    <button data-view="cpp" class="hidden">Edytor C++</button>
   </nav>
   <div class="top-right">
     <span class="chip hidden" id="teacherChip">wersja nauczyciela</span>
-    <button class="btn sm tylko-edytor" id="fsMinus" title="Mniejszy kod">A−</button>
-    <button class="btn sm tylko-edytor" id="fsPlus" title="Większy kod">A+</button>
+    <span class="zapis tylko-edytor" id="zapis"></span>
+    <div class="tylko-lekcje" id="zoomLekcji"></div>
     <button class="btn sm tylko-edytor" id="helpBtn">Pomoc</button>
   </div>
 </header>
 
 <main>
-  <section class="view" id="v-materialy">
+  <section class="view" id="v-materialy" data-zoom="lekcje">
     <div class="mat-wrap">
       <div class="mat-top hidden" id="matTop">
         <input type="search" id="matSzukaj" placeholder="Szukaj lekcji">
@@ -307,11 +476,10 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
   <section class="view" id="v-cpp"></section>
 </main>
 
-<div class="toast-box" id="toasts"></div>
+<div class="toast-box" id="toasts" role="status"></div>
 <div id="druk"></div>
 <input type="file" id="fileInput" multiple hidden>
 <input type="file" id="dirInput" webkitdirectory multiple hidden>
-<input type="file" id="zipInput" accept=".zip,application/zip" hidden>
 
 <script>
 /* =====================================================================
@@ -335,7 +503,7 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
    Kod piszesz między R` a ` dokładnie tak, jak w edytorze. Nie używaj w nim znaku ` (grawis).
    Zamykający znacznik skryptu zapisuj jako <\/script>, a początek komentarza HTML jako <\!--
    (strona sama zamieni je na właściwe znaki).
-   Najwygodniej: nauczyciel.html → „➕ Nowy materiał” – generator przygotuje gotowy kod lekcji.
+   Najwygodniej: nauczyciel.html → „Nowy materiał” – generator przygotuje gotowy kod lekcji.
    ===================================================================== */
 window.__bledyDanych = [];
 window.addEventListener("error", function (e) { window.__bledyDanych.push(e.message + (e.lineno ? " (linia " + e.lineno + ")" : "")); });
@@ -2294,7 +2462,7 @@ KLASY.push({
 ` },
       ], },
     { tytul: "Podstrony i nawigacja", typ: "html",
-      opis: "<p>Strona może składać się z kilku plików. Łączy je <b>menu</b>, czyli te same linki na każdej podstronie. Strona główna zawsze nazywa się <code>index.html</code>. Nowy plik tworzysz przyciskiem <b>+</b> nad listą plików, a menu wpisujesz w znaczniku <code>&lt;nav&gt;</code>.</p><h3>Co można wpisać w href</h3><table><tr><td><code>href=\"galeria.html\"</code></td><td>plik, który leży obok</td></tr><tr><td><code>href=\"strony/galeria.html\"</code></td><td>plik w folderze <code>strony</code></td></tr><tr><td><code>href=\"../index.html\"</code></td><td>plik jeden folder wyżej</td></tr><tr><td><code>href=\"galeria.html#koty\"</code></td><td>konkretne miejsce na innej podstronie: to, które ma <code>id=\"koty\"</code></td></tr></table>",
+      opis: "<p>Strona może składać się z kilku plików. Łączy je <b>menu</b>, czyli te same linki na każdej podstronie. Strona główna zawsze nazywa się <code>index.html</code>. Nowy plik tworzysz przyciskiem <b>Nowy plik</b> nad listą plików, a menu wpisujesz w znaczniku <code>&lt;nav&gt;</code>.</p><h3>Co można wpisać w href</h3><table><tr><td><code>href=\"galeria.html\"</code></td><td>plik, który leży obok</td></tr><tr><td><code>href=\"strony/galeria.html\"</code></td><td>plik w folderze <code>strony</code></td></tr><tr><td><code>href=\"../index.html\"</code></td><td>plik jeden folder wyżej</td></tr><tr><td><code>href=\"galeria.html#koty\"</code></td><td>konkretne miejsce na innej podstronie: to, które ma <code>id=\"koty\"</code></td></tr></table>",
       zadania: [
         "W podglądzie kliknij „Galeria”. Zauważ, że nie da się stamtąd wrócić, bo nie ma tam menu.",
         "Dodaj do galerii takie samo menu, jakie jest na stronie głównej.",
@@ -2476,7 +2644,7 @@ h1, p {
         "Wspólne menu na każdej stronie.",
       ], },
     { tytul: "Projekt strony – część 2 i oddanie", typ: "projekt",
-      opis: "<p>Kryteria: poprawny szkielet każdej strony, działające menu, min. 3 obrazy z <code>alt</code>, lista, tabela lub galeria, wspólny plik CSS, podpisane źródła zdjęć. Oddanie: <b>Pliki ▾ → Pobierz cały projekt (ZIP)</b>.</p>",
+      opis: "<p>Kryteria: poprawny szkielet każdej strony, działające menu, min. 3 obrazy z <code>alt</code>, lista, tabela lub galeria, wspólny plik CSS, podpisane źródła zdjęć. Oddanie: <b>Więcej → Pobierz cały projekt (ZIP)</b>.</p>",
       zadania: [
         "Sprawdź podpowiedzi pod podglądem – nie może być ostrzeżeń o brakujących plikach.",
         "Pobierz projekt jako ZIP i oddaj nauczycielowi.",
@@ -3368,43 +3536,86 @@ int main() {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ikona = d => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const IK = {
-  wroc: ikona("M15 5l-7 7 7 7"), dalej: ikona("M9 5l7 7-7 7"), plus: ikona("M12 5v14M5 12h14"),
-  wgraj: ikona("M12 16V4M7 9l5-5 5 5M5 20h14"), pobierz: ikona("M12 4v12M7 11l5 5 5-5M5 20h14"),
-  zmien: ikona("M4 20l1-4L16 5l3 3L8 19z"), usun: ikona("M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"),
-  pelny: ikona("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"),
-};
 const TRYB_NAUCZYCIELA = typeof ROZWIAZANIA !== "undefined";   // tylko w pliku nauczyciel.html
 
-function toast(msg, typ = "", ms = 3200) {
+/* krótki komunikat na dole; akcja: [napis, funkcja] dodaje przycisk, np. „Cofnij” */
+function toast(msg, typ = "", ms = 3500, akcja = null) {
   const t = document.createElement("div");
-  t.className = "toast " + typ; t.textContent = msg;
+  t.className = "toast " + typ;
+  t.append(Object.assign(document.createElement("span"), { textContent: msg }));
+  if (akcja) {
+    const b = Object.assign(document.createElement("button"), { textContent: akcja[0] });
+    b.onclick = () => { t.remove(); akcja[1](); };
+    t.append(b);
+  }
+  for (const x of $$("#toasts .toast")) if (!$("button", x)) x.remove();
   $("#toasts").appendChild(t);
-  setTimeout(() => t.remove(), ms);
+  setTimeout(() => t.remove(), akcja ? 20000 : Math.max(ms, 6000));
 }
+const OKNA = [];      // otwarte okna (funkcje zamykające); na wierzchu jest ostatnie
 function modal(html, opts = {}) {
-  const m = document.createElement("div");
+  const m = document.createElement("div"), wroc = document.activeElement, od = performance.now();
   m.className = "modal";
-  m.innerHTML = `<div class="modal-box ${opts.klasa || ""}">${opts.bezX ? "" : '<button class="x" title="Zamknij">×</button>'}${html}</div>`;
-  const zamknij = () => { m.remove(); document.removeEventListener("keydown", onKey); opts.poZamknieciu && opts.poZamknieciu(); };
-  const onKey = e => { if (e.key === "Escape") zamknij(); };
-  m.addEventListener("click", e => { if (e.target === m || e.target.classList.contains("x")) zamknij(); });
+  m.innerHTML = `<div class="modal-box ${opts.klasa || ""}" role="dialog" aria-modal="true" tabindex="-1">${html}${opts.bezX ? "" : '<button class="btn sm x">Zamknij</button>'}</div>`;
+  const box = $(".modal-box", m), tytul = $("h2", m);
+  if (tytul) box.setAttribute("aria-label", tytul.textContent);
+  const tlo = wl => { for (const e of $$("body > header, body > main")) e.inert = wl; };
+  const zamknij = () => {
+    if (!m.isConnected) return;
+    m.remove(); document.removeEventListener("keydown", onKey);
+    OKNA.splice(OKNA.indexOf(zamknij), 1);
+    if (!OKNA.length) tlo(false);
+    if (wroc && wroc.isConnected) wroc.focus({ preventScroll: true });
+    opts.poZamknieciu && opts.poZamknieciu();
+  };
+  const onKey = e => { if (e.key === "Escape" && OKNA[OKNA.length - 1] === zamknij) zamknij(); };
+  // kliknięcie w tło zamyka okno, ale nie dwuklik, który je otworzył, i nie zaznaczanie tekstu myszą wyjechane poza okno
+  let naTle = false;
+  m.addEventListener("mousedown", e => { naTle = e.target === m && performance.now() - od > 500; });
+  m.addEventListener("click", e => { if ((e.target === m && naTle) || e.target.closest(".x")) zamknij(); });
   document.addEventListener("keydown", onKey);
   document.body.appendChild(m);
+  OKNA.push(zamknij); tlo(true);
+  ($(".x", m) || box).focus();
   return { el: m, zamknij };
 }
-/* okno z wyborem; opcje: [[wartość, napis], …]; zwraca wartość albo null */
+/* okno z wyborem; opcje: [[wartość, napis, klasa przycisku], …]; pierwsza jest domyślna (Enter); zwraca wartość albo null */
 function zapytaj(tytul, tekst, opcje) {
   return new Promise(res => {
     let wynik = null;
-    const m = modal(`<h2>${esc(tytul)}</h2><p>${esc(tekst)}</p><div class="card-actions">${opcje.map((o, i) => `<button class="btn ${i ? "" : "primary"}" data-o="${o[0]}">${esc(o[1])}</button>`).join("")}</div>`, { klasa: "waski", poZamknieciu: () => res(wynik) });
+    const m = modal(`<h2>${esc(tytul)}</h2>${tekst ? `<p>${esc(tekst)}</p>` : ""}<div class="card-actions">${opcje.map((o, i) => `<button class="btn ${o[2] || (i ? "" : "primary")}" data-o="${esc(o[0])}">${esc(o[1])}</button>`).join("")}</div>`, { klasa: "waski", bezX: true, poZamknieciu: () => res(wynik) });
     m.el.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b) { wynik = b.dataset.o; m.zamknij(); } });
     $("[data-o]", m.el).focus();
   });
 }
-const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+/* okno z polem na nazwę (zamiast prompt); sprawdz(nazwa, folder) zwraca { blad } albo { sciezka, info }; wynik: ścieżka albo null */
+function zapytajNazwe({ tytul, etykieta, wartosc = "", przyklad = "", przycisk, foldery = [], folder = "", sprawdz }) {
+  return new Promise(res => {
+    let wynik = null;
+    const m = modal(`<form autocomplete="off"><h2>${esc(tytul)}</h2>
+      <label class="pole">${esc(etykieta)}<input name="nazwa" value="${esc(wartosc)}" placeholder="${przyklad ? "np. " + esc(przyklad) : ""}" spellcheck="false" maxlength="60"></label>
+      ${foldery.length ? `<label class="pole">W folderze<select name="folder"><option value="">bez folderu</option>${foldery.map(f => `<option value="${esc(f)}" ${f === folder ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></label>` : ""}
+      <p class="pole-info" role="status"></p>
+      <div class="card-actions"><button class="btn primary">${esc(przycisk)}</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form>`, { klasa: "waski", bezX: true, poZamknieciu: () => res(wynik) });
+    const f = $("form", m.el), n = f.elements.nazwa, info = $(".pole-info", f);
+    const licz = () => sprawdz(n.value.trim(), f.elements.folder ? f.elements.folder.value : folder);
+    f.addEventListener("input", () => { const r = licz(); info.classList.remove("blad"); info.textContent = r.blad ? "" : r.info || ""; });
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const r = licz();
+      if (r.blad) { info.classList.add("blad"); info.textContent = r.blad; n.focus(); return; }
+      wynik = r.sciezka; m.zamknij();
+    });
+    $("[data-anuluj]", f).onclick = () => m.zamknij();
+    n.focus();
+    n.setSelectionRange(0, wartosc.lastIndexOf(".") > 0 ? wartosc.lastIndexOf(".") : wartosc.length);   // jak w Windows: sama nazwa, bez końcówki
+  });
+}
+/* pamięć przeglądarki; to, co się nie mieści albo jest zablokowane, trzymamy do zamknięcia karty */
+const PAMIEC = new Map();
+const lsGet = k => { if (PAMIEC.has(k)) return PAMIEC.get(k); try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); PAMIEC.delete(k); return true; } catch { PAMIEC.set(k, v); return false; } };
+const lsDel = k => { PAMIEC.delete(k); try { localStorage.removeItem(k); } catch { /* brak dostępu */ } };
 
 function wczytajSkrypt(src, ms = 20000) {
   return new Promise((res, rej) => {
@@ -3469,6 +3680,19 @@ function bajtyNaWpis(path, bytes) {
   }
   return { d: bajtyNaDataUrl(bytes, mimeDla(path)) };
 }
+/* duże zdjęcie (np. z telefonu) zmniejszamy, bo inaczej praca nie mieści się w pamięci przeglądarki */
+async function zmniejszZdjecie(nazwa, blob) {
+  if (!/\.(jpe?g|png|webp|bmp)$/i.test(nazwa) || blob.size < 250000) return null;
+  try {
+    const o = await createImageBitmap(blob), k = Math.min(1, 1200 / Math.max(o.width, o.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(o.width * k); c.height = Math.round(o.height * k);
+    c.getContext("2d").drawImage(o, 0, 0, c.width, c.height);
+    let d = c.toDataURL(/\.png$/i.test(nazwa) ? "image/png" : /\.webp$/i.test(nazwa) ? "image/webp" : "image/jpeg", .82);
+    if (d.length > 800000) d = c.toDataURL("image/webp", .82);
+    return d.length < blob.size * 1.37 ? { d } : null;
+  } catch { return null; }
+}
 const wpisNaBajty = w => w.d !== undefined ? dataUrlNaBajty(w.d) : new TextEncoder().encode(w.t);
 function wpisNaDataUrl(path, w) {
   if (w.d !== undefined) return w.d;
@@ -3506,11 +3730,11 @@ function wczytajCodeMirror() {
     try {
       wczytajCss(B + "lib/codemirror.css");
       wczytajCss(B + "theme/material-darker.css");
-      await wczytajSkrypt(B + "lib/codemirror.js", 12000);
-      const opt = p => wczytajSkrypt(B + p, 12000).catch(() => {});
+      await wczytajSkrypt(B + "lib/codemirror.js", 6000);
+      const opt = p => wczytajSkrypt(B + p, 6000).catch(() => {});
       await Promise.all(["mode/xml/xml.js", "mode/javascript/javascript.js", "mode/css/css.js", "mode/python/python.js", "mode/clike/clike.js",
-        "addon/edit/closebrackets.js", "addon/edit/matchbrackets.js", "addon/fold/xml-fold.js", "addon/selection/active-line.js", "addon/comment/comment.js"].map(opt));
-      await Promise.all(["mode/htmlmixed/htmlmixed.js", "addon/edit/closetag.js"].map(opt));
+        "addon/edit/matchbrackets.js", "addon/selection/active-line.js", "addon/comment/comment.js"].map(opt));
+      await opt("mode/htmlmixed/htmlmixed.js");
     } catch (e) { console.warn(e); }
     return !!window.CodeMirror;
   })();
@@ -3535,22 +3759,26 @@ class Edytor {
       this.docs = new Map();
       this.cm = CodeMirror(host, {
         theme: "material-darker", lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
-        autoCloseBrackets: true, matchBrackets: true, autoCloseTags: true, styleActiveLine: true, lineWrapping: true,
+        matchBrackets: true, styleActiveLine: true, lineWrapping: true, screenReaderLabel: "Kod",
         extraKeys: {
           "Ctrl-Enter": () => this.onRun(), "Cmd-Enter": () => this.onRun(),
           "Ctrl-/": "toggleComment", "Cmd-/": "toggleComment",
           Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection(" ".repeat(cm.getOption("indentUnit")), "end"),
           "Shift-Tab": cm => cm.indentSelection("subtract"),
+          // Backspace na początku linii kasuje całe wcięcie (4 spacje), jak w IDLE
+          Backspace: cm => { const p = cm.getCursor(); if (cm.somethingSelected() || !/^ +$/.test(cm.getLine(p.line).slice(0, p.ch))) return CodeMirror.Pass; cm.replaceRange("", { line: p.line, ch: Math.ceil(p.ch / 4) * 4 - 4 }, p, "+delete"); },
+          Esc: cm => cm.getInputField().blur(),       // wyjście z pola kodu samą klawiaturą
         },
       });
-      this.cm.on("change", () => { if (!this.cicho) this.onChange(this.path, this.cm.getValue()); });
+      this.cm.on("change", () => { this.zaznaczBlad(0); if (!this.cicho) this.onChange(this.path, this.cm.getValue()); });
     } else {
       this.ta = document.createElement("textarea");
-      this.ta.className = "fallback"; this.ta.spellcheck = false;
+      this.ta.className = "fallback"; this.ta.spellcheck = false; this.ta.setAttribute("aria-label", "Kod");
       host.appendChild(this.ta);
       this.ta.addEventListener("input", () => this.onChange(this.path, this.ta.value));
       this.ta.addEventListener("keydown", e => {
-        if (e.key === "Tab") { e.preventDefault(); this.ta.setRangeText("    ", this.ta.selectionStart, this.ta.selectionEnd, "end"); this.onChange(this.path, this.ta.value); }
+        if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); this.ta.setRangeText("    ", this.ta.selectionStart, this.ta.selectionEnd, "end"); this.onChange(this.path, this.ta.value); }
+        if (e.key === "Escape") this.ta.blur();
         if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.onRun(); }
       });
     }
@@ -3562,22 +3790,32 @@ class Edytor {
       if (!doc) { doc = CodeMirror.Doc(tekst, trybCM(path)); this.docs.set(path, doc); }
       else if (doc.getValue() !== tekst) { this.cicho = true; doc.setValue(tekst); this.cicho = false; }
       this.cicho = true; this.cm.swapDoc(doc); this.cicho = false;
-      this.cm.setOption("autoCloseTags", /html?$/.test(rozszerzenie(path)));
       setTimeout(() => this.cm.refresh(), 0);
     } else { this.ta.value = tekst; }
   }
   zapomnij(path) { if (this.docs) this.docs.delete(path); }
   odswiez() { if (this.cm) this.cm.refresh(); }
   fokus() { this.cm ? this.cm.focus() : this.ta.focus(); }
+  cofnij() { this.fokus(); if (this.cm) this.cm.undo(); else document.execCommand("undo"); }
+  kursor(linia, znak) { if (this.cm) this.cm.setCursor(linia, znak); else { const p = this.ta.value.split("\n").slice(0, linia).join("\n").length + 1 + znak; this.ta.setSelectionRange(p, p); } }
+  /* podświetla linię z błędem (0 = zdejmuje podświetlenie) */
+  zaznaczBlad(nr) {
+    if (!this.cm) return;
+    if (this._blad) { this._blad[0].removeLineClass(this._blad[1], "background", "linia-blad"); this._blad = null; }
+    if (!nr || nr > this.cm.lineCount()) return;
+    const doc = this.cm.getDoc();
+    this._blad = [doc, doc.addLineClass(nr - 1, "background", "linia-blad")];
+    this.cm.scrollIntoView({ line: nr - 1, ch: 0 }, 60);
+  }
 }
 
 /* =====================================================================
    PRZESTRZEŃ ROBOCZA (pliki + edytor + wynik) – wspólna dla HTML/Python/C++
    ===================================================================== */
 const OPISY = {
-  html: { nazwa: "HTML", glowny: "index.html", nowy: "strona.html" },
-  python: { nazwa: "Python", glowny: "main.py", nowy: "program.py" },
-  cpp: { nazwa: "C++", glowny: "main.cpp", nowy: "program.cpp" },
+  html: { nazwa: "HTML", glowny: "index.html", przyklad: "kontakt.html" },
+  python: { nazwa: "Python", glowny: "main.py", przyklad: "gra.py" },
+  cpp: { nazwa: "C++", glowny: "main.cpp", przyklad: "program.cpp" },
 };
 const PRZESTRZENIE = {};
 
@@ -3587,11 +3825,22 @@ class Przestrzen {
     this.tryb = null;             // null = wolny edytor z zakładki; inaczej klucz lekcji, której kod jest otwarty
     this.lek = null;              // otwarta lekcja
     this.pliki = new Map();
-    this.aktywny = null;
-    this.stan = {};
+    this.aktywny = null;          // otwarty plik
+    this.wybrany = null;          // folder kliknięty na liście
+    this.stan = {};               // stan.foldery: foldery utworzone przez ucznia (mogą być puste)
     this.wczytaj(this.zapisane());
     this.zbudujDom();
     window.addEventListener("pagehide", () => this.zapiszTeraz());
+    // ta sama praca otwarta w drugiej karcie: bierzemy nowszą wersję, żeby karty nie nadpisywały się nawzajem
+    window.addEventListener("storage", e => {
+      if (PAMIEC.has(e.key)) return;      // w tej karcie jest nowsza, niezapisana praca
+      const dane = e.key === this.klucz() && e.newValue && !this.rozw && this.zapisane();
+      if (!dane) return;
+      this.edytor && this.edytor.docs && this.edytor.docs.clear();
+      this.wczytaj(dane); this.renderListe(); this.otworz(this.aktywny);
+      clearTimeout(this._zt); this._doZapisu = false; this.pokazZapis("ok");
+      this.poResecie && this.poResecie();
+    });
   }
   /* ----- zapis w przeglądarce: osobno wolny edytor i każda lekcja, osobno wersja ucznia i nauczyciela ----- */
   klucz(tryb = this.tryb) { return (TRYB_NAUCZYCIELA ? "pracownia-n" : "pracownia") + ":v2:" + this.id + (tryb ? ":" + tryb : ""); }
@@ -3599,6 +3848,7 @@ class Przestrzen {
     try { const d = JSON.parse(lsGet(this.klucz(tryb)) || "null"); return d && Array.isArray(d.pliki) && d.pliki.length ? d : null; } catch { return null; }
   }
   wczytaj(dane) {
+    this.wybrany = null;
     if (!dane) return this.ustawPliki(STARTOWE[this.id], null, false);
     this.pliki.clear();
     for (const [p, w] of dane.pliki) this.pliki.set(p, w);
@@ -3608,21 +3858,55 @@ class Przestrzen {
   zapisz() { clearTimeout(this._zt); this._zt = setTimeout(() => this.zapiszTeraz(), 400); this._doZapisu = true; }
   zapiszTeraz() {
     clearTimeout(this._zt);
-    if (!this._doZapisu || this.rozw) return;      // rozwiązań nauczyciela nie zapisujemy
-    this._doZapisu = false;
+    if (!this._doZapisu || this.rozw) return true;      // rozwiązań nauczyciela nie zapisujemy
     const ok = lsSet(this.klucz(), JSON.stringify({ pliki: [...this.pliki], aktywny: this.aktywny, stan: this.stan }));
-    if (!ok && !this._ostrzezono) { this._ostrzezono = true; toast("Pliki są za duże, żeby zapamiętać je w przeglądarce – pobierz projekt jako ZIP.", "warn", 6000); }
+    this._doZapisu = !ok;
+    this.pokazZapis(ok ? "ok" : "zle");
+    return ok;
+  }
+  /* napis u góry: czy praca jest zapisana */
+  pokazZapis(stan) {
+    if (stan) this.stanZapisu = stan;
+    if (document.body.dataset.widok !== this.id) return;
+    const e = $("#zapis");
+    e.className = "zapis tylko-edytor " + (this.stanZapisu || "");
+    e.textContent = this.rozw ? "Rozwiązanie (bez zapisu)" : this.stanZapisu === "zle" ? "Nie zapisano! Powiedz nauczycielowi." : "Zapisano";
+  }
+  /* kopia pracy sprzed „Zacznij od nowa”; „Przywróć poprzedni kod” zamienia kopię z obecną pracą */
+  kluczKopii(tryb = this.tryb) { return this.klucz(tryb) + ":kopia"; }
+  zrobKopie(tryb = this.tryb) {
+    const d = lsGet(this.klucz(tryb)), k = this.kluczKopii(tryb);
+    try { if (JSON.parse(d).pliki.every(p => p[1].t !== undefined && !p[1].t.trim())) return false; } catch { /* inny zapis */ }      // same puste pliki nie mogą nadpisać dobrej kopii
+    if (d && !lsSet(k, d)) try {      // nie mieści się razem ze zdjęciami, więc zostaje chociaż kod
+      const x = JSON.parse(d); x.pliki = x.pliki.filter(p => p[1].t !== undefined);
+      localStorage.setItem(k, JSON.stringify(x));
+    } catch { /* brak miejsca */ }
+    return !!d;
+  }
+  przywrocKopie(tryb = this.tryb) {
+    if (tryb !== this.tryb) return toast("Najpierw wróć do tamtej lekcji.", "warn");
+    const kopia = lsGet(this.kluczKopii());
+    if (!kopia) return;
+    this._doZapisu = true; this.zapiszTeraz();
+    // najpierw zwalnia miejsce, bo duży projekt ze zdjęciami nie zmieściłby się w pamięci dwa razy
+    const obecny = lsGet(this.klucz());
+    lsDel(this.kluczKopii()); lsSet(this.klucz(), kopia); if (obecny) lsSet(this.kluczKopii(), obecny);
+    this.edytor && this.edytor.docs && this.edytor.docs.clear();
+    this.wczytaj(this.zapisane()); this.renderListe(); this.otworz(this.aktywny);
+    this.poResecie && this.poResecie();
+    toast("Wrócił poprzedni kod.", "ok");
   }
   /* przełącza edytor: l = null – wolny edytor z zakładki, l = lekcja – kod tej lekcji (zapisany albo początkowy) */
   async przelacz(l, rozw = false) {
-    const tryb = l ? kluczLekcji(l) + (rozw ? "|rozwiązanie" : "") : null;
-    if (tryb === this.tryb) return;
+    const tryb = l ? kluczZapisu(l) + (rozw ? "|rozwiązanie" : "") : null;
+    if (tryb === this.tryb) { this.lek = l; return this.renderZadania(); }
     const dane = rozw ? null : this.zapisane(tryb);
     const start = dane ? null : l ? await plikiLekcji(rozw ? plikiRozwiazania(l) : l.pliki) : STARTOWE[this.id];
     this.zapiszTeraz();
     this.tryb = tryb; this.lek = l; this.rozw = rozw; this._doZapisu = false;
     this.edytor && this.edytor.docs && this.edytor.docs.clear();
     if (dane) this.wczytaj(dane); else { this.stan = {}; this.ustawPliki(start, null, false); }
+    this.pokazZapis("ok");
     this.renderZadania(); this.renderListe();
     this.otworz(this.aktywny);
     this.poResecie && this.poResecie();
@@ -3632,7 +3916,7 @@ class Przestrzen {
     if (this.edytor) this.edytor.docs && this.edytor.docs.clear();
     for (const [p, w] of Object.entries(obj)) this.pliki.set(normalizuj(p), typeof w === "string" ? { t: w } : w);
     this.aktywny = aktywny && this.pliki.has(aktywny) ? aktywny : this.domyslnyPlik();
-    this.stan.podglad = null;
+    this.stan.podglad = null; this.stan.foldery = []; this.wybrany = null;
     if (render) { this.renderListe(); this.otworz(this.aktywny); this.zapisz(); }
   }
   domyslnyPlik() {
@@ -3647,37 +3931,48 @@ class Przestrzen {
     v.innerHTML = `
     <div class="ws">
       <aside class="ws-side">
+        <div class="okno-z" data-zoom="${this.id}:zadania">
         <div class="ws-zad tresc" hidden></div>
-        <div class="side-h"><span>Pliki</span>
-          <button class="ikb" data-a="nowy" title="Nowy plik" aria-label="Nowy plik">${IK.plus}</button>
-          <button class="ikb" data-a="wgraj" title="Wgraj pliki z komputera" aria-label="Wgraj pliki">${IK.wgraj}</button>
+        ${pasekZoomu(this.id + ":zadania", "zadania")}
         </div>
-        <ul class="files"></ul>
+        <div class="dzielnik" data-d="pliki" role="separator" aria-orientation="horizontal" aria-label="Zmień wielkość okien" title="Przeciągnij, żeby zmienić wielkość okien. Dwa kliknięcia przywracają zwykłą." tabindex="0"></div>
+        <div class="okno-z" data-zoom="${this.id}:pliki">
+        <div class="plik-btn">
+          <button class="btn sm" data-a="nowy">Nowy plik</button>
+          <button class="btn sm" data-a="nowyFolder">Nowy folder</button>
+          <button class="btn sm" data-a="wgraj" title="Dodaj plik z tego komputera, np. zdjęcie">Wgraj plik</button>
+        </div>
+        <ul class="files" aria-label="Pliki"></ul>
+        ${pasekZoomu(this.id + ":pliki", "pliki")}
+        </div>
       </aside>
-      <div class="ws-ed">
+      <div class="dzielnik" data-d="lewa" role="separator" aria-orientation="vertical" aria-label="Zmień wielkość okien" title="Przeciągnij, żeby zmienić wielkość okien. Dwa kliknięcia przywracają zwykłą." tabindex="0"></div>
+      <div class="ws-ed" data-zoom="${this.id}:kod">
         <div class="toolbar">
           <span class="fname"></span>
           ${this.id === "html" ? "" : '<button class="btn primary" data-a="uruchom" title="Ctrl+Enter">Uruchom</button>'}
+          <button class="btn" data-a="cofnij" title="Ctrl+Z">Cofnij</button>
           <button class="btn" data-a="pobierz">Pobierz plik</button>
-          <details class="menu"><summary class="btn">Pliki ▾</summary>
+          <details class="menu"><summary class="btn">Więcej</summary>
             <div class="menu-list">
-              <button data-a="nowy">Nowy plik</button>
-              <button data-a="wgraj">Wgraj pliki</button>
-              <button data-a="wgrajFolder">Wgraj folder</button>
-              <button data-a="wgrajZip">Wgraj ZIP</button>
-              <hr>
+              <button data-a="kopiujKod">Kopiuj cały kod</button>
               <button data-a="pobierzZip">Pobierz cały projekt (ZIP)</button>
+              <button data-a="wgrajFolder">Wgraj folder</button>
+              <button data-a="uklad">Przywróć układ okien</button>
               <hr>
+              <button data-a="przywroc" hidden>Przywróć poprzedni kod</button>
               <button data-a="reset">Zacznij od nowa</button>
             </div>
           </details>
         </div>
         <div class="ed-host"><div class="bin-view hidden"></div></div>
+        ${pasekZoomu(this.id + ":kod", "kod")}
       </div>
-      <div class="ws-out">${this.domWyniku()}</div>
+      <div class="dzielnik" data-d="kod" role="separator" aria-orientation="vertical" aria-label="Zmień wielkość okien" title="Przeciągnij, żeby zmienić wielkość okien. Dwa kliknięcia przywracają zwykłą." tabindex="0"></div>
+      <div class="ws-out" data-zoom="${this.id}:wynik">${this.domWyniku()}${pasekZoomu(this.id + ":wynik", this.id === "html" ? "podgląd" : "wynik")}</div>
     </div>`;
     this.el = {
-      ws: $(".ws", v), zad: $(".ws-zad", v), side: $(".ws-side", v), lista: $(".files", v), fname: $(".fname", v), host: $(".ed-host", v), bin: $(".bin-view", v),
+      ws: $(".ws", v), ed: $(".ws-ed", v), zad: $(".ws-zad", v), side: $(".ws-side", v), lista: $(".files", v), fname: $(".fname", v), host: $(".ed-host", v), bin: $(".bin-view", v),
       out: $(".ws-out", v), menu: $("details.menu", v), uruchom: $('.toolbar [data-a="uruchom"]', v),
     };
     v.addEventListener("click", e => {
@@ -3685,13 +3980,90 @@ class Przestrzen {
       this.el.menu.open = false;
       this.akcja(b.dataset.a, b);
     });
-    document.addEventListener("click", e => { if (!this.el.menu.contains(e.target)) this.el.menu.open = false; });
-    // przeciąganie plików
-    const s = this.el.side;
-    s.addEventListener("dragover", e => { e.preventDefault(); s.classList.add("drag"); });
-    s.addEventListener("dragleave", () => s.classList.remove("drag"));
-    s.addEventListener("drop", e => { e.preventDefault(); s.classList.remove("drag"); this.upuszczono(e.dataTransfer); });
+    const menu = this.el.menu;
+    document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("toggle", () => { if (menu.open) $('[data-a="przywroc"]', menu).hidden = !lsGet(this.kluczKopii()); });
+    menu.addEventListener("keydown", e => { if (e.key === "Escape") { menu.open = false; $("summary", menu).focus(); } });
+    menu.addEventListener("focusout", e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+    // zadania / ściąga obok kodu
+    this.el.zad.addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) this.pokazZakladke(b.dataset.z); });
+    // przeciąganie plików z komputera: można je upuścić gdziekolwiek w edytorze, a na folderze trafią do folderu
+    const ws = this.el.ws, zPlikami = e => [...(e.dataTransfer?.types || [])].includes("Files");
+    v.addEventListener("dragover", e => { if (zPlikami(e)) { e.preventDefault(); e.stopPropagation(); ws.classList.add("drag"); } }, true);
+    v.addEventListener("dragleave", e => { if (!e.relatedTarget || !v.contains(e.relatedTarget)) ws.classList.remove("drag"); });
+    v.addEventListener("drop", e => {
+      ws.classList.remove("drag");
+      if (!zPlikami(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      const li = e.target.closest?.(".files li");
+      this.upuszczono(e.dataTransfer, !li ? "" : li.dataset.folder ? li.dataset.folder : li.classList.contains("folder") ? li.dataset.sc : katalog(li.dataset.sc || ""));
+    }, true);
+    this.initOkna();
     this.initWynik();
+  }
+
+  /* ----- okna: ukrywanie i zmiana wielkości. Wielkości zostają na stałe, a ukryte okna wracają po zamknięciu karty,
+     żeby uczeń z następnej klasy nie zaczynał bez zadań ----- */
+  initOkna() {
+    const ws = this.el.ws;
+    try { this.uklad = JSON.parse(lsGet("pracownia:uklad:" + this.id)) || {}; } catch { this.uklad = {}; }
+    try { this.ukryte = new Set(JSON.parse(sessionStorage.getItem("pracownia:ukryte:" + this.id)) || []); } catch { this.ukryte = new Set(); }
+    ws.addEventListener("click", e => {
+      const b = e.target.closest("[data-ukryj],[data-pokaz]"); if (!b) return;
+      const co = b.dataset.ukryj || b.dataset.pokaz, fokus = document.activeElement === b;
+      this.pokazOkno(co, !b.dataset.ukryj);
+      if (fokus) $(this.ukryte.has(co) ? ".pokaz" : ".ukryj", this.okno(co)).focus();
+    });
+    for (const dz of $$(".dzielnik", ws)) {
+      const d = dz.dataset.d;
+      dz.addEventListener("pointerdown", e => { if (e.button) return; dz.setPointerCapture(e.pointerId); ws.classList.add("ciagnie"); });
+      dz.addEventListener("pointermove", e => { if (dz.hasPointerCapture(e.pointerId)) this.przesunDzielnik(dz, e.clientX, e.clientY); });
+      dz.addEventListener("lostpointercapture", () => { ws.classList.remove("ciagnie"); this.zapiszUklad(); });
+      dz.addEventListener("dblclick", () => { delete this.uklad[d]; this.ulozOkna(); this.zapiszUklad(); });
+      dz.addEventListener("keydown", e => {
+        const o = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key]; if (!o) return;
+        e.preventDefault();
+        const r = dz.getBoundingClientRect();
+        this.przesunDzielnik(dz, r.left + r.width / 2 + o[0], r.top + r.height / 2 + o[1]); this.zapiszUklad();
+      });
+    }
+    this.ulozOkna();
+  }
+  okno(co) { return $(`[data-zoom="${this.id}:${co}"]`, this.el.ws); }
+  zapiszUklad() {
+    lsSet("pracownia:uklad:" + this.id, JSON.stringify(this.uklad));
+    try { sessionStorage.setItem("pracownia:ukryte:" + this.id, JSON.stringify([...this.ukryte])); } catch { /* brak dostępu */ }
+  }
+  ulozOkna() {
+    const ws = this.el.ws, u = this.uklad, nie = co => this.ukryte.has(co), lekcja = ws.classList.contains("z-lekcja");
+    const bezZadan = lekcja && nie("zadania"), bezLewej = nie("pliki") && (bezZadan || !lekcja), bezKodu = nie("kod"), bezWyniku = nie("wynik");
+    if (bezLewej && bezKodu && bezWyniku) { this.ukryte.delete("kod"); return this.ulozOkna(); }      // coś musi być widać
+    this.okno("zadania").classList.toggle("ukryte", bezZadan);
+    for (const co of ["pliki", "kod", "wynik"]) this.okno(co).classList.toggle("ukryte", nie(co));
+    for (const [kl, tak] of [["bez-zadan", bezZadan], ["bez-plikow", nie("pliki")], ["bez-lewej", bezLewej], ["wlasne", !!u.pliki]]) ws.classList.toggle(kl, tak);
+    const samaLewa = bezKodu && bezWyniku, d1 = bezLewej || samaLewa ? "0px" : "10px", d2 = bezKodu || bezWyniku ? "0px" : "10px";
+    const lewa = bezLewej ? "44px" : samaLewa ? "minmax(0,1fr)" : u.lewa ? `clamp(200px,${u.lewa * 100}%,60%)` : "var(--l)";
+    const prawa = `${bezKodu ? "44px" : `minmax(0,${u.kod || 1}fr)`} ${d2} ${bezWyniku ? "44px" : `minmax(0,${2 - (u.kod || 1)}fr)`}`;
+    ws.style.setProperty("--kol", `${lewa} ${d1} ${prawa}`);
+    ws.style.setProperty("--kol2", prawa);
+    ws.style.setProperty("--wp", u.pliki || 0);
+    for (const [d, w] of [["lewa", d1], ["kod", d2]]) $(`[data-d="${d}"]`, ws).style.visibility = w === "0px" ? "hidden" : "";
+  }
+  przesunDzielnik(dz, x, y) {
+    const r = e => e.getBoundingClientRect(), miedzy = (a, v, b) => Math.max(a, Math.min(v, b)), u = this.uklad, ws = r(this.el.ws);
+    if (dz.dataset.d === "lewa") u.lewa = miedzy(200 / ws.width, (x - ws.left - 5) / ws.width, .6);
+    if (dz.dataset.d === "kod") { const a = r(this.el.ed).left, b = r(this.el.out).right; u.kod = 2 * miedzy(.2, (x - a - 5) / (b - a - 10), .8); }
+    if (dz.dataset.d === "pliki") { const l = r(this.el.lista).height; u.pliki = miedzy(44, l + r(dz).top + 5 - y, l + r(this.el.zad).height - 100) / r(this.el.side).height; }
+    this.ulozOkna();
+  }
+  pokazOkno(co, tak) {
+    if (tak !== this.ukryte.has(co)) return;
+    const byly = new Set(this.ukryte);
+    if (tak) this.ukryte.delete(co); else this.ukryte.add(co);
+    this.ulozOkna();
+    if (!tak && this.ukryte.size <= byly.size) { this.ukryte = byly; this.ulozOkna(); return toast("To ostatnie okno, więc musi zostać.", "warn"); }
+    this.zapiszUklad();
+    if (co === "wynik" && tak && this.id === "html") this.uruchom();      // podgląd w ukrytym oknie się nie rysuje
   }
   async start() {
     const ladowanie = document.createElement("div");
@@ -3700,65 +4072,106 @@ class Przestrzen {
     await wczytajCodeMirror();
     ladowanie.remove();
     this.edytor = new Edytor(this.el.host, {
-      onChange: (p, t) => { if (!p || !this.pliki.has(p)) return; this.pliki.set(p, { t }); this.zapisz(); this.poZmianie(p); },
+      onChange: (p, t) => {
+        if (!p || !this.pliki.has(p)) return;
+        if (this.wybrany) { this.wybrany = null; this.zaznaczNaLiscie(); }      // uczeń pisze kod, więc na liście znów zaznaczony jest jego plik
+        this.pliki.set(p, { t }); this.zapisz(); this.poZmianie(p); },
       onRun: () => this.uruchom(),
     });
+    new ResizeObserver(() => this.edytor.odswiez()).observe(this.el.host);      // po zmianie wielkości okna kod musi się ułożyć od nowa
     this.renderListe();
     this.otworz(this.aktywny);
   }
   /* lekcja, z której pochodzą pliki w edytorze */
   lekcja() { return this.lek; }
   renderZadania() {
-    const l = this.lekcja(), z = this.el.zad, sa = l && (l.zadania || []).length;
-    z.hidden = !l; this.el.ws.classList.toggle("z-lekcja", !!l);
-    if (!l) return;
-    z.innerHTML = `<a class="wroc" href="#lekcja=${l.id}">${IK.wroc}<span>${esc(l.tytul)}</span></a>`
-      + (sa ? listaZadan(l) + (l.opis ? `<details><summary>Ściąga</summary><div class="opis">${l.opis}</div></details>` : "") : `<div class="opis">${l.opis || ""}</div>`);
-    z.scrollTop = 0;
+    const l = this.lekcja(), z = this.el.zad;
+    this.el.ws.classList.toggle("z-lekcja", !!l);
+    this.ulozOkna();
+    if (!l) {
+      // wolny edytor: jeśli uczeń przyszedł tu z lekcji, pokaż mu drogę powrotną
+      const p = LEKCJE.get(adresLekcji.replace(/^lekcja=/, "")), wraca = p && przestrzenDlaPlikow(p.pliki || []) === this.id;
+      z.hidden = !wraca; this._zadania = null;
+      z.innerHTML = wraca ? `<p>To nie jest kod z lekcji. Chcesz wrócić do lekcji „${esc(p.tytul)}”?</p><a class="btn sm primary" href="#${this.id}=${p.id}">Wróć do lekcji</a>` : "";
+      return;
+    }
+    z.hidden = false;
+    if (this._zadania === l.id) return;        // te same zadania – nie przewijaj ich na początek
+    this._zadania = l.id;
+    const sa = (l.zadania || []).length;
+    z.innerHTML = `<div class="zad-top"><a class="btn sm" href="#lekcja=${l.id}">Wróć do lekcji</a>${sa && l.opis ? '<div class="przel"><button class="btn sm" data-z="zad">Zadania</button><button class="btn sm" data-z="sc">Ściąga</button></div>' : ""}</div>
+      <h2>${esc(l.tytul)}</h2>${sa ? `<div data-czesc="zad">${listaZadan(l)}</div>` : ""}${l.opis ? `<div data-czesc="sc" class="opis">${l.opis}</div>` : ""}`;
+    this.pokazZakladke(sa ? "zad" : "sc");
   }
+  pokazZakladke(ktora) {
+    for (const b of $$("[data-z]", this.el.zad)) b.setAttribute("aria-pressed", b.dataset.z === ktora);
+    for (const c of $$("[data-czesc]", this.el.zad)) c.hidden = c.dataset.czesc !== ktora;
+    this.el.zad.scrollTop = 0;
+  }
+
+  /* ----- foldery: te, w których są pliki, i puste, utworzone przez ucznia (stan.foldery) ----- */
+  foldery() {
+    const s = new Set();
+    for (const f of [...(this.stan.foldery || []), ...[...this.pliki.keys()].map(katalog)]) for (let k = f; k; k = katalog(k)) s.add(k);
+    return [...s].sort((a, b) => a.localeCompare(b, "pl"));
+  }
+  zapamietajFolder(f) { if (f && !(this.stan.foldery || []).includes(f)) this.stan.foldery = [...(this.stan.foldery || []), f]; }
+  wFolderze(f) { return [...this.pliki.keys()].filter(p => p.startsWith(f + "/")); }
+
   renderListe() {
-    const ul = this.el.lista; ul.innerHTML = "";
-    const sciezki = [...this.pliki.keys()].sort((a, b) => {
-      const da = katalog(a), db = katalog(b);
-      if (da !== db) { if (!da) return -1; if (!db) return 1; return da.localeCompare(db); }
-      return a.localeCompare(b);
-    });
-    let ostKat = "";
-    for (const p of sciezki) {
-      const k = katalog(p);
-      if (k && k !== ostKat) { const f = document.createElement("li"); f.className = "folder"; f.textContent = k + "/"; ul.appendChild(f); }
-      ostKat = k;
+    const ul = this.el.lista, gl = this.cfg.glowny, foldery = this.foldery();
+    ul.innerHTML = "";
+    if (!foldery.includes(this.wybrany)) this.wybrany = null;
+    const wiersz = (sc, folder, poziom) => {
       const li = document.createElement("li");
-      li.className = p === this.aktywny ? "active" : "";
-      li.style.paddingLeft = (18 + (k ? 14 : 0)) + "px";
-      li.title = p;
-      li.innerHTML = `<span class="nm">${esc(nazwaPliku(p))}</span>
-        <span class="ac"><button class="ikb" data-f="zmien" title="Zmień nazwę" aria-label="Zmień nazwę">${IK.zmien}</button><button class="ikb" data-f="pobierz" title="Pobierz" aria-label="Pobierz">${IK.pobierz}</button><button class="ikb" data-f="usun" title="Usuń" aria-label="Usuń">${IK.usun}</button></span>`;
+      li.dataset.sc = sc; li.className = folder ? "folder" : ""; li.style.setProperty("--poz", poziom);
+      const akcje = [["zmien", "Zmień nazwę"], ...(!folder && foldery.length ? [["przenies", "Przenieś"]] : []), ...(folder || !this.jedyny(sc) ? [["usun", folder ? "Usuń folder" : "Usuń"]] : [])];
+      li.innerHTML = `<button class="nm" title="${esc(sc)}"><span>${esc(nazwaPliku(sc))}</span>${folder ? "<small>folder</small>" : ""}</button><div class="ac">${akcje.map(([f, n]) => `<button data-f="${f}">${n}</button>`).join("")}</div>`;
       li.addEventListener("click", e => {
         const f = e.target.closest("[data-f]")?.dataset.f;
-        if (f === "zmien") return this.zmienNazwe(p);
-        if (f === "pobierz") return pobierzWpis(p, this.pliki.get(p));
-        if (f === "usun") return this.usun(p);
-        this.otworz(p);
+        if (f === "zmien") return this.zmienNazwe(sc, folder);
+        if (f === "przenies") return this.przenies(sc);
+        if (f === "usun") return this.usun(sc, folder);
+        if (!folder) { this.pokazOkno("kod", true); return this.otworz(sc); }
+        this.wybrany = sc; this.zaznaczNaLiscie();
       });
       ul.appendChild(li);
+    };
+    const rysuj = (kat, poziom) => {
+      [...this.pliki.keys()].filter(p => katalog(p) === kat).sort((a, b) => (b === gl) - (a === gl) || a.localeCompare(b, "pl")).forEach(p => wiersz(p, false, poziom));
+      for (const f of foldery.filter(x => katalog(x) === kat)) {
+        wiersz(f, true, poziom); rysuj(f, poziom + 1);
+        if (!this.wFolderze(f).length && !foldery.some(x => katalog(x) === f)) ul.insertAdjacentHTML("beforeend", `<li class="pusty" data-folder="${esc(f)}" style="--poz:${poziom}">pusty folder</li>`);
+      }
+    };
+    rysuj("", 0);
+    this.zaznaczNaLiscie();
+  }
+  zaznaczNaLiscie() {
+    const ul = this.el.lista;
+    for (const li of $$("li[data-sc]", ul)) {
+      const folder = li.classList.contains("folder"), sc = li.dataset.sc, otwarty = !folder && sc === this.aktywny;
+      li.classList.toggle("active", otwarty);
+      li.classList.toggle("wybrany", this.wybrany ? folder && sc === this.wybrany : otwarty);
+      $(".nm", li).setAttribute("aria-current", otwarty);
     }
-    if (!sciezki.length) ul.innerHTML = `<li class="folder">Brak plików – kliknij +</li>`;
+    const w = $("li.wybrany", ul);
+    if (w && w.offsetTop < ul.scrollTop) ul.scrollTop = w.offsetTop;
+    else if (w && w.offsetTop + w.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = w.offsetTop + w.offsetHeight - ul.clientHeight;
   }
   otworz(p) {
-    if (!p || !this.pliki.has(p)) { this.el.fname.textContent = "—"; return; }
-    this.aktywny = p; this.zapisz();
-    $$(".files li", this.el.side).forEach(li => li.classList.toggle("active", li.title === p));
-    this.el.fname.textContent = p;
+    if (!p || !this.pliki.has(p)) { this.el.fname.textContent = ""; return; }
+    this.aktywny = p; this.wybrany = null; this.zapisz();
+    this.zaznaczNaLiscie();
+    this.el.fname.textContent = this.el.fname.title = p;
     const w = this.pliki.get(p);
     const cmEl = $(".CodeMirror, textarea.fallback", this.el.host);
     if (w.d !== undefined) {
       if (cmEl) cmEl.classList.add("hidden");
       this.el.bin.classList.remove("hidden");
-      const kb = Math.round(dataUrlNaBajty(w.d).length / 1024);
-      const img = czyObraz(p) ? `<img src="${w.d}" alt="">` : `<div>Plik binarny – nie da się go edytować jako tekstu.</div>`;
-      const rel = this.id === "html" && czyObraz(p) ? `<button class="btn sm" data-a="kopiujImg">Kopiuj znacznik &lt;img&gt;</button>` : "";
-      this.el.bin.innerHTML = `${img}<div class="dim" style="color:var(--muted)">${esc(p)} · ${kb} KB</div>${rel}`;
+      const obraz = czyObraz(p), html = this.id === "html";
+      this.el.bin.innerHTML = `<b>${esc(p)}</b>${obraz ? `<img src="${w.d}" alt="">` : "<div>Tego pliku nie da się tu otworzyć.</div>"}
+        <div class="card-actions">${html && obraz ? '<button class="btn primary" data-a="kopiujImg">Kopiuj kod obrazka</button>' : ""}<button class="btn" data-a="doKodu">Wróć do kodu</button></div>`;
     } else {
       this.el.bin.classList.add("hidden");
       if (cmEl) cmEl.classList.remove("hidden");
@@ -3771,109 +4184,213 @@ class Przestrzen {
     if (a === "pobierz") {
       if (!this.aktywny) return;
       pobierzWpis(this.aktywny, this.pliki.get(this.aktywny));
-      return toast(`Zapisano „${nazwaPliku(this.aktywny)}” w folderze Pobrane.`, "ok");
+      return toast(`Pobieram ${nazwaPliku(this.aktywny)}. Szukaj w folderze Pobrane.`, "ok", 5000);
+    }
+    if (a === "cofnij") { const w = this.pliki.get(this.aktywny); if (!w || w.t === undefined || !this.edytor) return; if (this.edytor.cm && !this.edytor.cm.historySize().undo) return toast("Nie ma już czego cofnąć.", "warn"); return this.edytor.cofnij(); }
+    if (a === "kopiujKod") {
+      const w = this.pliki.get(this.aktywny);
+      if (!w || w.t === undefined) return toast("Najpierw kliknij plik z kodem.", "warn");
+      await kopiuj(w.t);
+      return toast(`Skopiowano cały kod z pliku ${nazwaPliku(this.aktywny)}.`, "ok");
     }
     if (a === "nowy") return this.nowyPlik();
-    if (a === "wgraj") return wybierzPliki("#fileInput", f => this.importujPliki(f));
+    if (a === "nowyFolder") return this.nowyFolder();
+    if (a === "wgraj") { const cel = this.wybrany || ""; return wybierzPliki("#fileInput", f => this.importujPliki(f, false, cel)); }
     if (a === "wgrajFolder") return wybierzPliki("#dirInput", f => this.importujPliki(f, true));
-    if (a === "wgrajZip") return wybierzPliki("#zipInput", f => f[0] && this.importujZip(f[0]));
     if (a === "pobierzZip") return this.eksportujZip();
-    if (a === "kopiujImg") {
-      const strona = this.stan.podglad || "index.html";
-      const rel = wzgledna(katalog(strona), this.aktywny);
-      await kopiuj(`<img src="${rel}" alt="" width="350">`);
-      return toast("Skopiowano – wklej w kodzie strony (Ctrl+V).", "ok");
+    if (a === "doKodu" || a === "kopiujImg") {
+      const strona = (this.id === "html" && this.stan.podglad) || this.domyslnyPlik();
+      if (a === "kopiujImg") await kopiuj(`<img src="${wzgledna(katalog(strona), this.aktywny)}" alt="" width="350">`);
+      this.otworz(strona); this.edytor && this.edytor.fokus();
+      if (a === "kopiujImg") toast("Skopiowano. Kliknij w kodzie, gdzie ma być obrazek, i naciśnij Ctrl+V.", "ok", 7000);
+      return;
+    }
+    if (a === "przywroc") return this.przywrocKopie();
+    if (a === "uklad") {
+      this.uklad = {}; this.ukryte.clear(); this.ulozOkna(); this.zapiszUklad();
+      for (const o of $$("[data-zoom]", this.el.ws)) zmienZoom(o, 0);
+      return toast("Okna są znowu takie jak na początku.", "ok");
     }
     if (a === "reset") {
-      const l = this.lekcja(), zLekcji = l && przestrzenDlaPlikow(l.pliki || []) === this.id;
-      if (await zapytaj("Zacząć od nowa?", "Cały Twój kod w tej zakładce zniknie.", [["tak", "Zacznij od nowa"], ["", "Anuluj"]]) !== "tak") return;
-      this.ustawPliki(zLekcji ? await plikiLekcji(this.rozw ? plikiRozwiazania(l) : l.pliki) : STARTOWE[this.id], null);
+      const l = this.lekcja(), tryb = this.tryb, zLekcji = l && przestrzenDlaPlikow(l.pliki || []) === this.id;
+      if (await zapytaj("Zacząć od nowa?", l && l.zapis ? "Zniknie cały projekt: część 1 i 2." : l ? "Twój kod z tej lekcji zniknie." : "Wszystkie Twoje pliki z tego edytora znikną.", [["", "Nie, zostaw"], ["tak", "Tak, zacznij od nowa", "grozny"]]) !== "tak" || tryb !== this.tryb) return;
+      this.zapiszTeraz();
+      // kopię robimy tylko wtedy, gdy jest co kopiować: drugie „Zacznij od nowa” pod rząd nie może nadpisać dobrej kopii
+      const start = zLekcji ? l.pliki : Object.entries(STARTOWE[this.id]).map(([nazwa, kod]) => ({ nazwa, kod }));
+      if (!this.rozw && zaczeta(this.zapisane(), start)) this.zrobKopie();
+      const kopia = !this.rozw && lsGet(this.kluczKopii());
+      this.ustawPliki(zLekcji || this.rozw ? await plikiLekcji(this.rozw ? plikiRozwiazania(l) : l.pliki) : STARTOWE[this.id], null);
       this.poResecie && this.poResecie();
+      toast("Gotowe, zaczynasz od nowa.", "", 12000, kopia ? ["Przywróć poprzedni kod", () => this.przywrocKopie(tryb)] : null);
     }
   }
-  nowyPlik() {
-    let n = prompt("Nazwa nowego pliku (możesz podać folder, np. images/opis.txt):", this.cfg.nowy);
-    if (!n) return;
-    n = normalizuj(n.trim());
-    if (!n) return;
-    if (!rozszerzenie(n)) { n += "." + rozszerzenie(this.cfg.glowny); toast(`Dodano rozszerzenie: ${n}`); }
-    if (this.pliki.has(n)) return toast("Taki plik już istnieje.", "warn");
-    let tresc = "";
-    if (/^html?$/.test(rozszerzenie(n))) tresc = `<!DOCTYPE html>\n<html lang="pl">\n<head>\n    <meta charset="UTF-8">\n    <title>${nazwaPliku(n).replace(/\.\w+$/, "")}</title>\n</head>\n<body>\n\n    \n\n</body>\n</html>\n`;
-    else if (/^(cpp|cc)$/.test(rozszerzenie(n))) tresc = `#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n`;
-    this.pliki.set(n, { t: tresc });
-    this.renderListe(); this.otworz(n); this.zapisz();
-    this.edytor && this.edytor.fokus();
+  /* sprawdza nazwę pliku albo folderu wpisaną przez ucznia; poza = ścieżka, którą właśnie zmieniamy */
+  sprawdzNazwe(tekst, kat, { co = "plik", koncowka = "", poza = null } = {}) {
+    const folder = co === "folder";
+    if (!normalizuj(tekst)) return { blad: folder ? "Wpisz nazwę folderu." : "Wpisz nazwę pliku." };
+    const zly = tekst.match(poza ? /[/\\:*?"<>|#%]/ : /[:*?"<>|#%]/);
+    if (zly) return { blad: `W nazwie nie może być znaku ${zly[0]}` };
+    if (!folder && /[/\\]$/.test(tekst)) return { blad: "To nazwa folderu. Kliknij „Nowy folder”." };
+    if (!folder && /,\w{2,4}$/.test(tekst)) return { blad: "Zamiast przecinka wpisz kropkę." };
+    let n = normalizuj((kat ? kat + "/" : "") + tekst).replace(/[.\s]+$/, "");
+    if (koncowka && !rozszerzenie(n)) n += "." + koncowka;
+    if (!folder && !poza && /^(png|jpe?g|gif|webp|bmp|mp3|mp4|wav|zip|docx?|xlsx?|pptx?)$/.test(rozszerzenie(n))) return { blad: "Takiego pliku nie da się tu utworzyć. Dodaj go przyciskiem „Wgraj plik”." };
+    const male = n.toLowerCase(), jest = [...this.pliki.keys(), ...this.foldery()].find(x => x !== poza && x.toLowerCase() === male);
+    if (jest) return { blad: `${this.pliki.has(jest) ? "Plik" : "Folder"} ${nazwaPliku(jest)} już jest. Wpisz inną nazwę.` };
+    for (let k = katalog(n); k; k = katalog(k)) if (this.pliki.has(k)) return { blad: `${nazwaPliku(k)} to plik, a nie folder.` };
+    if (!folder && poza && this.jedyny(poza) && rozszerzenie(n) !== rozszerzenie(poza)) return { blad: `Nazwa musi się kończyć na .${rozszerzenie(poza)}` };
+    if (/\.(html?|py|cpp|css|js)\.txt$/i.test(n)) return { sciezka: n, info: "Usuń z końca .txt, bo plik nie zadziała." };
+    return { sciezka: n, info: !folder && n !== tekst ? `Powstanie plik ${n}` : "" };
   }
-  zmienNazwe(p) {
-    let n = prompt("Nowa nazwa pliku:", p);
-    if (!n) return;
-    n = normalizuj(n.trim());
-    if (!n || n === p) return;
-    if (this.pliki.has(n) && !confirm(`Plik ${n} już istnieje. Zastąpić go?`)) return;
-    const w = this.pliki.get(p);
-    this.pliki.delete(p); this.pliki.set(n, w);
-    this.edytor && (this.edytor.zapomnij(p), this.edytor.zapomnij(n));
-    if (this.aktywny === p) this.aktywny = n;
-    if (this.stan.podglad === p) this.stan.podglad = n;
-    ostrzezTxt(n);
-    this.renderListe(); this.otworz(this.aktywny); this.zapisz(); this.poZmianie(n);
+  /* czy to jedyny plik z kodem (np. jedyny .html) – taki musi zostać, bo inaczej nie ma w czym pisać */
+  jedyny(p) {
+    const ext = rozszerzenie(this.cfg.glowny);
+    return rozszerzenie(p) === ext && [...this.pliki.keys()].filter(x => rozszerzenie(x) === ext).length === 1;
   }
-  usun(p) {
-    if (!confirm(`Usunąć plik ${p}?`)) return;
-    this.pliki.delete(p); this.edytor && this.edytor.zapomnij(p);
-    if (this.aktywny === p) this.aktywny = this.domyslnyPlik();
-    if (this.stan.podglad === p) this.stan.podglad = null;
-    this.renderListe(); this.otworz(this.aktywny); this.zapisz(); this.poZmianie(p);
+  /* po każdej zmianie w plikach: lista, edytor, podgląd, zapis */
+  poZmianieListy() {
+    if (!this.pliki.has(this.aktywny)) this.aktywny = this.domyslnyPlik();
+    this.renderListe(); this.otworz(this.aktywny); this.zapisz(); this.poZmianie(null);
+  }
+  async nowyPlik() {
+    const n = await zapytajNazwe({
+      tytul: "Nowy plik", etykieta: "Nazwa pliku", przyklad: this.cfg.przyklad, przycisk: "Utwórz plik", foldery: this.foldery(), folder: this.wybrany || "",
+      sprawdz: (t, f) => this.sprawdzNazwe(t, f, { koncowka: rozszerzenie(this.cfg.glowny) }),
+    });
+    if (!n) return;
+    let tresc = "", kursor = null;
+    if (/^html?$/.test(rozszerzenie(n))) { tresc = `<!DOCTYPE html>\n<html lang="pl">\n<head>\n    <meta charset="UTF-8">\n    <title>${esc(nazwaPliku(n).replace(/\.\w+$/, ""))}</title>\n</head>\n<body>\n\n    \n\n</body>\n</html>\n`; kursor = [8, 4]; }
+    else if (/^(cpp|cc)$/.test(rozszerzenie(n))) { tresc = `#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n`; kursor = [4, 4]; }
+    this.dodajPlik(n, { t: tresc });
+    this.aktywny = n; this.poZmianieListy();
+    if (this.edytor) { this.edytor.fokus(); kursor && this.edytor.kursor(...kursor); }
+  }
+  async nowyFolder() {
+    const n = await zapytajNazwe({
+      tytul: "Nowy folder", etykieta: "Nazwa folderu", przyklad: "images", przycisk: "Utwórz folder",
+      sprawdz: t => this.sprawdzNazwe(t, "", { co: "folder" }),
+    });
+    if (!n) return;
+    this.zapamietajFolder(n); this.renderListe();
+    this.wybrany = n; this.zaznaczNaLiscie(); this.zapisz();
+    toast(`Jest folder ${n}. Kliknij „Nowy plik” albo „Wgraj plik”, żeby coś do niego dodać.`, "ok", 6000);
+  }
+  async zmienNazwe(p, folder = false) {
+    const n = await zapytajNazwe({
+      tytul: folder ? "Zmień nazwę folderu" : "Zmień nazwę pliku", etykieta: "Nowa nazwa", wartosc: nazwaPliku(p), przycisk: "Zmień nazwę",
+      sprawdz: t => { const r = this.sprawdzNazwe(t, katalog(p), { co: folder ? "folder" : "plik", koncowka: folder ? "" : rozszerzenie(p), poza: p }); return { ...r, info: /txt/.test(r.info || "") ? r.info : "" }; },
+    });
+    if (n && n !== p) this.zmienSciezke(p, n);
+  }
+  /* zmienia ścieżkę pliku albo folderu razem z tym, co jest w środku */
+  zmienSciezke(p, n, trzymajFolder = false) {
+    const zam = x => x === p ? n : typeof x === "string" && x.startsWith(p + "/") ? n + x.slice(p.length) : x;
+    const wybrany = this.wybrany;
+    if (trzymajFolder) this.zapamietajFolder(katalog(p));      // opróżniony folder zostaje na liście
+    for (const k of this.pliki.keys()) if (zam(k) !== k && this.edytor) { this.edytor.zapomnij(k); this.edytor.zapomnij(zam(k)); }
+    this.pliki = new Map([...this.pliki].map(([k, w]) => [zam(k), w]));
+    this.stan.foldery = (this.stan.foldery || []).map(zam);
+    this.aktywny = zam(this.aktywny); this.stan.podglad = zam(this.stan.podglad);
+    this.poZmianieListy();
+    if (wybrany === p) { this.wybrany = n; this.zaznaczNaLiscie(); }
+  }
+  async przenies(p) {
+    const cele = ["", ...this.foldery()].filter(f => f !== katalog(p));
+    const co = await zapytaj(`Dokąd przenieść ${nazwaPliku(p)}?`, "", [...cele.map(f => ["/" + f, f ? "Do folderu " + f : "Poza folder", "primary"]), ["", "Anuluj", " "]]);
+    if (!co) return;
+    const n = polacz(co.slice(1), nazwaPliku(p));
+    if (this.pliki.has(n) || this.foldery().includes(n)) return toast(`Plik ${nazwaPliku(p)} już tam jest. Najpierw zmień jego nazwę.`, "warn", 5000);
+    this.zmienSciezke(p, n, true);
+  }
+  async usun(p, folder = false) {
+    const lista = folder ? this.wFolderze(p) : [p], ext = rozszerzenie(this.cfg.glowny), tryb = this.tryb;
+    if (lista.some(x => rozszerzenie(x) === ext) && [...this.pliki.keys()].every(x => rozszerzenie(x) !== ext || lista.includes(x))) return toast(`To jedyny plik .${ext}, więc musi zostać.`, "warn", 5000);
+    if (lista.length && await zapytaj(`Usunąć ${folder ? "folder " : ""}${nazwaPliku(p)}?`, folder ? `Znikną też pliki w środku: ${lista.map(nazwaPliku).join(", ")}.` : "", [["", "Nie, zostaw"], ["tak", folder ? "Tak, usuń folder" : "Tak, usuń", "grozny"]]) !== "tak") return;
+    if (tryb !== this.tryb) return;
+    const kopia = lista.map(x => [x, this.pliki.get(x)]), stareFoldery = [...(this.stan.foldery || [])], aktywny = this.aktywny;
+    for (const x of lista) { this.pliki.delete(x); this.edytor && this.edytor.zapomnij(x); if (this.stan.podglad === x) this.stan.podglad = null; }
+    if (folder) this.stan.foldery = stareFoldery.filter(f => f !== p && !f.startsWith(p + "/"));
+    this.zapamietajFolder(katalog(p));
+    this.poZmianieListy();
+    toast(`Usunięto ${nazwaPliku(p)}.`, "", 12000, [folder ? "Przywróć folder" : "Przywróć plik", () => {
+      if (tryb !== this.tryb) return toast("Najpierw wróć do tamtej lekcji.", "warn");
+      for (const [x, w] of kopia) if (!this.pliki.has(x)) this.pliki.set(x, w);
+      this.stan.foldery = [...new Set([...(this.stan.foldery || []), ...stareFoldery, ...(folder ? [p] : [])])];
+      if (this.pliki.has(aktywny)) this.aktywny = aktywny;
+      this.poZmianieListy();
+    }]);
   }
   dodajPlik(p, w) {
     this.pliki.set(p, w); this.edytor && this.edytor.zapomnij(p);
   }
-  async importujPliki(lista, folder = false) {
+  async importujPliki(lista, folder = false, cel = "") {
     lista = [...lista];
-    if (!lista.length) return;
     const zipy = lista.filter(f => /\.zip$/i.test(f.name));
     lista = lista.filter(f => !/\.zip$/i.test(f.name));
-    let sciezki = lista.map(f => normalizuj(f._sciezka || (folder && f.webkitRelativePath) || f.name));
-    sciezki = obetnijWspolnyFolder(sciezki, folder);
-    let pierwszy = null;
-    for (let i = 0; i < lista.length; i++) {
-      const bajty = new Uint8Array(await lista[i].arrayBuffer());
-      this.dodajPlik(sciezki[i], bajtyNaWpis(sciezki[i], bajty));
-      ostrzezTxt(sciezki[i]);
-      pierwszy = pierwszy || sciezki[i];
-    }
-    for (const z of zipy) await this.importujZip(z);
-    if (pierwszy) {
-      this.renderListe(); this.otworz(pierwszy); this.zapisz(); this.poZmianie(pierwszy);
-      toast(`Wgrano plików: ${lista.length}`, "ok");
-    }
+    const sciezki = obetnijWspolnyFolder(lista.map(f => normalizuj(f._sciezka || (folder && f.webkitRelativePath) || f.name)), folder);
+    await this.dodajWgrane(lista.map((f, i) => [polacz(cel, sciezki[i]), f]), cel);
+    for (const x of zipy) await this.importujZip(x, cel);
   }
-  async importujZip(plik) {
+  async importujZip(plik, cel = "") {
     let JSZip;
-    try { JSZip = await wczytajJSZip(); } catch { return toast("Nie udało się wczytać obsługi ZIP (brak internetu?).", "err"); }
+    try { JSZip = await wczytajJSZip(); } catch { return toast("Bez internetu nie da się otworzyć pliku ZIP.", "err", 5000); }
+    const wpisy = [];
     try {
       const zip = await JSZip.loadAsync(plik);
-      const wpisy = Object.values(zip.files).filter(f => !f.dir && !/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/.test(f.name));
-      const sciezki = obetnijWspolnyFolder(wpisy.map(f => normalizuj(f.name)), true);
-      for (let i = 0; i < wpisy.length; i++) {
-        this.dodajPlik(sciezki[i], bajtyNaWpis(sciezki[i], await wpisy[i].async("uint8array")));
-        ostrzezTxt(sciezki[i]);
-      }
-      this.renderListe(); this.otworz(this.domyslnyPlik()); this.zapisz(); this.poZmianie(null);
-      toast(`Wgrano z ZIP plików: ${wpisy.length}`, "ok");
-    } catch (e) { toast("To nie jest poprawne archiwum ZIP.", "err"); }
+      const f = Object.values(zip.files).filter(x => !x.dir && !/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/.test(x.name));
+      const sciezki = obetnijWspolnyFolder(f.map(x => normalizuj(x.name)), true);
+      for (let i = 0; i < f.length; i++) wpisy.push([polacz(cel, sciezki[i]), await f[i].async("blob")]);
+    } catch { return toast("Nie udało się otworzyć tego pliku ZIP.", "err", 5000); }
+    await this.dodajWgrane(wpisy, cel);
+  }
+  /* czy uczeń zmienił plik, czy jest taki jak na początku */
+  zmieniony(p) {
+    const f = this.lek && (this.lek.pliki || []).find(x => normalizuj(x.nazwa) === p), w = this.pliki.get(p);
+    return w.t === undefined || w.t !== (this.lek ? f && f.kod : STARTOWE[this.id][p]);
+  }
+  /* wpisy: [[ścieżka, Blob], …]; pyta, zanim zastąpi plik ucznia */
+  async dodajWgrane(wpisy, cel = "") {
+    const tryb = this.tryb, foldery = this.foldery(), nowe = [], dodane = [], zaDuze = [];
+    for (const [sc, blob] of wpisy) {
+      const w = await zmniejszZdjecie(sc, blob) || bajtyNaWpis(sc, new Uint8Array(await blob.arrayBuffer()));
+      if ((w.d || w.t || "").length > 1000000) zaDuze.push(nazwaPliku(sc));
+      else nowe.push([[...this.pliki.keys()].find(k => k.toLowerCase() === sc.toLowerCase()) || sc, w]);
+    }
+    const zajete = nowe.filter(([p, w]) => { const s = this.pliki.get(p); return s && (s.t !== w.t || s.d !== w.d) && this.zmieniony(p); }).map(x => x[0]);
+    let co = "";
+    if (zajete.length) {
+      co = await zapytaj(zajete.length > 1 ? "Takie pliki już tu są" : `Plik ${nazwaPliku(zajete[0])} już tu jest`, zajete.length > 1 ? zajete.join(", ") : "Co zrobić?", [["oba", "Zachowaj oba"], ["zastap", "Zastąp stary", "grozny"], ["", "Anuluj"]]);
+      if (!co) return;
+    }
+    if (tryb !== this.tryb) return;
+    for (const [sc, w] of nowe) {
+      let p = sc;
+      for (let i = 2; foldery.includes(p) || (co === "oba" && zajete.includes(sc) && this.pliki.has(p)); i++) p = sc.replace(/(\.\w+)?$/, "-" + i + "$1");
+      this.dodajPlik(p, w); dodane.push(p);
+      ostrzezTxt(p);
+    }
+    if (zaDuze.length) toast(`Za duży plik: ${zaDuze.join(", ")}. Wybierz mniejszy.`, "err", 7000);
+    if (!dodane.length) return;
+    const kod = dodane.find(p => this.pliki.get(p).t !== undefined);
+    if (kod) this.aktywny = dodane.includes(this.domyslnyPlik()) ? this.domyslnyPlik() : kod;     // po wgraniu samego zdjęcia kod zostaje na ekranie
+    this.poZmianieListy();
+    if (cel && !kod) { this.wybrany = cel; this.zaznaczNaLiscie(); $$("li[data-sc]", this.el.lista).find(li => li.dataset.sc === dodane[0])?.scrollIntoView({ block: "nearest" }); }      // następne zdjęcie trafi do tego samego folderu
+    const zdjecie = this.id === "html" && dodane.length === 1 && czyObraz(dodane[0]);
+    toast((dodane.length === 1 ? `Wgrano ${nazwaPliku(dodane[0])}` : `Wgrano pliki: ${dodane.length}`) + (cel ? ` do folderu ${cel}.` : ".") + (zdjecie ? " Kliknij ten plik na liście, a potem „Kopiuj kod obrazka”." : ""), "ok", zdjecie ? 9000 : 5000);
   }
   async eksportujZip() {
     let JSZip;
-    try { JSZip = await wczytajJSZip(); } catch { return toast("Nie udało się wczytać obsługi ZIP (brak internetu?). Pobierz pliki pojedynczo.", "err", 6000); }
+    try { JSZip = await wczytajJSZip(); } catch { return toast("Nie ma internetu. Pobierz pliki po jednym przyciskiem „Pobierz plik”.", "err", 6000); }
     const zip = new JSZip();
+    for (const f of this.foldery()) zip.folder(f);
     for (const [p, w] of this.pliki) zip.file(p, wpisNaBajty(w));
     pobierzBlob(await zip.generateAsync({ type: "blob" }), `projekt-${this.id}.zip`);
   }
-  async upuszczono(dt) {
+  async upuszczono(dt, cel = "") {
+    const zwykle = [...dt.files];      // od razu, bo po await lista jest już pusta
     const items = [...(dt.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
-    if (!items.length) return this.importujPliki(dt.files);
+    // zwykłe pliki bierzemy wprost z dt.files: FileEntry.file() nie działa, gdy strona jest otwarta z dysku (file://)
+    if (!items.some(i => i.isDirectory)) return this.importujPliki(zwykle, false, cel);
     const pliki = [];
     const czytaj = async (wpis, sc) => {
       if (wpis.isFile) {
@@ -3885,9 +4402,14 @@ class Przestrzen {
         do { partia = await new Promise((res, rej) => r.readEntries(res, rej)); for (const e of partia) await czytaj(e, sc + wpis.name + "/"); } while (partia.length);
       }
     };
-    for (const w of items) await czytaj(w, "");
+    try { for (const w of items) await czytaj(w, ""); } catch { return toast("Nie udało się wgrać folderu. Spróbuj: Więcej → Wgraj folder.", "err", 6000); }
     const jedenFolder = items.length === 1 && items[0].isDirectory;
-    this.importujPliki(pliki, jedenFolder);
+    this.importujPliki(pliki, jedenFolder, cel);
+  }
+  przyciskUruchom(gotowy) {
+    const b = this.el.uruchom;
+    b.textContent = gotowy ? "Uruchom" : "Działa…";
+    if (gotowy) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
   }
   // do nadpisania w językach:
   domWyniku() { return ""; }
@@ -3897,20 +4419,8 @@ class Przestrzen {
   uruchom() {}
 }
 
-function ikonaPliku(p) {
-  const e = rozszerzenie(p);
-  if (/^html?$/.test(e)) return "🌐";
-  if (e === "css") return "🎨";
-  if (e === "js") return "📜";
-  if (e === "py") return "🐍";
-  if (/^(cpp|cc|c|h|hpp)$/.test(e)) return "⚙️";
-  if (czyObraz(p)) return "🖼️";
-  if (/^(txt|csv|md)$/.test(e)) return "📄";
-  return "📦";
-}
 function ostrzezTxt(p) {
-  if (/\.(html?|py|cpp|css|js)\.txt$/i.test(p))
-    toast(`Uwaga: „${nazwaPliku(p)}” kończy się na .txt – zmień nazwę (ołówek) i usuń .txt z końca.`, "warn", 8000);
+  if (/\.(html?|py|cpp|css|js)\.txt$/i.test(p)) toast(`Plik ${nazwaPliku(p)} nie zadziała. Kliknij „Zmień nazwę” i usuń z końca .txt`, "warn", 8000);
 }
 function obetnijWspolnyFolder(sciezki, czy) {
   if (!czy || !sciezki.length) return sciezki;
@@ -3939,20 +4449,31 @@ function wczytajJSZip() {
 
 /* ---------- konsola wyników ---------- */
 class Konsola {
-  constructor(el) { this.el = el; }
-  czysc() { this.el.innerHTML = ""; }
+  constructor(el) { this.el = el; this.bufor = ""; this.kl = ""; }
+  czysc() { this.bufor = ""; this.el.innerHTML = ""; }
   pisz(tekst, kl = "") {
+    if (kl !== this.kl) { this.splucz(); this.kl = kl; }
+    this.bufor += tekst;
+    if (!this._plan) this._plan = requestAnimationFrame(() => this.splucz());
+  }
+  /* przenosi zebrany tekst na ekran */
+  splucz() {
+    cancelAnimationFrame(this._plan); this._plan = 0;
+    if (!this.bufor) return;
+    const t = this.bufor; this.bufor = "";
     const ost = this.el.lastChild;
-    if (ost && ost.nodeType === 1 && ost.tagName === "SPAN" && ost.className === kl) ost.textContent += tekst;
-    else { const s = document.createElement("span"); s.className = kl; s.textContent = tekst; this.el.appendChild(s); }
+    if (ost && ost.nodeType === 1 && ost.tagName === "SPAN" && ost.className === this.kl) ost.append(t);
+    else this.el.append(Object.assign(document.createElement("span"), { className: this.kl, textContent: t }));
     this.el.scrollTop = this.el.scrollHeight;
   }
   linia(tekst, kl = "") {
-    const t = this.el.textContent;
-    if (t && !t.endsWith("\n")) this.pisz("\n", kl);
-    this.pisz(tekst + "\n", kl);
+    this.splucz();
+    const ost = this.el.lastChild;
+    if (ost && ost.tagName === "SPAN" && !ost.textContent.endsWith("\n")) this.pisz("\n", ost.className);
+    this.pisz(tekst + "\n", kl); this.splucz();
   }
-  obraz(src) { const i = document.createElement("img"); i.src = src; this.el.appendChild(i); this.el.scrollTop = this.el.scrollHeight; }
+  dodaj(el) { this.splucz(); this.el.append(el); this.el.scrollTop = this.el.scrollHeight; }
+  obraz(src) { this.dodaj(Object.assign(document.createElement("img"), { src, alt: "Wykres" })); }
 }
 
 /* =====================================================================
@@ -3960,13 +4481,13 @@ class Konsola {
    ===================================================================== */
 class PrzestrzenHtml extends Przestrzen {
   domWyniku() {
-    return `<div class="okno"><div class="karty"><div class="karta" title="Karta przeglądarki. Napis bierze się ze znacznika title."></div>
-      <select data-r="strona" title="Która strona jest wyświetlana"></select>
+    return `<div class="okno"><div class="karty"><div class="karta" title="Tytuł strony z &lt;title&gt;"></div>
       <span style="flex:1"></span>
-      <button class="ikb" data-a="pelny" title="Pełny ekran" aria-label="Pełny ekran">${IK.pelny}</button>
+      <select data-r="strona" aria-label="Którą stronę pokazać"></select>
+      <button class="btn sm" data-a="pelny">Pełny ekran</button>
     </div>
     <div class="preview-wrap"><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox allow-forms" title="Podgląd strony"></iframe></div></div>
-    <pre class="console small"></pre>`.replace(/>\s+</g, "><");
+    <pre class="console small" aria-label="Uwagi do strony"></pre>`.replace(/>\s+</g, "><");
   }
   initWynik() {
     const o = this.el.out;
@@ -3974,8 +4495,10 @@ class PrzestrzenHtml extends Przestrzen {
     this.karta = $(".karta", o);
     this.kons = new Konsola($(".console", o));
     this.sel = $('[data-r="strona"]', o);
-    this.sel.addEventListener("change", () => { this.stan.podglad = this.sel.value; this.scroll = { y: 0 }; this.zapisz(); this.uruchom(); });
-    $('[data-a="pelny"]', o).onclick = e => { e.stopPropagation(); const w = $(".okno", o); document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen && w.requestFullscreen(); };
+    this.sel.addEventListener("change", () => { this.pokazStrone(this.sel.value); });
+    const pelny = $('[data-a="pelny"]', o);
+    pelny.onclick = e => { e.stopPropagation(); const w = o; document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen && w.requestFullscreen(); };
+    document.addEventListener("fullscreenchange", () => { pelny.textContent = document.fullscreenElement ? "Zamknij pełny ekran" : "Pełny ekran"; });
     window.addEventListener("message", e => this.wiadomosc(e));
     this.scroll = { y: 0 };
   }
@@ -3991,9 +4514,15 @@ class PrzestrzenHtml extends Przestrzen {
     if (/^html?$/.test(rozszerzenie(p)) && this.stan.podglad !== p) { this.stan.podglad = p; this.scroll = { y: 0 }; this.uruchom(); }
     else if (!this._pierwszy) { this._pierwszy = true; this.uruchom(); }
   }
+  /* co widać w podglądzie, to jest też otwarte w edytorze (chyba że uczeń pisze właśnie w pliku .css) */
+  pokazStrone(p, hash = "") {
+    this.stan.podglad = p; this.scroll = { y: 0, hash };
+    if (/^html?$/.test(rozszerzenie(this.aktywny || ""))) this.otworz(p);
+    this.uruchom();
+  }
   poZmianie() {
     clearTimeout(this._lt);
-    this._lt = setTimeout(() => this.uruchom(), 450);
+    this._lt = setTimeout(() => this.uruchom(true), 450);
   }
   poResecie() { this.scroll = { y: 0 }; this.uruchom(); }
   znajdz(p) {
@@ -4002,19 +4531,23 @@ class PrzestrzenHtml extends Przestrzen {
     for (const k of this.pliki.keys()) if (k.toLowerCase() === m) return { p: k, dokladnie: false };
     return null;
   }
-  uruchom() {
+  uruchom(pisze = false) {
     // podgląd w ukrytej zakładce renderuje się pusto – odśwież dopiero po jej pokazaniu
-    if (!this.el.out.offsetParent) { this._doOdswiezenia = true; return; }
+    if (!this.iframe.offsetParent) { this._doOdswiezenia = true; return; }
     this._doOdswiezenia = false;
     this.odswiezListeStron();
-    this.kons.czysc();
+    clearTimeout(this._ut); this.kons.czysc();
     const strona = this.stan.podglad;
-    if (!strona) { this.pokaz("<p style='font-family:sans-serif;color:#555'>Brak pliku .html – utwórz go przyciskiem +</p>"); return; }
+    if (!strona) { this.karta.textContent = ""; this.pokaz("<p style='font:16px sans-serif;color:#444;padding:8px'>Nie ma jeszcze strony. Kliknij „Nowy plik”.</p>"); return; }
     const { html, uwagi, tytul } = this.zbuduj(strona);
     this.karta.textContent = tytul || strona;      // bez tytułu przeglądarka też pokazuje nazwę pliku
     this.karta.classList.toggle("pusta", !tytul);
     this.pokaz(html);
-    for (const u of uwagi) this.kons.linia(u.t, u.k);
+    // w trakcie pisania kod jest chwilowo niedokończony, więc nowe uwagi pokazujemy dopiero, gdy uczeń przestanie pisać
+    const byly = this._uwagi || [], dodaj = u => { this.kons.dodaj(Object.assign(document.createElement("div"), { className: u.k, textContent: u.t })); this.kons.el.scrollTop = 0; };
+    this._uwagi = pisze ? uwagi.filter(u => byly.includes(u.t)).map(u => u.t) : uwagi.map(u => u.t);
+    uwagi.filter(u => this._uwagi.includes(u.t)).forEach(dodaj);
+    if (pisze) this._ut = setTimeout(() => { uwagi.filter(u => !this._uwagi.includes(u.t)).forEach(dodaj); this._uwagi = uwagi.map(u => u.t); }, 2500);
   }
   pokaz(html) {
     const n = this.iframe.cloneNode(false);
@@ -4027,31 +4560,39 @@ class PrzestrzenHtml extends Przestrzen {
     const zrodlo = this.pliki.get(strona).t;
     const dir = katalog(strona);
     const lokalny = u => u && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u.trim());
-    const rozwiaz = (u, odDir, co) => {
+    const rozwiaz = (u, odDir) => {
       const czysty = u.trim().split(/[?#]/)[0];
       if (!czysty) return null;
       let d = czysty; try { d = decodeURIComponent(czysty); } catch { /* zostaw */ }
       const p = polacz(odDir, d);
       const f = this.znajdz(p);
-      if (!f && /^(www\.)?([\w-]+\.)+(pl|com|org|net|eu|gov|edu|info|io|tv|de|uk)(\/|$)/i.test(czysty)) { uwaga(`⚠ „${czysty}” – jeśli to adres w internecie, dopisz na początku https://`); return null; }
-      if (!f) { uwaga(`⚠ Nie ma pliku „${p}” (${co} w ${strona}). Sprawdź nazwę, folder i rozszerzenie – wgraj plik.`); return null; }
-      if (!f.dokladnie) uwaga(`⚠ „${u.trim()}” – wielkość liter nie zgadza się z plikiem „${f.p}”. Tu działa, ale na serwerze może nie zadziałać.`);
+      if (!f && /^(www\.)?([\w-]+\.)+(pl|com|org|net|eu|gov|edu|info|io|tv|de|uk)(\/|$)/i.test(czysty)) { uwaga(`Przed adresem ${czysty} dopisz https://`); return null; }
+      const inny = !f && [...this.pliki.keys()].find(k => nazwaPliku(k).toLowerCase() === nazwaPliku(p).toLowerCase());
+      if (inny) { if (!blad) uwaga(`Plik ${nazwaPliku(inny)} jest ${katalog(inny) ? "w folderze " + katalog(inny) : "poza folderem"}. Zamiast ${czysty} wpisz ${wzgledna(odDir, inny)}`); return null; }
+      if (!f) { if (!blad) uwaga(`Nie ma pliku ${p}. Sprawdź nazwę i folder na liście plików` + (/^(html?|css|js)$/.test(rozszerzenie(p)) ? " albo kliknij „Nowy plik”." : " albo kliknij „Wgraj plik”.")); return null; }
+      if (!f.dokladnie) uwaga(`Popraw małe i wielkie litery: plik nazywa się ${f.p}.`);
       return f.p;
     };
-    const cssUrl = (css, odDir) => css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => {
+    const cssUrl = (css, odDir) => css.replace(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^'")]+))\s*\)/g, (m, a, b, c) => {
+      const u = a || b || c;
       if (!lokalny(u)) return m;
-      const p = rozwiaz(u, odDir, "url() w CSS");
+      const p = rozwiaz(u, odDir);
       return p ? `url("${wpisNaDataUrl(p, this.pliki.get(p))}")` : m;
     });
-    if (!/<!doctype/i.test(zrodlo)) uwaga("ℹ Brak <!DOCTYPE html> na początku pliku.", "info");
+    const blad = sprawdzZnaczniki(zrodlo);
+    if (blad) uwaga(blad);
+    if (!zrodlo.trim()) uwaga(this.aktywny === strona && this.edytor?.cm?.historySize().undo ? "Nie ma tu kodu. Jeśli to pomyłka, kliknij „Cofnij”."
+      : [...this.pliki.values()].some(w => w.t === undefined || w.t.trim()) ? `Plik ${nazwaPliku(strona)} jest pusty. Wpisz w nim kod.`
+      : "Nie ma tu kodu. Kliknij „Więcej”, a potem „Zacznij od nowa”.");
+    else if (!/<!doctype/i.test(zrodlo)) uwaga("W pierwszej linii dopisz <!DOCTYPE html>", "info");
     const doc = new DOMParser().parseFromString(zrodlo, "text/html");
     const tytul = doc.title.trim();
-    if (/<title[\s>]/i.test(zrodlo) && !/<\/title\s*>/i.test(zrodlo)) uwaga("⚠ Brakuje </title>, dlatego reszta strony się nie pokazuje.");
+    if (!blad && /<title[\s>]/i.test(zrodlo) && !/<\/title\s*>/i.test(zrodlo)) uwaga("Po tytule dopisz </title>. Bez tego nie widać strony.");
 
     for (const el of $$("link[href]", doc)) {
       const href = el.getAttribute("href");
       if (!/stylesheet/i.test(el.getAttribute("rel") || "") || !lokalny(href)) continue;
-      const p = rozwiaz(href, dir, "<link>");
+      const p = rozwiaz(href, dir);
       if (p && this.pliki.get(p).t !== undefined) {
         const st = doc.createElement("style"); st.textContent = cssUrl(this.pliki.get(p).t, katalog(p)); el.replaceWith(st);
       }
@@ -4061,17 +4602,17 @@ class PrzestrzenHtml extends Przestrzen {
     for (const el of $$("script[src]", doc)) {
       const src = el.getAttribute("src");
       if (!lokalny(src)) continue;
-      const p = rozwiaz(src, dir, "<script>");
+      const p = rozwiaz(src, dir);
       if (p && this.pliki.get(p).t !== undefined) { el.removeAttribute("src"); el.textContent = this.pliki.get(p).t; }
     }
-    for (const el of $$("img:not([alt])", doc)) uwaga(`ℹ Obrazek „${el.getAttribute("src") || ""}” nie ma atrybutu alt (opisu dla niewidomych i gdy obrazek się nie wczyta).`, "info");
+    if (!blad) for (const el of $$("img:not([alt])", doc)) uwaga(`Obrazek ${el.getAttribute("src") || ""} nie ma opisu. Dopisz alt="opis".`, "info");
     for (const at of ["src", "poster"]) {
       for (const el of $$(`[${at}]`, doc)) {
         if (el.tagName === "SCRIPT") continue;
         const u = el.getAttribute(at);
+        if (/^\s*([a-z]:[\\/]|file:)/i.test(u)) { uwaga("Obrazek z dysku się nie pokaże. Kliknij „Wgraj plik”, a w src wpisz samą nazwę, np. kot.jpg."); continue; }
         if (!lokalny(u)) continue;
-        const nazwa = el.tagName === "IMG" ? "obrazek <img>" : `<${el.tagName.toLowerCase()}>`;
-        const p = rozwiaz(u, dir, nazwa);
+        const p = rozwiaz(u, dir);
         if (p) el.setAttribute(at, wpisNaDataUrl(p, this.pliki.get(p)));
       }
     }
@@ -4080,7 +4621,7 @@ class PrzestrzenHtml extends Przestrzen {
       if (!lokalny(href)) continue;
       const czysty = href.trim().split(/[?#]/)[0];
       if (!czysty) continue;
-      const p = rozwiaz(href, dir, "link <a>");
+      const p = rozwiaz(href, dir);
       if (!p) { el.setAttribute("data-lab-brak", "1"); continue; }
       el.setAttribute("data-lab-link", /^html?$/.test(rozszerzenie(p)) ? "html" : "plik");
       el.setAttribute("data-lab-sciezka", p);
@@ -4091,24 +4632,60 @@ class PrzestrzenHtml extends Przestrzen {
     s.textContent = SKRYPT_PODGLADU.replace("__STAN__", JSON.stringify(this.scroll || { y: 0 }));
     doc.head.insertBefore(s, doc.head.firstChild);
     const html = (/<!doctype/i.test(zrodlo) ? "<!DOCTYPE html>\n" : "") + doc.documentElement.outerHTML;
-    return { html, uwagi, tytul };
+    uwagi.sort((a, b) => (a.k === "info") - (b.k === "info"));      // najpierw ważniejsze
+    // w powtórkach uczeń sam szuka błędów, więc tam nie podpowiadamy
+    return { html, tytul, uwagi: this.lek && this.lek.typ === "quiz" && !TRYB_NAUCZYCIELA ? [] : uwagi };
   }
   wiadomosc(e) {
     if (e.source !== this.iframe.contentWindow || !e.data || !e.data.__lab) return;
     const d = e.data;
     if (d.typ === "log") this.kons.linia(d.tekst, { error: "err", warn: "warn", info: "info" }[d.poziom] || "");
     if (d.typ === "scroll") this.scroll = { y: d.y };
+    if (d.typ === "zoom") kolkoZoomu(this.el.out, +d.d || 0);
     if (d.typ === "nav") {
-      this.stan.podglad = d.sciezka; this.scroll = { y: 0, hash: d.hash || "" }; this.zapisz();
-      this.uruchom();
-      if (d.nowaKarta) this.kons.linia("ℹ Link ma target=\"_blank\" – w prawdziwej przeglądarce otworzy się w nowej karcie.", "info");
+      if (!this.pliki.has(d.sciezka)) return;
+      this.pokazStrone(d.sciezka, d.hash || "");
+      if (d.nowaKarta) this.kons.linia("Link działa. Na prawdziwej stronie otworzy się w nowej karcie.", "info");
     }
     if (d.typ === "plik") {
       const w = this.pliki.get(d.sciezka); if (!w) return;
-      const tresc = czyObraz(d.sciezka) ? `<img src="${wpisNaDataUrl(d.sciezka, w)}" alt="">` : w.t !== undefined ? `<pre class="console" style="max-height:60vh">${esc(w.t)}</pre>` : "<p>Plik binarny.</p>";
-      modal(`<h2>${esc(d.sciezka)}</h2>${tresc}<p style="color:var(--muted);font-size:.85rem">Tak wyglądałoby otwarcie pliku z linku${d.nowaKarta ? " (w nowej karcie)" : ""}.</p>`);
+      const tresc = czyObraz(d.sciezka) ? `<img src="${wpisNaDataUrl(d.sciezka, w)}" alt="">` : w.t !== undefined ? `<pre class="console" style="max-height:60vh">${esc(w.t)}</pre>` : "<p>Tego pliku nie da się tu otworzyć.</p>";
+      modal(`<h2>${esc(d.sciezka)}</h2>${tresc}<p class="dim">Link działa. Otwiera ten plik.</p>`);
     }
   }
+}
+/* Szuka najczęstszych pomyłek w znacznikach; zwraca jedno zdanie z numerem linii albo "" */
+function sprawdzZnaczniki(kod) {
+  const BEZ = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/, OPC = /^(html|head|body|p|li|dt|dd|tr|td|th|thead|tbody|tfoot|option)$/;
+  const ln = i => "Linia " + kod.slice(0, i).split("\n").length + ": ", stos = [];
+  for (let i = 0; (i = kod.indexOf("<", i)) >= 0;) {
+    if (kod.startsWith("<" + "!--", i)) { const k = kod.indexOf("-->", i + 4); if (k < 0) return ln(i) + "komentarz nie ma końca. Dopisz -->"; i = k + 3; continue; }
+    const m = /^<(\/?)([a-z][a-z0-9]*)/i.exec(kod.slice(i, i + 30));
+    if (!m) { i++; continue; }
+    const t = m[2].toLowerCase(); let j = i + m[0].length, q = "";
+    for (; j < kod.length; j++) {
+      const c = kod[j];
+      if (q) { if (c === q) q = ""; else if (c === "<" && /[a-z/!]/i.test(kod[j + 1] || "")) return ln(i) + "brakuje cudzysłowu " + q + " w znaczniku <" + t + ">"; }
+      else if (c === '"' || c === "'") q = c;
+      else if (/[„”“]/.test(c)) return ln(j) + 'zamiast ' + c + ' wpisz zwykły cudzysłów "';
+      else if (c === ">") break;
+      else if (c === "<") return ln(i) + "brakuje > w znaczniku <" + m[1] + t;
+    }
+    if (j >= kod.length) return ln(i) + (q ? "brakuje cudzysłowu " + q : "brakuje >") + " w znaczniku <" + m[1] + t;
+    if (m[1]) {
+      const x = stos.map(s => s.t).lastIndexOf(t);
+      if (x < 0) { if (!OPC.test(t) && !BEZ.test(t)) return ln(i) + "jest </" + t + ">, ale wcześniej nie ma <" + t + ">"; }
+      else { const br = stos.slice(x + 1).filter(s => !OPC.test(s.t)).pop(); if (br) return ln(br.i) + "brakuje </" + br.t + ">"; stos.length = x; }
+    } else if (!BEZ.test(t)) {
+      if (/^(script|style|title|textarea)$/.test(t)) { const k = kod.toLowerCase().indexOf("</" + t, j); if (k < 0) return ln(i) + "brakuje </" + t + ">"; stos.push({ t, i }); i = k; continue; }
+      if (t === "svg") { const k = kod.toLowerCase().indexOf("</svg", j); if (k < 0) return ln(i) + "brakuje </svg>"; stos.push({ t, i }); i = k; continue; }
+      if (/^\s*\/$/.test(kod.slice(i + m[0].length, j))) return ln(i) + "zamiast <" + t + "/> wpisz </" + t + ">";
+      stos.push({ t, i });
+    }
+    i = j + 1;
+  }
+  const br = stos.filter(s => !OPC.test(s.t)).pop();
+  return br ? ln(br.i) + "brakuje </" + br.t + ">" : "";
 }
 /* Skrypt wstrzykiwany do podglądu: przechwytuje console.log, błędy i kliknięcia w linki */
 const SKRYPT_PODGLADU = `(function(){
@@ -4116,19 +4693,20 @@ var P=parent, ST=__STAN__;
 function wy(o){o.__lab=1;try{P.postMessage(o,'*')}catch(e){}}
 function s(v){try{if(typeof v==='string')return v;if(v instanceof Error)return v.name+': '+v.message;if(v&&v.nodeType)return '<'+(v.tagName||'node').toLowerCase()+'>';return JSON.stringify(v)}catch(e){return String(v)}}
 ['log','info','warn','error'].forEach(function(l){var o=console[l];console[l]=function(){wy({typ:'log',poziom:l,tekst:[].slice.call(arguments).map(s).join(' ')});if(o)o.apply(console,arguments)}});
-window.addEventListener('error',function(e){wy({typ:'log',poziom:'error',tekst:'Błąd JavaScript: '+e.message+(e.lineno?' (linia '+e.lineno+')':'')})});
+window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'){if(/^https?:/i.test(t.src))wy({typ:'log',poziom:'warn',tekst:'Zdjęcie z internetu się nie wczytało. Skopiuj adres samego obrazu.'});return}if(e.message)wy({typ:'log',poziom:'error',tekst:'Błąd w JavaScript: '+e.message})},true);
 function doCelu(h){h=decodeURIComponent(h||'');var t=h?(document.getElementById(h)||document.getElementsByName(h)[0]):null;if(t){t.scrollIntoView();return true}if(h===''||h.toLowerCase()==='top'){scrollTo(0,0);return true}return false}
 document.addEventListener('click',function(e){
  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||e.defaultPrevented)return;
  var href=a.getAttribute('href')||'',nk=(a.getAttribute('target')||'').toLowerCase()==='_blank';
  var lab=a.getAttribute('data-lab-link');
  if(lab){e.preventDefault();wy({typ:lab==='html'?'nav':'plik',sciezka:a.getAttribute('data-lab-sciezka'),hash:a.getAttribute('data-lab-hash')||'',nowaKarta:nk});return}
- if(a.hasAttribute('data-lab-brak')){e.preventDefault();wy({typ:'log',poziom:'warn',tekst:'⚠ Kliknięto link do pliku, którego nie ma w projekcie: '+href});return}
- if(href.charAt(0)==='#'){e.preventDefault();if(!doCelu(href.slice(1)))wy({typ:'log',poziom:'warn',tekst:'⚠ Link '+href+' – na stronie nie ma elementu z id="'+href.slice(1)+'"'});return}
- if(/^https?:/i.test(href)&&!nk){e.preventDefault();window.open(href,'_blank');wy({typ:'log',poziom:'info',tekst:'ℹ Link zewnętrzny otwarto w nowej karcie (wewnątrz podglądu nie da się go pokazać). Na prawdziwej stronie zastąpiłby tę stronę.'})}
+ if(a.hasAttribute('data-lab-brak')){e.preventDefault();return}
+ if(href.charAt(0)==='#'){e.preventDefault();if(!doCelu(href.slice(1)))wy({typ:'log',poziom:'warn',tekst:'Link '+href+' nie działa. Dodaj id="'+href.slice(1)+'" w miejscu, do którego ma prowadzić.'});return}
+ if(/^https?:/i.test(href)&&!nk){e.preventDefault();window.open(href,'_blank');wy({typ:'log',poziom:'info',tekst:'Link działa. Otworzył się w nowej karcie.'})}
 },false);
-document.addEventListener('submit',function(e){e.preventDefault();wy({typ:'log',poziom:'info',tekst:'ℹ Formularz wysłany (w podglądzie dane nigdzie nie trafiają).'})});
+document.addEventListener('submit',function(e){e.preventDefault();wy({typ:'log',poziom:'info',tekst:'Formularz działa. Dane nie zostały nigdzie wysłane.'})});
 addEventListener('load',function(){if(ST.hash)doCelu(ST.hash);else if(ST.y)scrollTo(0,ST.y)});
+addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();wy({typ:'zoom',d:e.deltaMode?e.deltaY*33:e.deltaY})},{capture:true,passive:false});
 var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){wy({typ:'scroll',y:scrollY})},120)});
 })();`;
 
@@ -4143,8 +4721,8 @@ function wczytajPythona(kons) {
       for (const base of CDN.pyodide) {
         try {
           if (!window.loadPyodide || window.__pyBase !== base) { await wczytajSkrypt(base + "pyodide.js", 30000); window.__pyBase = base; }
-          return await loadPyodide({ indexURL: base });
-        } catch (e) { ost = e; kons && kons.linia("Nie udało się z " + base + " – próbuję dalej…", "dim"); }
+          return await Promise.race([loadPyodide({ indexURL: base }), new Promise((_, rej) => setTimeout(() => rej(new Error("Przekroczono czas")), 120000))]);
+        } catch (e) { ost = e; }
       }
       throw ost;
     })();
@@ -4152,19 +4730,64 @@ function wczytajPythona(kons) {
   }
   return pyodideP;
 }
-const PY_DIR = "/home/pyodide/projekt";
+const PY_DIR = "/home/pyodide/projekt", ZA_DUZO = 500000;
+/* Wyjaśnienia błędów po polsku; wygrywa pierwszy pasujący wzorzec, a $1 to znaleziony fragment */
 const PODPOWIEDZI_PY = [
-  [/ModuleNotFoundError: No module named '(pyautogui|keyboard|pynput|openai|tkinter|pygame|turtle|winsound)'/, "💡 Ta biblioteka nie działa w przeglądarce – uruchom program na komputerze (IDLE / VS Code)."],
-  [/IndentationError|TabError/, "💡 Problem z wcięciami – w bloku po dwukropku każda linia musi mieć tyle samo spacji (zwykle 4)."],
-  [/SyntaxError/, "💡 Błąd składni – sprawdź dwukropek po if/for/while/def, nawiasy i cudzysłowy w zaznaczonej linii (albo linię wyżej)."],
-  [/NameError: name '(\w+)'/, "💡 Python nie zna tej nazwy – literówka, wielkość liter albo zmienna nie została wcześniej utworzona."],
-  [/invalid literal for int\(\)/, "💡 int() dostało tekst, który nie jest liczbą całkowitą (np. pusty albo z przecinkiem)."],
-  [/can only concatenate str|unsupported operand type\(s\) for \+: 'int' and 'str'/, "💡 Łączysz tekst z liczbą – użyj str(liczba) albo f-stringa: f\"Wynik: {x}\"."],
-  [/ZeroDivisionError/, "💡 Dzielenie przez zero."],
-  [/FileNotFoundError/, "💡 Nie ma takiego pliku na liście po lewej – sprawdź nazwę albo wgraj plik."],
-  [/EOFError/, "💡 Program czekał na dane (input), ale ich nie dostał – okienko zostało anulowane."],
-  [/IndexError/, "💡 Odwołanie do elementu listy, którego nie ma (indeksy liczymy od 0)."],
+  [/No module named '(pyautogui|keyboard|pynput|openai|tkinter|_tkinter|turtle|winsound)'/, "Biblioteka $1 nie działa w przeglądarce. Uruchom ten program na komputerze, w IDLE."],
+  [/No module named '([^']+)'/, "Nie ma biblioteki „$1”. Sprawdź, czy nie ma literówki po słowie import."],
+  [/line (\d+)\n[\s\S]*expected an indented block after .* on line \1$/m, "Pod tą linią brakuje polecenia z wcięciem: 4 spacje (klawisz Tab)."],
+  [/expected an indented block/, "Ta linia ma być wcięta. Wstaw na jej początku 4 spacje (klawisz Tab)."],
+  [/unexpected indent/, "Na początku tej linii są niepotrzebne spacje. Usuń je."],
+  [/IndentationError|TabError/, "Sprawdź, ile spacji jest na początku tej linii."],
+  [/else if [\s\S]*SyntaxError/, "Zamiast „else if” napisz elif."],
+  [/^\s*else[ \t]+\S.*\n[\s^]*\nSyntaxError: expected ':'/m, "Po else nie pisze się warunku. Napisz samo else: albo zamień else na elif."],
+  [/expected ':'/, "Na końcu tej linii brakuje dwukropka :"],
+  [/unterminated/, "Policz cudzysłowy: każdy tekst ma mieć jeden na początku i jeden na końcu."],
+  [/'([([{])' was never closed/, "Brakuje nawiasu zamykającego. Nawias $1 jest otwarty i nigdzie się nie kończy."],
+  [/closing parenthesis '(.)' does not match opening parenthesis '(.)'/, "Nawiasy do siebie nie pasują: otwarty jest $2, a zamyka go $1."],
+  [/f-string: expecting '}'/, "W napisie f\"...\" brakuje klamry }."],
+  [/unmatched '([)\]}])'/, "Jest o jeden nawias $1 za dużo. Usuń go."],
+  [/Missing parentheses in call to '(\w+)'/, "Po $1 brakuje nawiasów. Pisz tak: $1(\"Cześć\")"],
+  [/invalid character '[„”“‘’«»]'/, "To nie ten cudzysłów. Wpisz zwykły: \" (Shift i klawisz obok Entera)."],
+  [/invalid character '([^']+)'/, "Znak $1 nie może tu być. Usuń go."],
+  [/Maybe you meant '=='|cannot assign to/, "Znak = zapisuje coś do zmiennej, np. wiek = 16. Do porównania użyj =="],
+  [/invalid decimal literal/, "Nazwa nie może zaczynać się od cyfry."],
+  [/^\s*(else|elif)\b.*\n[\s^]*\nSyntaxError/m, "Przed $1 musi stać if z takim samym wcięciem."],
+  [/forgot a comma/, "Chyba brakuje tu przecinka albo cudzysłowu."],
+  [/invalid syntax\. Did you mean '(\w+)'/, "To chyba literówka. Może chodziło o „$1”?"],
+  [/SyntaxError/, "W tej linii jest literówka albo czegoś brakuje. Sprawdź nawiasy, cudzysłowy i spacje w nazwach. Zobacz też linię wyżej."],
+  [/forget to import '(\w+)'/, "Na samej górze programu dopisz: import $1"],
+  [/NameError: name '([^']+)'.*Did you mean: '([^']+)'/, "Python nie zna słowa „$1” (zna podobne: „$2”). Sprawdź literówki. Jeśli to tekst, dodaj cudzysłów."],
+  [/NameError: name '([^']+)'/, "Python nie zna słowa „$1”. Jeśli to tekst, dodaj cudzysłów. Jeśli zmienna, utwórz ją wcześniej."],
+  [/UnboundLocalError.*variable '(\w+)'/, "Zmienna „$1” nie ma jeszcze wartości w tej funkcji."],
+  [/invalid literal for int\(\) with base \d+: ''/, "Nic nie zostało wpisane, a program potrzebuje liczby."],
+  [/invalid literal for int\(\) with base (?!10:)(\d+): '([^']*)'/, "„$2” nie jest liczbą w systemie o podstawie $1."],
+  [/invalid literal for int\(\) with base \d+: '([^']*)'/, "„$1” to nie jest liczba całkowita. Uruchom jeszcze raz i wpisz np. 12."],
+  [/could not convert string to float: '([^']*)'/, "„$1” to nie jest liczba. Zamiast przecinka wpisz kropkę, np. 3.5."],
+  [/operand.*'NoneType'/, "Po print(...) nie można nic dodać. Wpisz wszystko w nawiasie: print(\"Cześć\", imie). Jeśli to Twoja funkcja, brakuje w niej return."],
+  [/concatenate str|for \+: '(int|float)' and 'str'/, "Nie można dodać tekstu do liczby. W print rozdziel je przecinkiem: print(\"Mam\", wiek). Do liczenia użyj int(input(...))."],
+  [/unsupported operand.*'str'|not supported between.*'str'|can't multiply sequence|'str' object cannot be interpreted/, "Tu jest tekst zamiast liczby. input() daje zawsze tekst, więc pisz: int(input(...))."],
+  [/'tuple' object is not callable/, "Brakuje przecinka między nawiasami."],
+  [/'tuple' object (does not support|has no)/, "Wartości w nawiasach ( ) nie można zmieniać. Użyj nawiasów [ ]."],
+  [/'tuple'|concatenate tuple/, "W liczbach pisz kropkę zamiast przecinka, np. 3.5."],
+  [/object is not callable/, "Przed nawiasem stoi coś, co nie jest poleceniem. Zobacz, czy zmienna nie nazywa się tak jak polecenie, np. print."],
+  [/missing \d+ required/, "W nawiasie jest za mało wartości."],
+  [/positional arguments? but/, "W nawiasie jest za dużo wartości."],
+  [/ZeroDivisionError/, "Nie można dzielić przez zero."],
+  [/IndexError/, "Nie ma elementu o takim numerze. Pierwszy element ma numer 0."],
+  [/KeyError: (.+)/, "W słowniku nie ma klucza $1."],
+  [/has no attribute '(\w+)'.*Did you mean:? '\.?(\w+)'/, "Nie ma polecenia „$1”. Może chodziło o „$2”?"],
+  [/has no attribute '(\w+)'/, "Nie ma polecenia „$1”. Sprawdź, czy nie ma literówki."],
+  [/FileNotFoundError.*'([^']+)'/, "Nie ma pliku „$1”. Sprawdź nazwę na liście plików."],
+  [/EOFError/, "Okienko zostało zamknięte bez odpowiedzi. Kliknij Uruchom i wpisz odpowiedź."],
+  [/RecursionError/, "Funkcja uruchamia samą siebie bez końca. Sprawdź warunek, który ma ją zatrzymać."],
 ];
+function wyjasnijBlad(msg, glowny) {
+  const l = [...msg.matchAll(/File "([^"]+)", line (\d+)/g)].pop();
+  const p = PODPOWIEDZI_PY.find(([re]) => re.test(msg));
+  const tekst = p ? p[1].replace(/\$(\d)/g, (_, n) => msg.match(p[0])[n] || "") : "Program zatrzymał się w tej linii.";
+  return { plik: l ? l[1] : "", linia: l ? +l[2] : 0, tekst: (l ? `Błąd w linii ${l[2]}${l[1] !== glowny ? ` (plik ${l[1]})` : ""}. ` : "Błąd. ") + tekst };
+}
 function oczyscTraceback(msg) {
   const linie = msg.split("\n"), out = [];
   for (let i = 0; i < linie.length; i++) {
@@ -4180,32 +4803,36 @@ function oczyscTraceback(msg) {
 class PrzestrzenPython extends Przestrzen {
   domWyniku() {
     return `<div class="out-bar"><span class="lbl">Wynik</span><span class="status" style="color:var(--muted)"></span><span style="flex:1"></span>
-      <button class="btn sm" data-a="czysc">Wyczyść</button></div>
-      <pre class="console"></pre>`;
+      <button class="btn sm" data-a="czysc">Wyczyść wynik</button></div>
+      <pre class="console" role="log" aria-label="Wynik programu"></pre>`;
   }
   initWynik() {
     const o = this.el.out;
     this.kons = new Konsola($(".console", o));
     this.status = $(".status", o);
     this.stdin = { value: "" };
-    this.kons.linia("Kliknij Uruchom. Za pierwszym razem trzeba chwilę poczekać.", "dim");
+    this.poResecie();
   }
   akcja(a, b) { if (a === "czysc") return this.kons.czysc(); return super.akcja(a, b); }
+  poResecie() { if (this.trwa) return; this.kons.czysc(); this.kons.linia("Kliknij Uruchom." + (pyodideP ? "" : " Za pierwszym razem trzeba chwilę poczekać."), "dim"); }
   async uruchom() {
     if (this.trwa) return;
     const glowny = rozszerzenie(this.aktywny || "") === "py" ? this.aktywny : this.domyslnyPlik();
-    if (!glowny || rozszerzenie(glowny) !== "py") return toast("Otwórz plik .py, który chcesz uruchomić.", "warn");
-    this.trwa = true; this.el.uruchom.disabled = true;
-    const k = this.kons; k.czysc();
+    if (!glowny || rozszerzenie(glowny) !== "py") return toast("Kliknij na liście plik, który kończy się na .py.", "warn");
+    this.zapiszTeraz();      // gdyby program zawiesił kartę, kod jest już bezpieczny
+    if (this.aktywny !== glowny) this.otworz(glowny);
+    this.pokazOkno("wynik", true);
+    this.trwa = true; this.przyciskUruchom(false);
+    const k = this.kons, tryb = this.tryb; k.czysc();
+    let zyje = 0;
     try {
       let py;
-      if (!pyodideP) k.linia("⏳ Pobieram Pythona…", "dim");
-      this.status.textContent = "ładowanie…";
-      try { py = await wczytajPythona(k); }
-      catch (e) { k.linia("❌ Nie udało się wczytać Pythona. Sprawdź połączenie z internetem (biblioteka Pyodide z cdn.jsdelivr.net).", "err"); return; }
+      if (!pyodideP) k.linia("Włączam Pythona. To potrwa chwilę…", "dim");
+      const dlugo = setTimeout(() => k.linia("Trwa to długo. Sprawdź, czy działa internet.", "dim"), 20000);
+      try { py = await wczytajPythona(k).finally(() => clearTimeout(dlugo)); }
+      catch (e) { k.czysc(); k.linia("Python się nie włączył. Sprawdź internet i kliknij Uruchom jeszcze raz.", "err"); return; }
       k.czysc();
-      k.linia(`▶ python ${glowny}`, "dim");
-      this.status.textContent = "działa…";
+      if (tryb !== this.tryb) return;      // uczeń przeszedł już do innej lekcji
       await new Promise(r => setTimeout(r, 30)); // pozwól przeglądarce odświeżyć ekran
 
       // pliki projektu -> system plików Pythona
@@ -4214,6 +4841,7 @@ class PrzestrzenPython extends Przestrzen {
       try { FS.chdir("/home/pyodide"); } catch {}
       usun(PY_DIR); FS.mkdirTree(PY_DIR);
       const przed = new Map();
+      for (const f of this.foldery()) FS.mkdirTree(PY_DIR + "/" + f);
       for (const [p, w] of this.pliki) {
         const full = PY_DIR + "/" + p;
         FS.mkdirTree(katalog(full));
@@ -4224,19 +4852,20 @@ class PrzestrzenPython extends Przestrzen {
       const kod = this.pliki.get(glowny).t;
       // wyjście
       const dec = new TextDecoder(), decE = new TextDecoder();
-      let ogon = "";
-      py.setStdout({ write: buf => { const t = dec.decode(buf, { stream: true }); k.pisz(t); ogon = (ogon + t).slice(-400); return buf.length; } });
+      let ogon = "", wypisano = 0;      // wypisano: liczba znaków; pętla bez końca z print nie może zapchać pamięci
+      py.setStdout({ write: buf => { const t = dec.decode(buf, { stream: true }); if ((wypisano += t.length) < ZA_DUZO) { k.pisz(t); ogon = (ogon + t).slice(-1500); } return buf.length; } });
       py.setStderr({ write: buf => { k.pisz(decE.decode(buf, { stream: true }), "err"); return buf.length; } });
       const dane = this.stdin.value ? this.stdin.value.replace(/\r/g, "").split("\n") : [];
       if (dane.length && dane[dane.length - 1] === "") dane.pop();
-      let nr = 0;
+      let nr = 0, limit = Infinity, pytaj = Infinity;
       py.setStdin({
         stdin: () => {
           let odp;
           if (nr < dane.length) odp = dane[nr++];
           else {
-            const pytanie = ogon.split("\n").slice(-4).join("\n").trim();
-            odp = prompt((pytanie || "Program czeka na dane") + "\n\n(input – wpisz odpowiedź; Anuluj = koniec danych)", "");
+            k.splucz();
+            odp = prompt(ogon.split("\n").slice(-15).join("\n").trim() || "Program czeka. Wpisz odpowiedź:", "");
+            limit = performance.now() + 10000; pytaj = performance.now() + 30000;
             if (odp === null) return null;
           }
           k.pisz(odp + "\n", "in"); ogon = "";
@@ -4245,29 +4874,80 @@ class PrzestrzenPython extends Przestrzen {
       });
       py.runPython(`
 import os, sys, warnings
-os.chdir(${JSON.stringify(PY_DIR)})
-if ${JSON.stringify(PY_DIR)} not in sys.path: sys.path.insert(0, ${JSON.stringify(PY_DIR)})
+_f = ${JSON.stringify(katalog(PY_DIR + "/" + glowny))}
+os.chdir(_f)
+sys.path[:] = [_f, ${JSON.stringify(PY_DIR)}] + [p for p in sys.path if not p.startswith(${JSON.stringify(PY_DIR)})]
 for _n, _m in list(sys.modules.items()):
     if (getattr(_m, "__file__", None) or "").startswith(${JSON.stringify(PY_DIR)}): del sys.modules[_n]
 os.environ["MPLBACKEND"] = "Agg"
 warnings.filterwarnings("ignore", message=".*non-interactive.*")
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 `);
       try {
-        await py.loadPackagesFromImports(kod, { messageCallback: m => { if (/Loading|Loaded/.test(m)) k.linia("📦 " + m.replace("Loading", "Pobieram").replace("Loaded", "Gotowe:"), "dim"); }, errorCallback: () => {} });
+        await py.loadPackagesFromImports(kod, { messageCallback: m => { if (/^Loading/.test(m)) { k.czysc(); k.linia("Pobieram dodatki do programu…", "dim"); } else if (/^Loaded/.test(m)) k.czysc(); }, errorCallback: () => {} });
       } catch { /* brak pakietu – Python sam zgłosi błąd */ }
+      // każde plt.show() to osobny wykres
+      if (/matplotlib/.test(kod)) try { py.runPython("import matplotlib.pyplot as _p; _p.show = lambda *a, **k: _p.figure()"); } catch { /* bez biblioteki */ }
       const g = py.globals.get("dict")();
       g.set("__name__", "__main__"); g.set("__file__", PY_DIR + "/" + glowny);
-      const t0 = performance.now();
       let blad = null;
+      // Python co chwilę zagląda do tego „bufora”: po 10 s pytamy, czy zatrzymać program (pętla bez końca); 2 = zatrzymaj
+      let sygnal = 0, zaDuzo = false, spi = false;
+      const zatrzymac = () => confirm("Program działa już długo. Może to pętla bez końca?\n\nOK – zatrzymaj program\nAnuluj – czekaj dalej");
+      const odNowa = () => { limit = performance.now() + 10000; };
+      odNowa(); zyje = setInterval(odNowa, 1000);      // dopóki strona reaguje (np. time.sleep), strażnik nie ma o co pytać
+      // program z time.sleep w pętli: pytamy po 30 s, a po przejściu do innej lekcji zatrzymujemy go od razu
+      pytaj = performance.now() + 30000;
+      py.globals.set("_spi", v => { spi = v; });
+      py.globals.set("_stop", () => {
+        if (tryb !== this.tryb || wypisano >= ZA_DUZO) return true;
+        if (performance.now() < pytaj) return false;
+        k.splucz();
+        const stop = zatrzymac();
+        pytaj = performance.now() + 30000; odNowa();
+        return stop;
+      });
+      py.runPython(`
+import time
+if not hasattr(time, "_sen"): time._sen = time.sleep
+def _spij(s):
+    _spi(True)
+    try: time._sen(s)
+    finally: _spi(False)
+    if _stop(): raise KeyboardInterrupt
+time.sleep = _spij
+`, { filename: "/lib/sen.py" });      // nazwa z /lib, żeby błąd w time.sleep wskazywał linię ucznia
+      const straznik = {
+        get 0() {
+          if (spi) return 0;
+          if (wypisano >= ZA_DUZO && !zaDuzo) { zaDuzo = true; sygnal = 2; }      // tylko raz, bo powtarzany sygnał psuje Pythona
+          if (sygnal || performance.now() < limit) return sygnal;
+          k.splucz();
+          const od = performance.now(), stop = zatrzymac();
+          if (stop || performance.now() - od < 100) sygnal = 2;      // tak samo, gdy przeglądarka nie pokazała okna
+          odNowa();
+          return sygnal;
+        },
+        set 0(v) { sygnal = v; },
+      };
+      try { py.setInterruptBuffer(straznik); } catch { /* starszy Pyodide */ }
       try { await py.runPythonAsync(kod, { globals: g, filename: glowny }); }
       catch (e) { blad = e; }
+      try { py.setInterruptBuffer(undefined); } catch { /* starszy Pyodide */ }
       try { py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()"); } catch {}
       g.destroy && g.destroy();
-      if (blad) {
-        const msg = oczyscTraceback(String(blad.message || blad));
-        k.linia(msg, "err");
-        const p = PODPOWIEDZI_PY.find(([re]) => re.test(msg));
-        if (p) k.linia(p[1], "warn");
+      k.splucz();
+      const msg = blad ? oczyscTraceback(String(blad.message || blad)) : "", wyjscie = /(^|\n)SystemExit/.test(msg);      // exit() to nie błąd
+      if (/KeyboardInterrupt/.test(msg)) k.linia((wypisano >= ZA_DUZO ? "Program wypisał za dużo, więc został zatrzymany." : "Program zatrzymany.") + " Sprawdź, czy pętla kiedyś się kończy.", "warn");
+      else if (wyjscie) { const tekst = msg.split("SystemExit: ")[1]; if (tekst && tekst !== "None" && isNaN(tekst)) k.linia(tekst); }      // exit("tekst")
+      else if (blad) {
+        const w = wyjasnijBlad(msg, glowny);
+        k.dodaj(Object.assign(document.createElement("span"), { className: "po-polsku", textContent: w.tekst }));
+        const d = document.createElement("details");
+        d.innerHTML = `<summary>Pokaż błąd po angielsku</summary><pre>${esc(msg)}</pre>`;
+        k.dodaj(d);
+        if (this.edytor && tryb === this.tryb && w.plik === this.aktywny) this.edytor.zaznaczBlad(w.linia);
       }
       // wykresy matplotlib
       try {
@@ -4276,7 +4956,7 @@ _out = []
 if "matplotlib.pyplot" in sys.modules:
     import io, base64
     _plt = sys.modules["matplotlib.pyplot"]
-    for _n in _plt.get_fignums():
+    for _n in [n for n in _plt.get_fignums() if _plt.figure(n).axes]:
         _b = io.BytesIO(); _plt.figure(_n).savefig(_b, format="png", dpi=96, bbox_inches="tight")
         _out.append(base64.b64encode(_b.getvalue()).decode())
     _plt.close("all")
@@ -4297,17 +4977,20 @@ _out`).toJs();
           this.dodajPlik(p, bajtyNaWpis(p, b)); zmienione.push(p);
         }
       };
-      try { przejdz(PY_DIR); } catch {}
+      try { if (tryb === this.tryb) przejdz(PY_DIR); } catch {}
       if (zmienione.length) {
         this.renderListe(); this.zapisz();
         if (zmienione.includes(this.aktywny)) this.otworz(this.aktywny);
-        for (const p of zmienione) k.linia(`📄 Program zapisał plik: ${p}  (kliknij go na liście po lewej)`, "ok");
+        for (const p of zmienione) k.linia(`Program zapisał plik ${p}. Jest na liście plików.`, "ok");
       }
-      k.linia(`\n— koniec programu${blad ? " (z błędem)" : ""} · ${((performance.now() - t0) / 1000).toFixed(2)} s —`, "dim");
+      if (!blad || wyjscie) k.linia("Koniec programu.", "dim");
     } catch (e) {
-      k.linia("❌ Błąd środowiska: " + (e && e.message || e) + "\nJeśli się powtarza – odśwież stronę (F5); pliki zostaną zachowane.", "err");
+      console.error(e);
+      k.linia("Coś poszło nie tak. Odśwież stronę (F5). Kod nie zniknie.", "err");
     } finally {
-      this.trwa = false; this.el.uruchom.disabled = false; this.status.textContent = "";
+      clearInterval(zyje);
+      this.trwa = false; this.przyciskUruchom(true);
+      if (tryb !== this.tryb) this.poResecie();
     }
   }
 }
@@ -4323,13 +5006,13 @@ const SILNIKI_CPP = {
   offline: "Offline: podstawy C++ (JSCPP)",
 };
 const PODPOWIEDZI_CPP = [
-  [/expected ['‘]?;['’]? before|expected ';'/, "💡 Brakuje średnika ; na końcu poprzedniej instrukcji."],
-  [/['‘](cout|cin|endl|string|vector)['’] was not declared|['‘](cout|cin|endl)['’] is not a member/, "💡 Dopisz na górze #include <iostream> i using namespace std; (albo pisz std::cout)."],
-  [/was not declared in this scope/, "💡 Nazwa nie została zadeklarowana – literówka, wielkość liter albo zmienna utworzona w innym bloku { }."],
-  [/expected ['‘]\}['’] at end of input/, "💡 Brakuje zamykającego nawiasu } – policz klamry."],
-  [/undefined reference to [`'‘]main/, "💡 Brakuje funkcji int main()."],
-  [/multiple definition of [`'‘]main/, "💡 Kilka plików .cpp ma funkcję main – uruchamiaj je pojedynczo."],
-  [/no match for ['‘]operator>>['’]|no match for ['‘]operator<<['’]/, "💡 Sprawdź kierunek strzałek: cout << … oraz cin >> …"],
+  [/expected ['‘]?;['’]? before|expected ';'/, "Brakuje średnika ; na końcu poprzedniej instrukcji."],
+  [/['‘](cout|cin|endl|string|vector)['’] was not declared|['‘](cout|cin|endl)['’] is not a member/, "Dopisz na górze #include <iostream> i using namespace std; (albo pisz std::cout)."],
+  [/was not declared in this scope/, "Nazwa nie została zadeklarowana – literówka, wielkość liter albo zmienna utworzona w innym bloku { }."],
+  [/expected ['‘]\}['’] at end of input/, "Brakuje zamykającego nawiasu } – policz klamry."],
+  [/undefined reference to [`'‘]main/, "Brakuje funkcji int main()."],
+  [/multiple definition of [`'‘]main/, "Kilka plików .cpp ma funkcję main – uruchamiaj je pojedynczo."],
+  [/no match for ['‘]operator>>['’]|no match for ['‘]operator<<['’]/, "Sprawdź kierunek strzałek: cout << … oraz cin >> …"],
 ];
 function bezAnsi(s) { return String(s || "").replace(/\x1b\[[0-9;]*m/g, ""); }
 async function zTimeoutem(url, opcje, ms) {
@@ -4440,6 +5123,7 @@ class PrzestrzenCpp extends Przestrzen {
     if (this.trwa) return;
     const glowny = /^(cpp|cc|cxx|c)$/.test(rozszerzenie(this.aktywny || "")) ? this.aktywny : this.domyslnyPlik();
     if (!glowny || !this.pliki.get(glowny) || this.pliki.get(glowny).t === undefined) return toast("Otwórz plik .cpp, który chcesz uruchomić.", "warn");
+    this.pokazOkno("wynik", true);
     const kod = this.pliki.get(glowny).t;
     let wejscie = this.stdin.value;
     if (!wejscie.trim() && /\bcin\s*>>/.test(kod)) {
@@ -4448,9 +5132,9 @@ class PrzestrzenCpp extends Przestrzen {
       wejscie = odp;
     }
     if (wejscie && !wejscie.endsWith("\n")) wejscie += "\n";
-    this.trwa = true; this.el.uruchom.disabled = true;
+    this.trwa = true; this.przyciskUruchom(false);
     const k = this.kons; k.czysc();
-    k.linia(`▶ kompiluję ${glowny}…`, "dim");
+    k.linia(`Kompiluję ${glowny}…`, "dim");
     this.status.textContent = "kompilacja…";
     const tryb = this.silnik.value;
     const kolejka = tryb === "auto" ? (this.ostatniDzialajacy ? [this.ostatniDzialajacy, ...["wandbox", "godbolt", "offline"].filter(x => x !== this.ostatniDzialajacy)] : ["wandbox", "godbolt", "offline"]) : [tryb];
@@ -4470,26 +5154,26 @@ class PrzestrzenCpp extends Przestrzen {
           k.linia(`(${SILNIKI_CPP[s]} – niedostępny: ${e.name === "AbortError" ? "przekroczono czas" : e.message})`, "dim");
         }
       }
-      if (!w) { k.linia("❌ Nie udało się uruchomić programu.", "err"); return; }
+      if (!w) { k.linia("Nie udało się uruchomić programu.", "err"); return; }
       k.czysc();
-      k.linia(`▶ ${glowny} · ${w.silnik}`, "dim");
-      if (tryb === "auto" && w.silnik.startsWith("JSCPP")) k.linia("ℹ Brak połączenia z kompilatorem online – tryb offline (podstawy C++: iostream, cmath, pętle, tablice, funkcje).", "info");
+      k.linia(`${glowny} · ${w.silnik}`, "dim");
+      if (tryb === "auto" && w.silnik.startsWith("JSCPP")) k.linia("Brak połączenia z kompilatorem online – tryb offline (podstawy C++: iostream, cmath, pętle, tablice, funkcje).", "info");
       if (w.bladKompilacji) {
-        k.linia("❌ Błąd kompilacji:\n", "err");
+        k.linia("Błąd kompilacji:\n", "err");
         k.linia(w.bladKompilacji.trim(), "err");
         const p = PODPOWIEDZI_CPP.find(([re]) => re.test(w.bladKompilacji));
         if (p) k.linia("\n" + p[1], "warn");
         return;
       }
-      if (w.ostrzezenia && w.ostrzezenia.trim()) k.linia("⚠ Ostrzeżenia kompilatora:\n" + w.ostrzezenia.trim() + "\n", "warn");
+      if (w.ostrzezenia && w.ostrzezenia.trim()) k.linia("Ostrzeżenia kompilatora:\n" + w.ostrzezenia.trim() + "\n", "warn");
       if (wejscie.trim()) k.linia("wejście: " + wejscie.trim().replace(/\n/g, " ⏎ "), "in");
       k.pisz(w.wyjscie || "");
       if (w.bledy) k.linia(w.bledy, "err");
-      if (w.bladOffline && tryb === "offline") k.linia("💡 Spróbuj trybu „Automatycznie” albo „Online” – pełny kompilator g++.", "warn");
+      if (w.bladOffline && tryb === "offline") k.linia("Spróbuj trybu „Automatycznie” albo „Online” – pełny kompilator g++.", "warn");
       const kodW = w.kod === undefined || w.kod === null ? "?" : w.kod;
       k.linia(`\n— program zakończony${w.sygnal ? " sygnałem " + w.sygnal : ", kod " + kodW} · ${((performance.now() - t0) / 1000).toFixed(2)} s —`, String(kodW) === "0" ? "dim" : "warn");
     } finally {
-      this.trwa = false; this.el.uruchom.disabled = false; this.status.textContent = "";
+      this.trwa = false; this.przyciskUruchom(true); this.status.textContent = "";
     }
   }
 }
@@ -4498,16 +5182,15 @@ class PrzestrzenCpp extends Przestrzen {
    MATERIAŁY – rozkład roczny (dane: tablica KLASY w blokach script powyżej)
    ===================================================================== */
 const TYPY = {
-  teoria: ["📘", "teoria"], bezpieczenstwo: ["🛡️", "bezpieczeństwo"], grafika: ["🎨", "grafika"],
-  word: ["📝", "edytor tekstu"], excel: ["📊", "arkusz"], prezentacja: ["📽️", "prezentacja"],
-  multimedia: ["🎬", "multimedia"], algorytm: ["🧩", "algorytmy"], scratch: ["🐱", "Scratch"],
-  python: ["🐍", "Python"], html: ["🌐", "HTML/CSS"], js: ["✨", "JavaScript"], cpp: ["⚙️", "C++"],
-  ai: ["🤖", "sztuczna inteligencja"], quiz: ["❓", "powtórka"], siec: ["🌍", "sieci i internet"], baza: ["🗄️", "bazy danych"], projekt: ["🏁", "projekt"],
+  teoria: "teoria", bezpieczenstwo: "bezpieczeństwo", grafika: "grafika", word: "edytor tekstu", excel: "arkusz", prezentacja: "prezentacja",
+  multimedia: "multimedia", algorytm: "algorytmy", scratch: "Scratch", python: "Python", html: "HTML/CSS", js: "JavaScript", cpp: "C++",
+  ai: "sztuczna inteligencja", quiz: "powtórka", siec: "sieci i internet", baza: "bazy danych", projekt: "projekt",
 };
-const typNazwa = t => (TYPY[t] || ["", t || ""])[1];
+const typNazwa = t => TYPY[t] || t || "";
 const LEKCJE = new Map();
 const MOJE_GRUPY = typeof GRUPY !== "undefined" ? GRUPY : [];
 const kluczLekcji = l => l.klasa.id + "|" + l.tytul;
+const kluczZapisu = l => l.zapis || kluczLekcji(l);      // lekcje z tym samym „zapis” mają w edytorze wspólny kod
 function zrobioneMapa() {
   let m; try { m = JSON.parse(lsGet("pracownia:zrobione") || "{}"); } catch { m = {}; }
   for (const g of MOJE_GRUPY) if (!m[g.id]) m[g.id] = (g.zrobione || []).map(t => g.klasa + "|" + t);
@@ -4527,7 +5210,7 @@ function nastepnaLekcja(g, k, zr) {
 }
 function renderGrupy() {
   const el = $("#matGrupy");
-  if (!TRYB_NAUCZYCIELA || !MOJE_GRUPY.length || szukane || otwartaLekcja) { el.innerHTML = ""; return; }
+  if (!TRYB_NAUCZYCIELA || !MOJE_GRUPY.length || szukane || otwartaLekcja || wybranaKlasa) { el.innerHTML = ""; return; }
   const m = zrobioneMapa();
   const otwarty = lsGet("pracownia:grupyZwiniete") !== "1";
   let wiersze = "", ostDzien = "";
@@ -4562,6 +5245,8 @@ function przygotujKlasy() {
         l.klasa = k; l.dzial = d;
         const r = ROZW[k.id + "|" + l.tytul];
         if (r) Object.assign(l, r);
+        // projekt strony nie ma plików na start, ale uczeń robi go w edytorze; obie części mają ten sam zapis
+        if (l.typ === "projekt" && !l.pliki && /css/i.test(d.tytul)) { l.pliki = [{ nazwa: "index.html", kod: STARTOWE.html["index.html"] }]; l.zapis = k.id + "|projekt strony"; }
         for (const lista of [l.pliki, l.rozwiazanie]) for (const f of lista || []) if (f.kod !== undefined) f.kod = odkoduj(f.kod);
         LEKCJE.set(l.id, l);
       }
@@ -4582,7 +5267,7 @@ function renderMaterialy() {
   if (szukane) renderSzukaj(el);
   else if (otwartaLekcja) renderLekcja(el, otwartaLekcja);
   else if (k) renderKlasa(el, k);
-  else el.innerHTML = `<h1>Wybierz klasę</h1><div class="wybor">${KLASY.map(x => `<a href="#klasa=${x.id}" aria-label="${esc(x.nazwa)}">${esc(x.krotko || x.nazwa)}</a>`).join("")}</div>`;
+  else el.innerHTML = `<h1>Wybierz klasę</h1><div class="wybor">${KLASY.map(x => `<a href="#klasa=${x.id}" aria-label="${esc(x.nazwa)}"><small>Klasa</small>${esc(x.krotko || x.nazwa)}</a>`).join("")}</div>`;
 }
 function listaLekcji(lek, zKlasa = false) {
   return `<ol class="lekcje">${lek.map(l => `<li><a href="#lekcja=${l.id}"><span class="nr">${l.nr}</span><span>${esc(l.tytul)}${zKlasa ? `<small>${esc(l.klasa.nazwa)}</small>` : ""}${TRYB_NAUCZYCIELA && l.dodatkowa ? "<small>dodatkowa</small>" : ""}</span></a></li>`).join("")}</ol>`;
@@ -4590,11 +5275,14 @@ function listaLekcji(lek, zKlasa = false) {
 function renderKlasa(el, k) {
   let otwarty = ostatniDzial[k.id];
   if (otwarty === undefined) otwarty = Math.max(0, k.dzialy.findIndex(d => d.lekcje.some(l => l.tytul === k.start)));
-  el.innerHTML = `<nav class="klasy" aria-label="Klasy">${KLASY.map(x => `<a href="#klasa=${x.id}" class="${x === k ? "active" : ""}">${esc(x.krotko || x.nazwa)}</a>`).join("")}</nav><h1>${esc(k.nazwa)}</h1>`
+  const inne = TRYB_NAUCZYCIELA ? KLASY.map(x => `<a href="#klasa=${x.id}" class="btn sm ${x === k ? "active" : ""}" ${x === k ? 'aria-current="page"' : ""}>${esc(x.nazwa)}</a>`).join("") : '<a class="btn sm" href="#materialy">Zmień klasę</a>';
+  el.innerHTML = `<nav class="klasy" aria-label="Klasy">${inne}</nav><h1>${esc(k.nazwa)}</h1>`
     + k.dzialy.map((d, i) => {
       const lek = d.lekcje.filter(widocznaLekcja);
-      return lek.length ? `<details class="dzial" ${i === otwarty ? "open" : ""}><summary>${IK.dalej}${esc(d.tytul)}</summary>${listaLekcji(lek)}</details>` : "";
+      return lek.length ? `<details class="dzial" ${i === otwarty ? "open" : ""}><summary><b>${esc(d.tytul)}</b><span class="rozwin">Pokaż lekcje</span><span class="zwin">Ukryj</span></summary>${listaLekcji(lek)}</details>` : "";
     }).join("");
+  // otwarty dział ma być widać; pierwszy i tak jest na górze
+  for (const d of $$("details.dzial", el).slice(1)) d.addEventListener("toggle", () => { if (d.open) d.scrollIntoView({ block: "nearest" }); });
 }
 function renderSzukaj(el) {
   const q = szukane.toLowerCase();
@@ -4604,7 +5292,7 @@ function renderSzukaj(el) {
 function renderLekcja(el, l) {
   ostatniDzial[l.klasa.id] = l.klasa.dzialy.indexOf(l.dzial);
   el.className = "lekcja";
-  el.innerHTML = `<a class="wroc" href="#klasa=${l.klasa.id}">${IK.wroc}${esc(l.klasa.nazwa)}</a><h1>${esc(l.tytul)}</h1><div class="lk-body tresc"></div>`;
+  el.innerHTML = `<a class="btn sm" href="#klasa=${l.klasa.id}">Wróć do listy lekcji</a><h1>${l.nr}. ${esc(l.tytul)}</h1><div class="lk-body tresc"></div>`.replace("★. ", "★ ");
   wypelnijLekcje(l, $(".lk-body", el));
 }
 
@@ -4629,39 +5317,55 @@ function wypelnijLekcje(l, el) {
     if (l.poziomy) h += `<div class="poziomy"><div class="pz"><b>A</b>${l.poziomy.A}</div><div class="pz"><b>B</b>${l.poziomy.B}</div><div class="pz"><b>C</b>${l.poziomy.C}</div></div>`;
   }
   if (l.opis) h += `<div class="opis">${l.opis}</div>`;
-  if ((l.zadania || []).length) h += `<h2>Zadania</h2>${listaZadan(l)}`;
-  h += podpowiedzi.map(f => `<details class="podp"><summary>Podpowiedź${/^podpowied/i.test(f.nazwa) ? "" : ": " + esc(f.nazwa.replace(/\.txt$/i, ""))}</summary><pre>${esc(f.kod)}</pre></details>`).join("");
+  if ((l.zadania || []).length) h += `<h2 class="zadania">Zadania</h2>${listaZadan(l)}`;
+  h += podpowiedzi.map(f => `<details class="podp"><summary class="btn sm"><span class="rozwin">Pokaż podpowiedź</span><span class="zwin">Ukryj podpowiedź</span>${/^podpowied/i.test(f.nazwa) || podpowiedzi.length < 2 ? "" : ": " + esc(f.nazwa.replace(/\.txt$/i, "").replace(/[-_]/g, " "))}</summary><pre>${esc(f.kod)}</pre></details>`).join("");
   el.innerHTML = h;
   if (l.quiz) el.appendChild(blokQuizu(l));
   if (l.lokalnie) for (const f of pliki) el.appendChild(boxPliku(f));
   if (TRYB_NAUCZYCIELA) dodajBlokNauczyciela(l, el);
 
   const p = [];
+  const maLink = /scratch\.mit\.edu/.test((l.linki || []).map(x => x.url).join(" "));
+  const scratch = maLink || l.typ === "scratch" || (l.typ === "projekt" && /scratch/i.test(l.tytul + " " + l.dzial.tytul));
   if (ws) p.push('<button class="btn" data-l="otworz">Otwórz w edytorze</button>');
-  if (l.typ === "scratch") p.push('<a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Otwórz Scratch</a>');
+  if (scratch && !maLink) p.push('<a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Otwórz Scratch</a>');
+  // szkolne komputery często blokują pobieranie, więc najpierw kopiowanie
   doPobrania.forEach((f, i) => {
+    const ile = doPobrania.length > 1 ? " " + esc(nazwaPliku(f.nazwa)) : "", ext = rozszerzenie(f.nazwa);
+    if (f.kod !== undefined && (ext === "csv" || ext === "txt")) p.push(`<button class="btn" data-kopiuj="${i}">${ext === "csv" ? "Kopiuj tabelę" : "Kopiuj tekst"}${ile}</button>`);
     p.push(`<button class="btn" data-plik="${i}">Pobierz ${esc(nazwaPliku(f.nazwa))}</button>`);
-    if (rozszerzenie(f.nazwa) === "csv" && f.kod !== undefined) p.push(`<button class="btn" data-tabela="${i}">Kopiuj tabelę${doPobrania.length > 1 ? " " + esc(nazwaPliku(f.nazwa)) : ""}</button>`);
   });
+  if (scratch) el.insertAdjacentHTML("beforeend", '<p class="dim" style="margin-top:20px">Scratch jest po angielsku? Kliknij w nim Settings → Language → Polski.</p>');
   if (l.scratch) p.push('<button class="btn" data-l="scratch">Zobacz projekt</button>');
-  for (const ln of l.linki || []) p.push(`<a class="btn" href="${esc(ln.url)}" target="_blank" rel="noopener">${esc(ln.nazwa)}</a>`);
+  for (const ln of l.linki || []) p.push(`<a class="btn" href="${esc(ln.url)}" target="_blank" rel="noopener">${/^otw/i.test(ln.nazwa) ? "" : "Otwórz "}${esc(ln.nazwa)}</a>`);
   if (p.length) p[0] = p[0].replace('class="btn"', 'class="btn primary"');
   if (TRYB_NAUCZYCIELA) p.push('<button class="btn" data-l="link">Kopiuj link</button>');
   const plan = l.klasa.dzialy.flatMap(d => d.lekcje).filter(widocznaLekcja), i = plan.indexOf(l);
-  const obok = [plan[i - 1] && `<a class="wroc" href="#lekcja=${plan[i - 1].id}">${IK.wroc}Poprzednia</a>`, plan[i + 1] && `<a class="wroc" href="#lekcja=${plan[i + 1].id}">Następna${IK.dalej}</a>`].filter(Boolean).join("");
+  const obok = [plan[i - 1] && `<a class="btn" href="#lekcja=${plan[i - 1].id}">Poprzednia lekcja</a>`, plan[i + 1] && `<a class="btn" href="#lekcja=${plan[i + 1].id}">Następna lekcja</a>`].filter(Boolean).join("");
   const pasek = document.createElement("div");
   pasek.className = "pasek";
   pasek.innerHTML = p.join("") + `<span class="obok">${obok}</span>`;
   el.appendChild(pasek);
+  // pod długim wyjaśnieniem nie widać zadań, więc prowadzi do nich pierwszy przycisk; zostaje na miejscu, żeby nic nie skakało przy przewijaniu
+  const hz = !ws && !l.quiz && l.opis && $("h2.zadania", el);
+  if (hz) requestAnimationFrame(() => {
+    if (hz.getBoundingClientRect().top < innerHeight - 180) return;
+    $(".btn.primary", pasek)?.classList.remove("primary");
+    const b = Object.assign(document.createElement("button"), { className: "btn primary do-zadan", textContent: "Zobacz zadania" });
+    b.onclick = () => hz.scrollIntoView({ block: "start" });
+    pasek.prepend(b);
+  });
+  for (const d of $$("details", el)) d.addEventListener("toggle", () => { if (d.open) d.scrollIntoView({ block: "nearest" }); });
 
   el.addEventListener("click", async e => {
-    const tb = e.target.closest("[data-tabela]");
-    if (tb) {
-      await kopiuj(doPobrania[+tb.dataset.tabela].kod.trim().split("\n").map(w => w.split(";").join("\t")).join("\n"));
-      return toast("Skopiowano. W Excelu kliknij komórkę A1 i naciśnij Ctrl+V.", "ok", 6000);
+    const kp = e.target.closest("[data-kopiuj]");
+    if (kp) {
+      const f = doPobrania[+kp.dataset.kopiuj], tabela = rozszerzenie(f.nazwa) === "csv";
+      await kopiuj(tabela ? f.kod.trim().split("\n").map(w => w.split(";").join("\t")).join("\n") : f.kod);
+      return toast(tabela ? "Skopiowano. W Excelu kliknij komórkę A1 i naciśnij Ctrl+V." : "Skopiowano. Otwórz Worda i naciśnij Ctrl+V.", "ok", 6000);
     }
     const pl = e.target.closest("[data-plik]");
-    if (pl) { try { await pobierzPlikMaterialu(doPobrania[+pl.dataset.plik]); } catch (er) { toast(er.message, "err"); } return; }
+    if (pl) { try { await pobierzPlikMaterialu(doPobrania[+pl.dataset.plik]); toast("Plik powinien być w folderze Pobrane.", "", 5000); } catch (er) { toast(er.message, "err"); } return; }
     const a = e.target.closest("[data-l]")?.dataset.l; if (!a) return;
     if (a === "otworz") otworzWEdytorze(l);
     if (a === "otworzRozw") otworzWEdytorze(l, true);
@@ -4692,33 +5396,37 @@ function blokQuizu(l) {
   const box = document.createElement("div"); box.className = "quiz";
   const ile = Math.min(l.ile || l.quiz.length, l.quiz.length);
   const nauka = document.createElement("details"); nauka.className = "nauka";
-  nauka.innerHTML = `<summary>Pytania i odpowiedzi</summary><ol>${l.quiz.map(q => `<li>${esc(q.pytanie)}<br><b>${esc(q.odpowiedzi[q.dobra])}</b></li>`).join("")}</ol>`;
+  nauka.innerHTML = `<summary class="btn"><span class="rozwin">Pokaż odpowiedzi do nauki</span><span class="zwin">Ukryj odpowiedzi</span></summary><ol>${l.quiz.map(q => `<li>${esc(q.pytanie)}<br><b>${esc(q.odpowiedzi[q.dobra])}</b></li>`).join("")}</ol>`;
   const test = document.createElement("div");
   let podejscie = 0;
   const rysuj = () => {
     podejscie++;
     const wyb = tasuj(l.quiz).slice(0, ile);
     const kol = wyb.map(q => ({ q, o: tasuj(q.odpowiedzi.map((t, j) => ({ t, j }))) }));
-    test.innerHTML = `<h2>Sprawdź się</h2>` + kol.map((x, n) => `<div class="qz"><p><b>${n + 1}.</b> ${esc(x.q.pytanie)}</p>${x.o.map(o => `<label data-j="${o.j}"><input type="radio" name="q-${l.id}-${podejscie}-${n}" value="${o.j}"> ${esc(o.t)}</label>`).join("")}</div>`).join("")
-      + `<div class="card-actions"><button class="btn primary" data-q="sprawdz">Sprawdź</button><button class="btn" data-q="znowu">Nowe pytania</button></div><div class="qwynik"></div>`;
-    $('[data-q="znowu"]', test).onclick = rysuj;
+    test.innerHTML = `<h2>Sprawdź się</h2><div class="qwynik" role="status"></div>` + kol.map((x, n) => `<fieldset class="qz"><legend>${n + 1}. ${esc(x.q.pytanie)}</legend>${x.o.map(o => `<label data-j="${o.j}"><input type="radio" name="q-${l.id}-${podejscie}-${n}" value="${o.j}"><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`).join("")
+      + `<div class="card-actions"><button class="btn primary" data-q="sprawdz">Sprawdź odpowiedzi</button><button class="btn primary" data-q="znowu" hidden>Wylosuj nowe pytania</button></div>`;
+    const h2 = $("h2", test), pytania = $$(".qz", test);
+    $('[data-q="znowu"]', test).onclick = () => { rysuj(); $("h2", test).scrollIntoView({ block: "start" }); };
+    test.onchange = e => { const q = e.target.closest(".qz"); if (q) q.classList.remove("brak"); };
     $('[data-q="sprawdz"]', test).onclick = e => {
+      const puste = pytania.filter(q => !$("input:checked", q));
+      pytania.forEach(q => q.classList.toggle("brak", puste.includes(q)));
+      if (puste.length) { puste[0].scrollIntoView({ block: "center" }); return toast(`Brakuje odpowiedzi: ${puste.length}`, "warn"); }
       let dobre = 0;
-      $$(".qz", test).forEach((el, n) => {
-        const zazn = $("input:checked", el);
-        const ok = zazn && +zazn.value === kol[n].q.dobra;
+      pytania.forEach((el, n) => {
+        const ok = +$("input:checked", el).value === kol[n].q.dobra;
         if (ok) dobre++;
-        el.classList.toggle("ok", !!ok); el.classList.toggle("zle", !ok);
+        el.classList.add(ok ? "ok" : "zle");
         $$("label", el).forEach(lb => lb.classList.toggle("dobra", +lb.dataset.j === kol[n].q.dobra));
-        $$("input", el).forEach(i => i.disabled = true);
+        $$("input:not(:checked)", el).forEach(i => i.disabled = true);
       });
-      e.target.disabled = true;
-      const proc = Math.round(100 * dobre / ile);
-      $(".qwynik", test).innerHTML = `<b>Wynik: ${dobre} / ${ile} (${proc}%)</b>`;
+      e.target.hidden = true; $('[data-q="znowu"]', test).hidden = false;
+      $(".qwynik", test).textContent = `Dobre odpowiedzi: ${dobre} z ${ile}`;
+      h2.scrollIntoView({ block: "start" });
     };
   };
   rysuj();
-  box.append(nauka, test);
+  box.append(test, nauka);
   return box;
 }
 
@@ -4750,13 +5458,13 @@ function boxPliku(f) {
   const bin = f.obraz || f.dataUrl || (f.url && f.kod === undefined);
   const btn = [];
   if (!bin) btn.push('<button class="btn sm" data-f="kopiuj">Kopiuj</button>');
-  if (czySb3(f.nazwa) && f.url) btn.push('<button class="btn sm" data-f="graj">▶ Uruchom</button><button class="btn sm" data-f="tw">✏️ Edytuj online</button>');
+  if (czySb3(f.nazwa) && f.url) btn.push('<button class="btn sm" data-f="graj">Uruchom</button><button class="btn sm" data-f="tw">Edytuj online</button>');
   btn.push('<button class="btn sm" data-f="pobierz">Pobierz</button>');
   let tresc = "";
   if (!bin) tresc = `<pre>${esc(f.kod)}</pre>`;
   else if (czyObraz(f.nazwa)) tresc = `<img src="${esc(f.url || f.dataUrl || OBRAZY[f.obraz] || "")}" alt="${esc(f.nazwa)}">`;
-  else if (czySb3(f.nazwa)) tresc = `<p class="sb3-info">🐱 Projekt Scratch. Pobierz go, a potem w Scratchu wybierz <b>Plik → Wczytaj z twojego komputera</b>.</p>`;
-  else tresc = `<p class="sb3-info">📦 Plik do pobrania.</p>`;
+  else if (czySb3(f.nazwa)) tresc = `<p class="sb3-info">Projekt Scratch. Pobierz go, a potem w Scratchu wybierz <b>Plik → Wczytaj z twojego komputera</b>.</p>`;
+  else tresc = `<p class="sb3-info">Plik do pobrania.</p>`;
   box.innerHTML = `<div class="filebox-h"><span>${esc(f.nazwa)}</span>${btn.join("")}</div>${tresc}`;
   box.addEventListener("click", async e => {
     const a = e.target.closest("[data-f]")?.dataset.f; if (!a) return;
@@ -4771,7 +5479,7 @@ function boxPliku(f) {
 function pokazScratch(adres) {
   const id = String(adres).match(/(\d{5,})/);
   if (!id) return toast("Nieprawidłowy adres projektu Scratch.", "err");
-  modal(`<h2>Projekt Scratch</h2><div class="sb3-frame"><iframe src="https://scratch.mit.edu/projects/${id[1]}/embed" allowfullscreen></iframe></div><p><a href="https://scratch.mit.edu/projects/${id[1]}/editor" target="_blank" rel="noopener">Zobacz w środku (otwiera Scratch) →</a></p>`);
+  modal(`<h2>Projekt Scratch</h2><div class="sb3-frame"><iframe src="https://scratch.mit.edu/projects/${id[1]}/embed" allowfullscreen></iframe></div><p><a href="https://scratch.mit.edu/projects/${id[1]}/editor" target="_blank" rel="noopener">Zobacz w środku (otwiera Scratch)</a></p>`);
 }
 
 async function plikiLekcji(pliki) {
@@ -4786,21 +5494,30 @@ function zaczeta(dane, pliki) {
   const m = new Map(dane.pliki);
   return m.size !== pliki.length || pliki.some(f => { const w = m.get(normalizuj(f.nazwa)); return !w || (f.kod !== undefined && w.t !== f.kod); });
 }
+// przerwa = przez 10 minut nikt niczego nie kliknął, więc przy komputerze może już siedzieć ktoś inny
+let ruch = Date.now(), przerwa = false;
+for (const zd of ["pointerdown", "keydown"]) document.addEventListener(zd, () => { przerwa = przerwa || Date.now() - ruch > 600000; ruch = Date.now(); }, true);
+const ostatnioWEdytorze = new Map();     // kiedy w tej karcie wyszło się z kodu danej lekcji
 async function otworzWEdytorze(l, rozw = false) {
   const wsId = przestrzenDlaPlikow(rozw ? plikiRozwiazania(l) : l.pliki), ws = PRZESTRZENIE[wsId];
   if (rozw) return pokazWidok(wsId + "=" + l.id + ",rozwiazanie");
-  const tryb = kluczLekcji(l);
+  const tryb = kluczZapisu(l), przedChwila = Date.now() - (ostatnioWEdytorze.get(tryb) || 0) < 300000;
   ws.zapiszTeraz();
-  if (zaczeta(ws.zapisane(tryb), l.pliki)) {
-    const co = await zapytaj("Ta lekcja jest już zaczęta", "Na tym komputerze ktoś już pisał kod do tej lekcji.", [["dalej", "Pisz dalej"], ["nowa", "Zacznij od nowa"]]);
+  let nowa = false;
+  // kod mógł zostawić ktoś inny (poprzednia klasa), więc pytamy; nie pytamy, gdy uczeń wyszedł stąd przed chwilą, np. przeczytać zadania
+  if (!przedChwila && zaczeta(ws.zapisane(tryb), l.pliki)) {
+    const co = await zapytaj(l.zapis ? "Projekt jest już zaczęty" : "Ta lekcja jest już zaczęta", l.zapis ? "Tu jest projekt z części 1 i 2. Jeśli jest Twój, kliknij „Pisz dalej”." : "Na tym komputerze ktoś (może Ty) pisał już kod do tej lekcji.", [["dalej", "Pisz dalej"], ["nowa", "Zacznij od nowa"]]);
     if (!co) return;
     if (co === "nowa") {
-      try { localStorage.removeItem(ws.klucz(tryb)); } catch { /* brak dostępu do pamięci przeglądarki */ }
+      nowa = ws.zrobKopie(tryb);
+      lsDel(ws.klucz(tryb));
       if (ws.tryb === tryb) { ws.tryb = undefined; ws._doZapisu = false; }   // wymusza wczytanie początkowego kodu
     }
   }
+  przerwa = false;
   pokazWidok(wsId + "=" + l.id);
-  if (l.lokalnie) toast("Ten program uruchamiasz na komputerze (IDLE / VS Code). Tu możesz go edytować i pobrać.", "warn", 6000);
+  if (nowa) toast("Zaczynasz od nowa.", "", 12000, ["Przywróć poprzedni kod", () => ws.przywrocKopie(tryb)]);
+  if (l.lokalnie) toast("Ten program nie działa w przeglądarce. Skopiuj kod i uruchom go w IDLE.", "warn", 7000);
 }
 
 function drukujRozklad() {
@@ -4818,7 +5535,7 @@ function drukujRozklad() {
 
 /* ---------- wersja dla uczniów: plik nauczyciela bez bloku z rozwiązaniami i grupami ---------- */
 function utworzWersjeUcznia() {
-  modal(`<h2>🎒 Wersja dla uczniów</h2>
+  modal(`<h2>Wersja dla uczniów</h2>
     <p>Wskaż swój plik <code>nauczyciel.html</code> (ten, który masz otwarty i w którym zmieniasz lekcje). Dostaniesz plik <code>index.html</code> bez rozwiązań, pytań przy odbiorze i listy grup – ten plik wrzucasz na stronę dla uczniów.</p>
     <div class="card-actions"><button class="btn primary" id="wuWybierz">Wybierz nauczyciel.html…</button></div>
     <p class="dim">Pliku <code>nauczyciel.html</code> nie wrzucaj na publiczną stronę – trzymaj go na swoim komputerze albo pendrivie.</p>`);
@@ -4836,13 +5553,13 @@ function utworzWersjeUcznia() {
 /* ---------- generator nowego materiału (tryb nauczyciela) ---------- */
 function generatorMaterialu() {
   const opcjeKlas = KLASY.map(k => `<option value="${k.id}" ${k.id === wybranaKlasa ? "selected" : ""}>${esc(k.nazwa)}</option>`).join("");
-  const m = modal(`<h2>➕ Nowy materiał</h2>
-  <p class="dim">Strona jest jednym plikiem, więc nowej lekcji nie da się zapisać z przeglądarki. Generator przygotuje gotowy kod – wklejasz go do pliku <code>nauczyciel.html</code> (Notatnik albo VS Code), a potem tworzysz z niego wersję dla uczniów przyciskiem „🎒”.</p>
+  const m = modal(`<h2>Nowy materiał</h2>
+  <p class="dim">Strona jest jednym plikiem, więc nowej lekcji nie da się zapisać z przeglądarki. Generator przygotuje gotowy kod – wklejasz go do pliku <code>nauczyciel.html</code> (Notatnik albo VS Code), a potem tworzysz z niego wersję dla uczniów przyciskiem „Wersja dla uczniów”.</p>
   <div class="gen">
     <label>Klasa <select id="gKlasa">${opcjeKlas}</select></label>
     <label>Sekcja <select id="gDzial"></select></label>
     <label>Temat <input id="gTytul" placeholder="np. Gra w zgadywanie liczby"></label>
-    <label>Rodzaj <select id="gTyp">${Object.entries(TYPY).map(([k, v]) => `<option value="${k}">${v[0]} ${v[1]}</option>`).join("")}</select></label>
+    <label>Rodzaj <select id="gTyp">${Object.entries(TYPY).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
     <label class="w">Cel <input id="gCel" placeholder="Uczeń potrafi…"></label>
     <label class="w">Opis (może zawierać HTML) <textarea id="gOpis" rows="3"></textarea></label>
     <label class="w">Zadania – każde w osobnej linii <textarea id="gZad" rows="4"></textarea></label>
@@ -4893,6 +5610,9 @@ function generatorMaterialu() {
    ===================================================================== */
 /* Adresy: #materialy (wybór klasy), #klasa=k8, #lekcja=k8-1, #html i #python (wolny edytor), #html=k8-1 (edytor z lekcją) */
 function pokazWidok(id, zAdresu = false) {
+  for (const zamknij of OKNA.slice()) zamknij();      // przycisk Wstecz zamyka też otwarte okno
+  const stary = PRZESTRZENIE[document.body.dataset.widok];
+  if (stary && stary.tryb && !przerwa) ostatnioWEdytorze.set(stary.tryb, Date.now());
   try { id = decodeURIComponent(id || ""); } catch { id = ""; }
   let widok = id, wLekcji = null, rozw = false;
   const ed = id.match(/^(html|python|cpp)=([^,]+)(,rozwiazanie)?$/);
@@ -4912,7 +5632,9 @@ function pokazWidok(id, zAdresu = false) {
   }
   document.body.dataset.widok = widok;
   $$(".view").forEach(v => v.classList.toggle("active", v.id === "v-" + widok));
-  $$("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === widok));
+  // edytor otwarty z lekcji to nadal „Lekcje”; zakładki edytorów oznaczają pusty edytor
+  $$("#tabs button").forEach(b => { const tu = b.dataset.view === (wLekcji ? "materialy" : widok); b.classList.toggle("active", tu); if (tu) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  document.title = (widok === "materialy" ? (otwartaLekcja ? otwartaLekcja.tytul : (KLASY.find(k => k.id === wybranaKlasa) || { nazwa: "Lekcje" }).nazwa) : wLekcji ? wLekcji.tytul : "Edytor " + OPISY[widok].nazwa) + " – " + KONFIG.tytul;
   if (location.hash.slice(1) !== id) history[zAdresu ? "replaceState" : "pushState"](null, "", location.pathname + location.search + "#" + id);
   if (widok === "materialy") {
     adresLekcji = id; szukane = ""; $("#matSzukaj").value = "";
@@ -4922,28 +5644,66 @@ function pokazWidok(id, zAdresu = false) {
   const ws = PRZESTRZENIE[widok];
   if (ws) {
     ws.przelacz(wLekcji, rozw).catch(e => toast(e.message, "err"));
-    ws.renderZadania();
+    ws.renderZadania(); ws.pokazZapis();
     if (!ws._wystartowano) { ws._wystartowano = true; ws.start(); }
     else ws.edytor && ws.edytor.odswiez();
     if (ws._doOdswiezenia) ws.uruchom();
   }
 }
-function ustawCzcionke(px) {
-  px = Math.max(11, Math.min(34, px));
-  document.documentElement.style.setProperty("--fs", px + "px");
-  lsSet("pracownia:fs", String(px));
-  Object.values(PRZESTRZENIE).forEach(w => w.edytor && w.edytor.odswiez());
+/* ---------- przybliżanie: lekcje, zadania, kod i wynik osobno, każde okno pamięta swoje ----------
+   [data-zoom="html:kod"] to okno, a .zoom[data-dla="html:kod"] to jego pasek z przyciskami; --z = 1.5 znaczy 150% */
+const STOPNIE = [50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300], KLUCZ_ZOOMU = "pracownia:zoom";
+let zoomy = {};
+try { zoomy = JSON.parse(lsGet(KLUCZ_ZOOMU)) || {}; } catch { /* nieczytelny zapis */ }
+const zoomOkna = id => STOPNIE.includes(zoomy[id]) ? zoomy[id] : 100;
+function pasekZoomu(id, nazwa = "") {
+  const co = nazwa ? ": " + nazwa : "", okno = id.split(":")[1], jak = 'title="Możesz też przytrzymać Ctrl i kręcić kółkiem myszy"';
+  return `<div class="zoom" data-dla="${id}">${nazwa ? `<button class="btn ukryj" data-ukryj="${okno}" aria-label="Ukryj ${nazwa}">Ukryj<span>${nazwa}</span></button>` : ""}<button class="btn" data-zm="-1" aria-label="Oddal${co}" ${jak}>Oddal</button><button class="ile" data-zm="0" title="Wróć do 100%"></button><button class="btn" data-zm="1" aria-label="Przybliż${co}" ${jak}>Przybliż</button></div>${nazwa ? `<button class="pokaz" data-pokaz="${okno}">Pokaż ${nazwa}</button>` : ""}`;
+}
+function pokazZoom(okno) {
+  const id = okno.dataset.zoom, p = $(`.zoom[data-dla="${id}"]`), ile = zoomOkna(id);
+  okno.style.setProperty("--z", ile / 100);
+  okno.classList.toggle("przyblizone", ile !== 100);
+  $('[data-zm="0"]', p).textContent = ile + "%";
+  $('[data-zm="-1"]', p).setAttribute("aria-disabled", ile === STOPNIE[0]);
+  $('[data-zm="1"]', p).setAttribute("aria-disabled", ile === STOPNIE[STOPNIE.length - 1]);
+}
+/* o: 1 – przybliż, -1 – oddal, 0 – wróć do 100% */
+function zmienZoom(okno, o) {
+  const id = okno.dataset.zoom, byl = zoomOkna(id);
+  zoomy[id] = o ? STOPNIE[STOPNIE.indexOf(byl) + o] || byl : 100;
+  if (zoomy[id] === byl) return;
+  lsSet(KLUCZ_ZOOMU, JSON.stringify(zoomy));
+  // to, co widać na górze okna, ma zostać na miejscu
+  const cm = id.endsWith(":kod") && PRZESTRZENIE[id.split(":")[0]].edytor?.cm, linia = cm && cm.lineAtHeight(cm.getScrollInfo().top, "local");
+  const przewijane = [okno, ...$$(".ws-zad,.files,.console", okno)].map(e => [e, e.scrollTop]);
+  pokazZoom(okno);
+  for (const [e, y] of przewijane) if (y) e.scrollTop = y * zoomy[id] / byl;
+  if (cm) { cm.refresh(); cm.scrollTo(null, cm.heightAtLine(linia, "local")); }
+}
+/* kółko myszy z klawiszem Ctrl; mały ruch na płytce dotykowej nie od razu zmienia wielkość */
+let kolko = { okno: null, suma: 0, czas: 0 };
+function kolkoZoomu(okno, ile) {
+  const t = performance.now();
+  if (kolko.okno !== okno || t - kolko.czas > 300 || kolko.suma * ile < 0) kolko = { okno, suma: 0 };
+  kolko.czas = t; kolko.suma += ile;
+  if (Math.abs(kolko.suma) < 30) return;
+  zmienZoom(okno, kolko.suma > 0 ? -1 : 1);
+  kolko.suma = 0;
 }
 function pomoc() {
-  modal(`<h2>Pomoc</h2><div class="help"><ul>
-  <li>Kod zapisuje się sam, ale tylko na tym komputerze. Żeby zabrać go do domu, kliknij <b>Pobierz plik</b>.</li>
-  <li>Kilka plików naraz pobierzesz tak: <b>Pliki ▾ → Pobierz cały projekt</b>.</li>
-  <li>Program uruchamia też skrót <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</li>
-  <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> cofa zmianę, a <kbd>Ctrl</kbd>+<kbd>/</kbd> wyłącza zaznaczone linie.</li>
-  <li><b>A+</b> powiększa kod.</li>
-  <li>Strona się zawiesiła? Odśwież ją. Kod nie zniknie.</li></ul>
-  ${TRYB_NAUCZYCIELA ? "<p>To wersja nauczyciela: widać rozwiązania, pytania i grupy. Nie publikuj tego pliku.</p>" : ""}
-  </div>`);
+  const html = document.body.dataset.widok === "html";
+  const p = [
+    ["Gdzie jest mój kod?", "Zapisuje się sam, ale tylko na tym komputerze."],
+    html ? ["Jak dodać zdjęcie?", "Kliknij <b>Wgraj plik</b>. Potem kliknij zdjęcie na liście plików i <b>Kopiuj kod obrazka</b>."] : ["Jak uruchomić program?", "Kliknij <b>Uruchom</b> albo naciśnij <kbd>Ctrl</kbd>+<kbd>Enter</kbd>."],
+    ["Jak zrobić folder?", "Kliknij <b>Nowy folder</b>. Plik przeniesiesz do niego przyciskiem <b>Przenieś</b>."],
+    ["Za małe litery?", "Kliknij <b>Przybliż</b> pod tym oknem. Możesz też przytrzymać <kbd>Ctrl</kbd> i kręcić kółkiem myszy."],
+    ["Za mało miejsca?", "Kliknij <b>Ukryj</b> pod oknem, które przeszkadza. Możesz też przeciągnąć myszką linię między oknami."],
+    ["Coś się popsuło?", "Kliknij <b>Cofnij</b> albo naciśnij <kbd>Ctrl</kbd>+<kbd>Z</kbd>."],
+    ["Chcesz zabrać kod do domu?", "Kliknij <b>Pobierz plik</b>. Jeśli to nie działa: <b>Więcej</b> i <b>Kopiuj cały kod</b>."],
+    ["Strona się zawiesiła?", "Zamknij kartę i otwórz stronę jeszcze raz. Kod nie zniknie."],
+  ];
+  modal(`<h2>Pomoc</h2><dl class="help">${p.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>${TRYB_NAUCZYCIELA ? "<p style=\"margin-top:16px\">To wersja nauczyciela: widać rozwiązania, pytania i grupy. Nie publikuj tego pliku.</p>" : ""}`);
 }
 
 (function start() {
@@ -4974,15 +5734,32 @@ function pomoc() {
     pokazWidok(otwartaLekcja ? "klasa=" + otwartaLekcja.klasa.id : "materialy");
   });
   $("#helpBtn").onclick = pomoc;
-  let fs = parseInt(lsGet("pracownia:fs") || "16", 10) || 16;
-  ustawCzcionke(fs);
-  $("#fsPlus").onclick = () => ustawCzcionke(fs = Math.min(34, fs + 2));
-  $("#fsMinus").onclick = () => ustawCzcionke(fs = Math.max(11, fs - 2));
+  // dzieci klikają dwa razy jak na pulpicie: drugie kliknięcie nie może trafić w to, co właśnie pojawiło się pod myszką
+  document.addEventListener("click", e => { if (e.detail > 1 && e.target.closest("#matTresc a, #matTresc .btn, .modal .btn, #tabs button, summary, .files .ac")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  $("#zoomLekcji").innerHTML = pasekZoomu("lekcje");
+  $$("[data-zoom]").forEach(pokazZoom);
+  document.addEventListener("wheel", e => {
+    const okno = e.ctrlKey && e.target.closest?.("[data-zoom]");
+    if (!okno) return;
+    e.preventDefault(); e.stopPropagation();
+    kolkoZoomu(okno, e.deltaMode ? e.deltaY * 33 : e.deltaY);
+  }, { capture: true, passive: false });
+  document.addEventListener("click", e => { const b = e.target.closest(".zoom [data-zm]"); if (b) zmienZoom($(`[data-zoom="${b.closest(".zoom").dataset.dla}"]`), +b.dataset.zm); });
+  document.addEventListener("mousedown", e => { if (e.target.closest(".zoom")) e.preventDefault(); });      // kursor zostaje w kodzie
+  // praca, która nie zmieściła się w pamięci przeglądarki: pytamy przed zamknięciem karty
+  window.addEventListener("beforeunload", e => {
+    for (const w of Object.values(PRZESTRZENIE)) w.zapiszTeraz();
+    if ([...PAMIEC.keys()].some(k => k.includes(":v2:") && !k.endsWith(":kopia"))) e.preventDefault();
+  });
   window.addEventListener("hashchange", () => pokazWidok(location.hash.slice(1), true));
   document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
       e.preventDefault();
-      toast("Zapisano na tym komputerze.", "ok");
+      const ws = PRZESTRZENIE[document.body.dataset.widok];
+      if (!ws) return;
+      if (ws.rozw) return toast("Rozwiązania się nie zapisują.", "warn");
+      ws._doZapisu = true;
+      if (ws.zapiszTeraz()) toast("Zapisano na tym komputerze.", "ok"); else toast("Nie zapisano, bo brakuje miejsca. Powiedz nauczycielowi.", "err", 6000);
     }
   });
   pokazWidok(location.hash.slice(1), true);
