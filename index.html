@@ -142,6 +142,7 @@ ol.zad li::before{content:counter(z);position:absolute;left:0;top:9px;width:30px
 .qz label:has(:checked){background:var(--zazn);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .qz input{accent-color:var(--accent);width:19px;height:19px;margin:0;flex:none}
 .qz.brak legend{color:var(--err)}
+.qz.brak legend::after{content:" Zaznacz odpowiedź."}
 .qz.ok label,.qz.zle label{pointer-events:none}
 .qz label::after{margin-left:auto;font-size:.95rem;font-weight:600;white-space:nowrap}
 .qz.zle label:has(:checked){background:var(--err-tlo);border-color:var(--err);box-shadow:none;color:var(--err)}
@@ -201,7 +202,8 @@ table.gr .gn{font-weight:600}
 .ws.z-lekcja{--l:330px}
 @media (min-width:1600px){.ws.z-lekcja{--l:420px}}
 .ws-side{display:flex;flex-direction:column;min-height:0;background:var(--karta)}
-.ws-zad{flex:none;padding:12px 16px;border-bottom:1px solid var(--line);font-size:calc(15.7px*var(--z,1))}
+.ws-zad{flex:none;padding:12px 16px;border-bottom:1px solid var(--line);font-size:calc(15.7px*var(--z,1));overflow-wrap:break-word}
+.ws:not(.z-lekcja) .ws-zad{font-size:15.7px}
 .ws.z-lekcja .ws-zad{flex:1 1 0;min-height:52%;overflow:auto;padding:0 16px 16px}
 .zad-top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;background:var(--karta);margin:0 -16px;padding:10px 16px}
 .ws-zad h2{font-size:1.1em;line-height:1.35;margin:4px 0 8px}
@@ -290,7 +292,7 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
 .karty .btn,.karty select{margin-bottom:6px}
 .karty .btn{flex:none}
 .preview-wrap{flex:1;min-height:0;background:var(--strona);position:relative;overflow:hidden}
-.preview-wrap iframe{width:100%;height:100%;border:none;background:var(--strona);color-scheme:light;display:block}
+.preview-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;background:var(--strona);color-scheme:light;display:block}
 .przyblizone .preview-wrap iframe{width:calc(100%/var(--z));height:calc(100%/var(--z));transform:scale(var(--z));transform-origin:0 0}
 .ws-out:fullscreen{border:none}
 .ws-out:fullscreen .console{display:none}
@@ -392,8 +394,8 @@ body[data-widok="materialy"] .toast-box{bottom:88px}
   .ws{grid-template-columns:var(--kol2);grid-template-rows:auto minmax(0,1fr)}
   .ws .dzielnik:not([data-d="kod"]){display:none}
   .toolbar .btn{padding:7px 9px}
-  .ws-side{grid-column:1/-1;max-height:34vh;border-bottom:1px solid var(--line)}
-  .ws .files{flex:0 1 auto;min-height:60px}
+  .ws-side{grid-column:1/-1;max-height:34vh;overflow:auto;border-bottom:1px solid var(--line)}
+  .ws .files,.ws.z-lekcja .files{flex:0 1 auto;min-height:50px}
   .ws.z-lekcja .ws-side{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr) auto;height:max(180px,32vh)}
   .ws.z-lekcja .ws-zad{grid-row:1/3;min-height:0;border-bottom:none;border-right:1px solid var(--line)}
   .ws.z-lekcja .ws-side .zoom[data-dla]{grid-row:3;grid-column:1;border:none;border-top:1px solid var(--line);border-right:1px solid var(--line)}
@@ -3548,7 +3550,7 @@ function toast(msg, typ = "", ms = 3500, akcja = null) {
     b.onclick = () => { t.remove(); akcja[1](); };
     t.append(b);
   }
-  for (const x of $$("#toasts .toast")) if (!$("button", x)) x.remove();
+  for (const x of $$("#toasts .toast")) if (!$("button", x) && !(typ === "ok" && x.matches(".warn,.err"))) x.remove();
   $("#toasts").appendChild(t);
   setTimeout(() => t.remove(), akcja ? 20000 : Math.max(ms, 6000));
 }
@@ -4036,22 +4038,22 @@ class Przestrzen {
   }
   ulozOkna() {
     const ws = this.el.ws, u = this.uklad, nie = co => this.ukryte.has(co), lekcja = ws.classList.contains("z-lekcja");
-    const bezZadan = lekcja && nie("zadania"), bezLewej = nie("pliki") && (bezZadan || !lekcja), bezKodu = nie("kod"), bezWyniku = nie("wynik");
+    const bezZadan = lekcja && nie("zadania"), bezLewej = nie("pliki") && (bezZadan || !lekcja && this.el.zad.hidden), bezKodu = nie("kod"), bezWyniku = nie("wynik");
     if (bezLewej && bezKodu && bezWyniku) { this.ukryte.delete("kod"); return this.ulozOkna(); }      // coś musi być widać
     this.okno("zadania").classList.toggle("ukryte", bezZadan);
     for (const co of ["pliki", "kod", "wynik"]) this.okno(co).classList.toggle("ukryte", nie(co));
     for (const [kl, tak] of [["bez-zadan", bezZadan], ["bez-plikow", nie("pliki")], ["bez-lewej", bezLewej], ["wlasne", !!u.pliki]]) ws.classList.toggle(kl, tak);
     const samaLewa = bezKodu && bezWyniku, d1 = bezLewej || samaLewa ? "0px" : "10px", d2 = bezKodu || bezWyniku ? "0px" : "10px";
-    const lewa = bezLewej ? "44px" : samaLewa ? "minmax(0,1fr)" : u.lewa ? `clamp(200px,${u.lewa * 100}%,60%)` : "var(--l)";
+    const lewa = bezLewej ? "44px" : samaLewa ? "minmax(0,1fr)" : u.lewa ? `clamp(240px,${u.lewa * 100}%,60%)` : "var(--l)";
     const prawa = `${bezKodu ? "44px" : `minmax(0,${u.kod || 1}fr)`} ${d2} ${bezWyniku ? "44px" : `minmax(0,${2 - (u.kod || 1)}fr)`}`;
     ws.style.setProperty("--kol", `${lewa} ${d1} ${prawa}`);
-    ws.style.setProperty("--kol2", prawa);
+    ws.style.setProperty("--kol2", samaLewa ? "1fr 0px 1fr" : prawa);
     ws.style.setProperty("--wp", u.pliki || 0);
     for (const [d, w] of [["lewa", d1], ["kod", d2]]) $(`[data-d="${d}"]`, ws).style.visibility = w === "0px" ? "hidden" : "";
   }
   przesunDzielnik(dz, x, y) {
     const r = e => e.getBoundingClientRect(), miedzy = (a, v, b) => Math.max(a, Math.min(v, b)), u = this.uklad, ws = r(this.el.ws);
-    if (dz.dataset.d === "lewa") u.lewa = miedzy(200 / ws.width, (x - ws.left - 5) / ws.width, .6);
+    if (dz.dataset.d === "lewa") u.lewa = miedzy(240 / ws.width, (x - ws.left - 5) / ws.width, .6);
     if (dz.dataset.d === "kod") { const a = r(this.el.ed).left, b = r(this.el.out).right; u.kod = 2 * miedzy(.2, (x - a - 5) / (b - a - 10), .8); }
     if (dz.dataset.d === "pliki") { const l = r(this.el.lista).height; u.pliki = miedzy(44, l + r(dz).top + 5 - y, l + r(this.el.zad).height - 100) / r(this.el.side).height; }
     this.ulozOkna();
@@ -4087,15 +4089,14 @@ class Przestrzen {
   renderZadania() {
     const l = this.lekcja(), z = this.el.zad;
     this.el.ws.classList.toggle("z-lekcja", !!l);
-    this.ulozOkna();
     if (!l) {
       // wolny edytor: jeśli uczeń przyszedł tu z lekcji, pokaż mu drogę powrotną
       const p = LEKCJE.get(adresLekcji.replace(/^lekcja=/, "")), wraca = p && przestrzenDlaPlikow(p.pliki || []) === this.id;
-      z.hidden = !wraca; this._zadania = null;
+      z.hidden = !wraca; this._zadania = null; this.ulozOkna();
       z.innerHTML = wraca ? `<p>To nie jest kod z lekcji. Chcesz wrócić do lekcji „${esc(p.tytul)}”?</p><a class="btn sm primary" href="#${this.id}=${p.id}">Wróć do lekcji</a>` : "";
       return;
     }
-    z.hidden = false;
+    z.hidden = false; this.ulozOkna();
     if (this._zadania === l.id) return;        // te same zadania – nie przewijaj ich na początek
     this._zadania = l.id;
     const sa = (l.zadania || []).length;
@@ -4208,6 +4209,7 @@ class Przestrzen {
     if (a === "przywroc") return this.przywrocKopie();
     if (a === "uklad") {
       this.uklad = {}; this.ukryte.clear(); this.ulozOkna(); this.zapiszUklad();
+      if (this._doOdswiezenia) this.uruchom();
       for (const o of $$("[data-zoom]", this.el.ws)) zmienZoom(o, 0);
       return toast("Okna są znowu takie jak na początku.", "ok");
     }
@@ -4551,8 +4553,9 @@ class PrzestrzenHtml extends Przestrzen {
   }
   pokaz(html) {
     const n = this.iframe.cloneNode(false);
-    n.srcdoc = html;
-    this.iframe.replaceWith(n); this.iframe = n;
+    const koniec = () => { if (this.iframe === n) while (n.nextSibling) n.nextSibling.remove(); };      // stara strona znika, gdy nowa jest już narysowana pod nią
+    n.srcdoc = html; n.onload = () => setTimeout(koniec, 60); setTimeout(koniec, 800);
+    this.iframe.before(n); this.iframe = n;
   }
   zbuduj(strona) {
     const uwagi = [], widziane = new Set();
@@ -4705,7 +4708,7 @@ document.addEventListener('click',function(e){
  if(/^https?:/i.test(href)&&!nk){e.preventDefault();window.open(href,'_blank');wy({typ:'log',poziom:'info',tekst:'Link działa. Otworzył się w nowej karcie.'})}
 },false);
 document.addEventListener('submit',function(e){e.preventDefault();wy({typ:'log',poziom:'info',tekst:'Formularz działa. Dane nie zostały nigdzie wysłane.'})});
-addEventListener('load',function(){if(ST.hash)doCelu(ST.hash);else if(ST.y)scrollTo(0,ST.y)});
+addEventListener('load',function(){requestAnimationFrame(function(){if(ST.hash)doCelu(ST.hash);else if(ST.y)scrollTo(0,ST.y)})});
 addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();wy({typ:'zoom',d:e.deltaMode?e.deltaY*33:e.deltaY})},{capture:true,passive:false});
 var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){wy({typ:'scroll',y:scrollY})},120)});
 })();`;
@@ -5412,6 +5415,7 @@ function blokQuizu(l) {
       const puste = pytania.filter(q => !$("input:checked", q));
       pytania.forEach(q => q.classList.toggle("brak", puste.includes(q)));
       if (puste.length) { puste[0].scrollIntoView({ block: "center" }); return toast(`Brakuje odpowiedzi: ${puste.length}`, "warn"); }
+      for (const x of $$("#toasts .toast")) if (!$("button", x)) x.remove();
       let dobre = 0;
       pytania.forEach((el, n) => {
         const ok = +$("input:checked", el).value === kol[n].q.dobra;
@@ -5676,9 +5680,9 @@ function zmienZoom(okno, o) {
   lsSet(KLUCZ_ZOOMU, JSON.stringify(zoomy));
   // to, co widać na górze okna, ma zostać na miejscu
   const cm = id.endsWith(":kod") && PRZESTRZENIE[id.split(":")[0]].edytor?.cm, linia = cm && cm.lineAtHeight(cm.getScrollInfo().top, "local");
-  const przewijane = [okno, ...$$(".ws-zad,.files,.console", okno)].map(e => [e, e.scrollTop]);
+  const przewijane = [okno, ...$$(".ws-zad,.files,.console", okno)].map(e => [e, e.scrollTop, e.scrollHeight, e.matches(".console:not(.small)") && e.scrollTop + e.clientHeight > e.scrollHeight - 4]);
   pokazZoom(okno);
-  for (const [e, y] of przewijane) if (y) e.scrollTop = y * zoomy[id] / byl;
+  for (const [e, y, w, dol] of przewijane) if (dol) e.scrollTop = e.scrollHeight; else if (y) e.scrollTop = y * e.scrollHeight / w;
   if (cm) { cm.refresh(); cm.scrollTo(null, cm.heightAtLine(linia, "local")); }
 }
 /* kółko myszy z klawiszem Ctrl; mały ruch na płytce dotykowej nie od razu zmienia wielkość */
@@ -5735,7 +5739,11 @@ function pomoc() {
   });
   $("#helpBtn").onclick = pomoc;
   // dzieci klikają dwa razy jak na pulpicie: drugie kliknięcie nie może trafić w to, co właśnie pojawiło się pod myszką
-  document.addEventListener("click", e => { if (e.detail > 1 && e.target.closest("#matTresc a, #matTresc .btn, .modal .btn, #tabs button, summary, .files .ac")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  let klikOkna = -1e4;      // kiedy uczeń ostatnio kliknął „Ukryj” albo „Pokaż”
+  document.addEventListener("click", e => {
+    if (e.detail > 1 && (e.timeStamp - klikOkna < 700 || e.target.closest("#matTresc a, #matTresc .btn, .modal .btn, #tabs button, summary, .files .ac"))) { e.preventDefault(); e.stopPropagation(); }
+    else if (e.target.closest("[data-ukryj],[data-pokaz]")) klikOkna = e.timeStamp;
+  }, true);
   $("#zoomLekcji").innerHTML = pasekZoomu("lekcje");
   $$("[data-zoom]").forEach(pokazZoom);
   document.addEventListener("wheel", e => {
