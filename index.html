@@ -3337,23 +3337,18 @@ const STARTOWE = {
 </head>
 <body>
 
-    <h1>Witaj na mojej stronie!</h1>
-    <p>To jest <b>pierwsza</b> strona. Zmieniaj kod po lewej – podgląd odświeża się sam.</p>
+    <h1>Moja strona</h1>
 
-    <ul>
-        <li><a href="https://pl.wikipedia.org" target="_blank">Wikipedia</a></li>
-    </ul>
-
-    <!-- Zdjęcie wgrasz przyciskiem Pliki ▾ → Wgraj pliki -->
+    <p>Witaj!</p>
 
 </body>
 </html>
 ` },
-  python: { "main.py": R`imie = input("Jak masz na imię? ")
-print(f"Cześć {imie}! Witaj w Pythonie.")
+  python: { "main.py": R`print("Witaj w Pythonie!")
 
-for i in range(1, 6):
-    print(i, "*", i, "=", i * i)
+a = 5
+b = 3
+print("Suma:", a + b)
 ` },
   cpp: { "main.cpp": R`#include <iostream>
 using namespace std;
@@ -3590,29 +3585,48 @@ const PRZESTRZENIE = {};
 class Przestrzen {
   constructor(id) {
     this.id = id; this.cfg = OPISY[id];
-    this.klucz = "pracownia:v1:" + id;
+    this.tryb = null;             // null = wolny edytor z zakładki; inaczej klucz lekcji, której kod jest otwarty
+    this.lek = null;              // otwarta lekcja
     this.pliki = new Map();
     this.aktywny = null;
     this.stan = {};
-    this.wczytaj();
+    this.wczytaj(this.zapisane());
     this.zbudujDom();
+    window.addEventListener("pagehide", () => this.zapiszTeraz());
   }
-  /* ----- zapis w przeglądarce ----- */
-  wczytaj() {
-    let dane = null;
-    try { dane = JSON.parse(lsGet(this.klucz) || "null"); } catch { dane = null; }
-    if (dane && Array.isArray(dane.pliki) && dane.pliki.length) {
-      for (const [p, w] of dane.pliki) this.pliki.set(p, w);
-      this.aktywny = this.pliki.has(dane.aktywny) ? dane.aktywny : this.pliki.keys().next().value;
-      this.stan = dane.stan || {};
-    } else this.ustawPliki(STARTOWE[this.id], null, false);
+  /* ----- zapis w przeglądarce: osobno wolny edytor i każda lekcja, osobno wersja ucznia i nauczyciela ----- */
+  klucz(tryb = this.tryb) { return (TRYB_NAUCZYCIELA ? "pracownia-n" : "pracownia") + ":v2:" + this.id + (tryb ? ":" + tryb : ""); }
+  zapisane(tryb = this.tryb) {
+    try { const d = JSON.parse(lsGet(this.klucz(tryb)) || "null"); return d && Array.isArray(d.pliki) && d.pliki.length ? d : null; } catch { return null; }
   }
-  zapisz() {
+  wczytaj(dane) {
+    if (!dane) return this.ustawPliki(STARTOWE[this.id], null, false);
+    this.pliki.clear();
+    for (const [p, w] of dane.pliki) this.pliki.set(p, w);
+    this.aktywny = this.pliki.has(dane.aktywny) ? dane.aktywny : this.domyslnyPlik();
+    this.stan = dane.stan || {};
+  }
+  zapisz() { clearTimeout(this._zt); this._zt = setTimeout(() => this.zapiszTeraz(), 400); this._doZapisu = true; }
+  zapiszTeraz() {
     clearTimeout(this._zt);
-    this._zt = setTimeout(() => {
-      const ok = lsSet(this.klucz, JSON.stringify({ pliki: [...this.pliki], aktywny: this.aktywny, stan: this.stan }));
-      if (!ok && !this._ostrzezono) { this._ostrzezono = true; toast("Pliki są za duże, żeby zapamiętać je w przeglądarce – pobierz projekt jako ZIP.", "warn", 6000); }
-    }, 400);
+    if (!this._doZapisu || this.rozw) return;      // rozwiązań nauczyciela nie zapisujemy
+    this._doZapisu = false;
+    const ok = lsSet(this.klucz(), JSON.stringify({ pliki: [...this.pliki], aktywny: this.aktywny, stan: this.stan }));
+    if (!ok && !this._ostrzezono) { this._ostrzezono = true; toast("Pliki są za duże, żeby zapamiętać je w przeglądarce – pobierz projekt jako ZIP.", "warn", 6000); }
+  }
+  /* przełącza edytor: l = null – wolny edytor z zakładki, l = lekcja – kod tej lekcji (zapisany albo początkowy) */
+  async przelacz(l, rozw = false) {
+    const tryb = l ? kluczLekcji(l) + (rozw ? "|rozwiązanie" : "") : null;
+    if (tryb === this.tryb) return;
+    const dane = rozw ? null : this.zapisane(tryb);
+    const start = dane ? null : l ? await plikiLekcji(rozw ? plikiRozwiazania(l) : l.pliki) : STARTOWE[this.id];
+    this.zapiszTeraz();
+    this.tryb = tryb; this.lek = l; this.rozw = rozw; this._doZapisu = false;
+    this.edytor && this.edytor.docs && this.edytor.docs.clear();
+    if (dane) this.wczytaj(dane); else { this.stan = {}; this.ustawPliki(start, null, false); }
+    this.renderZadania(); this.renderListe();
+    this.otworz(this.aktywny);
+    this.poResecie && this.poResecie();
   }
   ustawPliki(obj, aktywny, render = true) {
     this.pliki.clear();
@@ -3694,10 +3708,7 @@ class Przestrzen {
     this.otworz(this.aktywny);
   }
   /* lekcja, z której pochodzą pliki w edytorze */
-  lekcja() {
-    for (const l of LEKCJE.values()) if (kluczLekcji(l) === this.stan.lekcja && widocznaLekcja(l)) return l;
-    return null;
-  }
+  lekcja() { return this.lek; }
   renderZadania() {
     const l = this.lekcja(), z = this.el.zad, sa = l && (l.zadania || []).length;
     z.hidden = !l; this.el.ws.classList.toggle("z-lekcja", !!l);
@@ -3777,7 +3788,7 @@ class Przestrzen {
     if (a === "reset") {
       const l = this.lekcja(), zLekcji = l && przestrzenDlaPlikow(l.pliki || []) === this.id;
       if (await zapytaj("Zacząć od nowa?", "Cały Twój kod w tej zakładce zniknie.", [["tak", "Zacznij od nowa"], ["", "Anuluj"]]) !== "tak") return;
-      this.ustawPliki(zLekcji ? await plikiLekcji(l.pliki) : STARTOWE[this.id], null);
+      this.ustawPliki(zLekcji ? await plikiLekcji(this.rozw ? plikiRozwiazania(l) : l.pliki) : STARTOWE[this.id], null);
       this.poResecie && this.poResecie();
     }
   }
@@ -4640,8 +4651,8 @@ function wypelnijLekcje(l, el) {
     const pl = e.target.closest("[data-plik]");
     if (pl) { try { await pobierzPlikMaterialu(doPobrania[+pl.dataset.plik]); } catch (er) { toast(er.message, "err"); } return; }
     const a = e.target.closest("[data-l]")?.dataset.l; if (!a) return;
-    if (a === "otworz") otworzWEdytorze(l, pliki);
-    if (a === "otworzRozw") otworzWEdytorze(l, [...pliki.filter(f => !(l.rozwiazanie || []).some(r => r.nazwa === f.nazwa)), ...l.rozwiazanie], true);
+    if (a === "otworz") otworzWEdytorze(l);
+    if (a === "otworzRozw") otworzWEdytorze(l, true);
     if (a === "scratch") pokazScratch(l.scratch);
     if (a === "link") { await kopiuj(location.origin + location.pathname + "#lekcja=" + l.id); toast("Skopiowano link do lekcji.", "ok"); }
   });
@@ -4751,35 +4762,32 @@ function pokazScratch(adres) {
   modal(`<h2>Projekt Scratch</h2><div class="sb3-frame"><iframe src="https://scratch.mit.edu/projects/${id[1]}/embed" allowfullscreen></iframe></div><p><a href="https://scratch.mit.edu/projects/${id[1]}/editor" target="_blank" rel="noopener">Zobacz w środku (otwiera Scratch) →</a></p>`);
 }
 
-/* czy pliki w edytorze są takie same jak podane (czyli uczeń nic jeszcze nie zmienił) */
-function bezZmian(ws, pliki) {
-  return pliki.length === ws.pliki.size && pliki.every(f => { const w = ws.pliki.get(normalizuj(f.nazwa)); return w && (f.kod === undefined || w.t === f.kod); });
-}
 async function plikiLekcji(pliki) {
   const obj = {};
   for (const f of pliki) obj[f.nazwa] = await wpisZPliku(f);
   return obj;
 }
-async function otworzWEdytorze(l, pliki, rozw = false) {
-  const wsId = przestrzenDlaPlikow(pliki);
-  const ws = PRZESTRZENIE[wsId];
-  const poprzednia = ws.lekcja();
-  const nietkniete = bezZmian(ws, Object.entries(STARTOWE[wsId]).map(([nazwa, kod]) => ({ nazwa, kod }))) || (poprzednia && bezZmian(ws, poprzednia.pliki || []));
-  if (!nietkniete) {
-    const taSama = poprzednia === l && !rozw;
-    const co = taSama
-      ? await zapytaj("Ta lekcja jest już zaczęta", "Na tym komputerze ktoś już pisał kod do tej lekcji.", [["dalej", "Pisz dalej"], ["nowa", "Zacznij od nowa"]])
-      : await zapytaj("W edytorze jest inna praca", "Otwarcie tej lekcji ją usunie.", [["nowa", "Otwórz lekcję"], ["dalej", "Zobacz tamtą pracę"]]);
+const plikiRozwiazania = l => [...(l.pliki || []).filter(f => !l.rozwiazanie.some(r => r.nazwa === f.nazwa)), ...l.rozwiazanie];
+/* czy ktoś już coś zmienił w kodzie tej lekcji */
+function zaczeta(dane, pliki) {
+  if (!dane) return false;
+  const m = new Map(dane.pliki);
+  return m.size !== pliki.length || pliki.some(f => { const w = m.get(normalizuj(f.nazwa)); return !w || (f.kod !== undefined && w.t !== f.kod); });
+}
+async function otworzWEdytorze(l, rozw = false) {
+  const wsId = przestrzenDlaPlikow(rozw ? plikiRozwiazania(l) : l.pliki), ws = PRZESTRZENIE[wsId];
+  if (rozw) return pokazWidok(wsId + "=" + l.id + ",rozwiazanie");
+  const tryb = kluczLekcji(l);
+  ws.zapiszTeraz();
+  if (zaczeta(ws.zapisane(tryb), l.pliki)) {
+    const co = await zapytaj("Ta lekcja jest już zaczęta", "Na tym komputerze ktoś już pisał kod do tej lekcji.", [["dalej", "Pisz dalej"], ["nowa", "Zacznij od nowa"]]);
     if (!co) return;
-    if (co === "dalej") return pokazWidok(wsId);
+    if (co === "nowa") {
+      try { localStorage.removeItem(ws.klucz(tryb)); } catch { /* brak dostępu do pamięci przeglądarki */ }
+      if (ws.tryb === tryb) { ws.tryb = undefined; ws._doZapisu = false; }   // wymusza wczytanie początkowego kodu
+    }
   }
-  let obj;
-  try { obj = await plikiLekcji(pliki); } catch (e) { return toast(e.message, "err"); }
-  const glowny = (rozw ? l.rozwiazanie : pliki).find(f => przestrzenDlaPlikow([f]) === wsId) || pliki.find(f => przestrzenDlaPlikow([f]) === wsId) || pliki[0];
-  ws.stan.lekcja = kluczLekcji(l);
-  pokazWidok(wsId);
-  ws.ustawPliki(obj, glowny.nazwa);
-  ws.poResecie && ws.poResecie();
+  pokazWidok(wsId + "=" + l.id);
   if (l.lokalnie) toast("Ten program uruchamiasz na komputerze (IDLE / VS Code). Tu możesz go edytować i pobrać.", "warn", 6000);
 }
 
@@ -4871,11 +4879,18 @@ function generatorMaterialu() {
 /* =====================================================================
    NAWIGACJA, POMOC, START
    ===================================================================== */
-/* Adresy: #materialy (wybór klasy), #klasa=k8, #lekcja=k8-1, #html, #python, #cpp */
+/* Adresy: #materialy (wybór klasy), #klasa=k8, #lekcja=k8-1, #html i #python (wolny edytor), #html=k8-1 (edytor z lekcją) */
 function pokazWidok(id, zAdresu = false) {
   try { id = decodeURIComponent(id || ""); } catch { id = ""; }
-  let widok = id;
-  if (id.startsWith("lekcja=")) {
+  let widok = id, wLekcji = null, rozw = false;
+  const ed = id.match(/^(html|python|cpp)=([^,]+)(,rozwiazanie)?$/);
+  if (ed) {
+    const l = LEKCJE.get(ed[2]);
+    rozw = !!ed[3] && TRYB_NAUCZYCIELA;
+    widok = ed[1];
+    if (l && widocznaLekcja(l) && (rozw ? l.rozwiazanie : przestrzenDlaPlikow(l.pliki || []) === widok)) { wLekcji = l; adresLekcji = "lekcja=" + l.id; otwartaLekcja = l; wybranaKlasa = l.klasa.id; }
+    else id = widok;
+  } else if (id.startsWith("lekcja=")) {
     const l = LEKCJE.get(id.slice(7));
     if (l && widocznaLekcja(l)) { otwartaLekcja = l; wybranaKlasa = l.klasa.id; widok = "materialy"; }
     else { toast("Nie ma takiej lekcji.", "warn"); id = widok = ""; }
@@ -4894,6 +4909,7 @@ function pokazWidok(id, zAdresu = false) {
   }
   const ws = PRZESTRZENIE[widok];
   if (ws) {
+    ws.przelacz(wLekcji, rozw).catch(e => toast(e.message, "err"));
     ws.renderZadania();
     if (!ws._wystartowano) { ws._wystartowano = true; ws.start(); }
     else ws.edytor && ws.edytor.odswiez();
