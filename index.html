@@ -380,6 +380,7 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
 
 .ws-out{display:flex;flex-direction:column;min-height:0}
 .out-bar .lbl{font-weight:700}
+.out-bar .lbl,.out-bar .lbl~.btn{flex:none} .out-bar .status{min-width:0;font-size:.95rem;line-height:1.3}
 .out-bar select{max-width:260px}
 .okno{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg2)}
 .karty{padding-bottom:0}
@@ -403,10 +404,11 @@ details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:3
 .console .po-polsku{display:block;background:var(--err-tlo);color:var(--text);border-left:5px solid var(--err);border-radius:6px;padding:10px 14px;margin:8px 0;font:600 1em/1.45 'Segoe UI',system-ui,sans-serif}
 .console details{margin:0 0 8px;color:var(--muted)}
 .console details pre{margin:6px 0 0;white-space:pre-wrap;font:inherit}
+.console .wpis{display:inline-block;box-sizing:border-box;width:20ch;min-width:14ch;max-width:100%;margin:0;padding:0;border:none;border-bottom:2px solid transparent;border-radius:0;background:none;font:inherit;line-height:1.3;color:var(--ok);caret-color:var(--text);outline:none}
+@supports (field-sizing:content){.console .wpis{width:auto;field-sizing:content}}
+.console .wpis.czeka{border-bottom-color:var(--ramka);background:var(--zazn)} .console .wpis.czeka:focus{border-bottom-color:var(--accent)}
+.console:focus{outline:none}
 .console img{zoom:var(--z,1);max-width:calc(100%*var(--z,1));background:#fff;border-radius:6px;margin:6px 0;display:block}
-.stdin-box{border-bottom:1px solid var(--line)}
-.stdin-box summary{padding:8px 14px;font-size:.9rem;color:var(--muted)}
-.stdin-box textarea{font-size:calc(1rem*var(--z,1));width:100%;height:80px;resize:vertical;border:none;background:var(--karta);padding:10px 14px;font-family:var(--mono)}
 
 /* ---------- edytor SQL: wynik zapytań, schemat bazy, dane tabel ---------- */
 .sql-okno{flex:1;min-height:0;overflow:auto;background:var(--karta);padding:12px 16px 20px;font-size:calc(15.5px*var(--z,1));line-height:1.45}
@@ -5250,10 +5252,10 @@ int main() {
 ` },
       ], },
     { tytul: "Zmienne, typy i wczytywanie (cin)", typ: "cpp",
-      opis: R`<p>Zmienna to miejsce w pamięci na jedną wartość. W C++ każda zmienna ma <b>typ</b>, który mówi, co można w niej trzymać. Zmienną trzeba <b>zadeklarować</b>, czyli podać typ i nazwę, zanim jej użyjesz. Typu nie da się później zmienić: w zmiennej <code>int</code> zawsze będzie liczba całkowita.</p><p>Kompilator online nie zatrzymuje programu, żeby zapytać o dane. Dane dla <code>cin</code> wpisujesz <b>przed uruchomieniem</b> w pole „Dane wejściowe”, oddzielone spacjami albo Enterem, np. <code>12 5</code>. Gdy program wczytuje więcej rzeczy (np. dwie liczby, a potem promień), wpisz wszystkie po kolei: <code>12 5 2.5</code>. Napis „Podaj dwie liczby:” i tak się wypisze, ale liczby program weźmie z tego pola.</p>
+      opis: R`<p>Zmienna to miejsce w pamięci na jedną wartość. W C++ każda zmienna ma <b>typ</b>, który mówi, co można w niej trzymać. Zmienną trzeba <b>zadeklarować</b>, czyli podać typ i nazwę, zanim jej użyjesz. Typu nie da się później zmienić: w zmiennej <code>int</code> zawsze będzie liczba całkowita.</p><p>Gdy program dojdzie do <code>cin</code>, zatrzymuje się i <b>czeka</b>. Wpisz odpowiedź w oknie „Wynik”, zaraz za pytaniem, i naciśnij <b>Enter</b>. Dwie liczby możesz wpisać w jednym wierszu ze spacją, np. <code>12 5</code>, albo każdą osobno i po każdej nacisnąć Enter. Gdy wpiszesz więcej, niż program teraz potrzebuje, np. <code>12 5 2.5</code>, reszta poczeka na następne <code>cin</code>.</p>
 <figure class="ryc" style="--szer:420px">
-<svg viewBox="0 0 420 222" role="img" aria-label="Pole Dane wejściowe zawiera 12 5 2.5. Instrukcja cin &gt;&gt; a &gt;&gt; b bierze 12 do zmiennej a i 5 do zmiennej b, a następna instrukcja cin &gt;&gt; r bierze 2.5 do zmiennej r.">
-  <text class="m s" x="20" y="18">pole „Dane wejściowe”</text>
+<svg viewBox="0 0 420 222" role="img" aria-label="Uczeń wpisał w jednym wierszu 12 5 2.5. Instrukcja cin &gt;&gt; a &gt;&gt; b bierze 12 do zmiennej a i 5 do zmiennej b, a następna instrukcja cin &gt;&gt; r bierze 2.5 do zmiennej r.">
+  <text class="m s" x="20" y="18">wpisany wiersz</text>
   <rect class="k" x="20" y="26" width="380" height="36" rx="6"/>
   <text class="mono" x="120" y="49" text-anchor="middle">12</text>
   <text class="mono" x="210" y="49" text-anchor="middle">5</text>
@@ -5278,7 +5280,7 @@ int main() {
   <text class="mono s" x="210" y="206" text-anchor="middle">int b</text>
   <text class="mono s" x="300" y="206" text-anchor="middle">double r</text>
 </svg>
-<figcaption>cin bierze wartości z pola po kolei: pierwsza trafia do a, druga do b, a trzecia do r przy następnym cin.</figcaption>
+<figcaption>cin bierze wpisane wartości po kolei: pierwsza trafia do a, druga do b, a trzecia do r przy następnym cin.</figcaption>
 </figure>
 <h3>Do zapamiętania</h3><table><tr><td><code>int a = 5;</code></td><td>liczba całkowita, np. -3, 0, 2026 (mieści mniej więcej od -2 do 2 miliardów)</td></tr><tr><td><code>double r = 2.5;</code></td><td>liczba rzeczywista; część ułamkową oddziela <b>kropka</b>, nie przecinek (w kodzie i w danych)</td></tr><tr><td><code>char znak = 'A';</code></td><td>jeden znak, w apostrofach</td></tr><tr><td><code>bool gotowe = true;</code></td><td>prawda albo fałsz (<code>true</code> albo <code>false</code>); <code>cout</code> wypisze 1 albo 0</td></tr><tr><td><code>string imie = "Ola";</code></td><td>napis, w cudzysłowie; na początku programu potrzebne <code>#include &lt;string&gt;</code></td></tr><tr><td><code>const double PI = 3.14159;</code></td><td>stała: tej wartości nie da się później zmienić</td></tr><tr><td><code>cin &gt;&gt; a;</code></td><td>wczytaj jedną wartość do zmiennej <code>a</code></td></tr><tr><td><code>cin &gt;&gt; a &gt;&gt; b;</code></td><td>wczytaj dwie wartości naraz</td></tr></table><h3>Co można wpisać w cout</h3><table><tr><td><code>cout &lt;&lt; "Suma: " &lt;&lt; a + b &lt;&lt; endl;</code></td><td>napis i wynik działania w jednej linii</td></tr><tr><td><code>cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</code></td><td>dwie liczby ze spacją między nimi</td></tr><tr><td><code>a + b   a - b   a * b   a / b</code></td><td>dodawanie, odejmowanie, mnożenie, dzielenie</td></tr><tr><td><code>endl</code></td><td>koniec linii; to samo daje <code>"\n"</code> na końcu napisu</td></tr></table><p><b>Liczba π.</b> Możesz zapisać własną stałą <code>const double PI = 3.14159;</code> albo użyć gotowej <code>M_PI</code>: wtedy na początku programu dopisz <code>#include &lt;cmath&gt;</code>.</p><h3>Przykład</h3><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -5289,7 +5291,7 @@ int main() {
     int wiek;
     double wzrost;
     cout &lt;&lt; "Imię, wiek i wzrost w metrach: ";
-    cin &gt;&gt; imie &gt;&gt; wiek &gt;&gt; wzrost;      // Dane wejściowe: Ola 16 1.65
+    cin &gt;&gt; imie &gt;&gt; wiek &gt;&gt; wzrost;      // wpisz: Ola 16 1.65
     cout &lt;&lt; imie &lt;&lt; " ma " &lt;&lt; wiek &lt;&lt; " lat i " &lt;&lt; wzrost * 100 &lt;&lt; " cm wzrostu." &lt;&lt; endl;
     return 0;
 }</pre><p><b>Typowe błędy:</b> brak średnika na końcu instrukcji; liczba z przecinkiem zamiast kropki; zmienna bez wartości początkowej. Po <code>int suma;</code> w zmiennej jest przypadkowa liczba, dlatego napisz <code>int suma = 0;</code>.</p>`,
@@ -5402,7 +5404,7 @@ if (temp &gt;= 25) {
 </svg>
 <figcaption>Warunki są sprawdzane od góry. Wykona się tylko jedna gałąź: pierwsza z prawdziwym warunkiem, a gdy żaden nie jest prawdziwy – gałąź else.</figcaption>
 </figure>
-<h3>Do zapamiętania</h3><table><tr><td><code>if (warunek) { … }</code></td><td>jeżeli warunek jest prawdziwy, wykonaj to, co w klamrach</td></tr><tr><td><code>else { … }</code></td><td>w przeciwnym razie</td></tr><tr><td><code>else if (warunek) { … }</code></td><td>a jeżeli nie, sprawdź kolejny warunek (może ich być kilka)</td></tr><tr><td><code>&amp;&amp;</code></td><td>„i”: oba warunki muszą być prawdziwe</td></tr><tr><td><code>||</code></td><td>„lub”: wystarczy, że jeden jest prawdziwy</td></tr><tr><td><code>!</code></td><td>„nie”: odwraca warunek, np. <code>!(x &gt; 5)</code></td></tr></table><h3>Co można wpisać jako warunek</h3><table><tr><td><code>a == b</code></td><td>równe (dwa znaki =; jeden znak = to przypisanie)</td></tr><tr><td><code>a != b</code></td><td>różne</td></tr><tr><td><code>a &lt; b   a &lt;= b</code></td><td>mniejsze, mniejsze lub równe</td></tr><tr><td><code>a &gt; b   a &gt;= b</code></td><td>większe, większe lub równe</td></tr><tr><td><code>x % 3 == 0</code></td><td><code>x</code> dzieli się przez 3</td></tr><tr><td><code>x &gt;= 10 &amp;&amp; x &lt;= 99</code></td><td><code>x</code> jest dwucyfrowa (oba warunki naraz)</td></tr><tr><td><code>(a &gt; 0 &amp;&amp; b &gt; 0) || c == 0</code></td><td>nawiasy mówią, co łączy się z czym</td></tr></table><p>Warunek z pliku startowego czytaj tak: rok dzieli się przez 4 i nie dzieli się przez 100, <b>albo</b> dzieli się przez 400. Z trzech odcinków da się zbudować trójkąt, gdy <b>każdy</b> z nich jest krótszy od sumy dwóch pozostałych: z 3, 4, 5 się da, a z 1, 2, 5 nie. Gdy program wczytuje kilka rzeczy, wpisz w polu „Dane wejściowe” wszystkie po kolei, w tej kolejności, w jakiej stoją <code>cin</code> w programie.</p><p><b>Typowe błędy:</b> <code>=</code> zamiast <code>==</code> w warunku: program się skompiluje, ale działa źle. Średnik w <code>if (x &gt; 0);</code> kończy <code>if</code>, więc klamry pod nim wykonają się zawsze. Zapis <code>10 &lt;= x &lt;= 20</code> nie działa jak w matematyce: trzeba napisać dwa warunki połączone <code>&amp;&amp;</code>.</p>`,
+<h3>Do zapamiętania</h3><table><tr><td><code>if (warunek) { … }</code></td><td>jeżeli warunek jest prawdziwy, wykonaj to, co w klamrach</td></tr><tr><td><code>else { … }</code></td><td>w przeciwnym razie</td></tr><tr><td><code>else if (warunek) { … }</code></td><td>a jeżeli nie, sprawdź kolejny warunek (może ich być kilka)</td></tr><tr><td><code>&amp;&amp;</code></td><td>„i”: oba warunki muszą być prawdziwe</td></tr><tr><td><code>||</code></td><td>„lub”: wystarczy, że jeden jest prawdziwy</td></tr><tr><td><code>!</code></td><td>„nie”: odwraca warunek, np. <code>!(x &gt; 5)</code></td></tr></table><h3>Co można wpisać jako warunek</h3><table><tr><td><code>a == b</code></td><td>równe (dwa znaki =; jeden znak = to przypisanie)</td></tr><tr><td><code>a != b</code></td><td>różne</td></tr><tr><td><code>a &lt; b   a &lt;= b</code></td><td>mniejsze, mniejsze lub równe</td></tr><tr><td><code>a &gt; b   a &gt;= b</code></td><td>większe, większe lub równe</td></tr><tr><td><code>x % 3 == 0</code></td><td><code>x</code> dzieli się przez 3</td></tr><tr><td><code>x &gt;= 10 &amp;&amp; x &lt;= 99</code></td><td><code>x</code> jest dwucyfrowa (oba warunki naraz)</td></tr><tr><td><code>(a &gt; 0 &amp;&amp; b &gt; 0) || c == 0</code></td><td>nawiasy mówią, co łączy się z czym</td></tr></table><p>Warunek z pliku startowego czytaj tak: rok dzieli się przez 4 i nie dzieli się przez 100, <b>albo</b> dzieli się przez 400. Z trzech odcinków da się zbudować trójkąt, gdy <b>każdy</b> z nich jest krótszy od sumy dwóch pozostałych: z 3, 4, 5 się da, a z 1, 2, 5 nie. Gdy program wczytuje kilka rzeczy, wpisuj je w tej kolejności, w jakiej stoją <code>cin</code> w programie.</p><p><b>Typowe błędy:</b> <code>=</code> zamiast <code>==</code> w warunku: program się skompiluje, ale działa źle. Średnik w <code>if (x &gt; 0);</code> kończy <code>if</code>, więc klamry pod nim wykonają się zawsze. Zapis <code>10 &lt;= x &lt;= 20</code> nie działa jak w matematyce: trzeba napisać dwa warunki połączone <code>&amp;&amp;</code>.</p>`,
       zadania: [
         "Parzysta czy nieparzysta.",
         "Rok przestępny.",
@@ -5427,7 +5429,7 @@ int main() {
 ` },
       ], },
     { tytul: "switch – menu i kalkulator", typ: "cpp",
-      opis: R`<p><code>switch</code> wybiera jedną z wielu dróg na podstawie <b>jednej</b> wartości: liczby całkowitej (<code>int</code>) albo znaku (<code>char</code>). Zamiast długiego łańcucha <code>if … else if</code> piszesz listę przypadków <code>case</code>. Program skacze do przypadku, który pasuje, i wykonuje instrukcje aż do <code>break</code>.</p><p>W polu „Dane wejściowe” wpisz całe działanie, np. <code>3 * 4</code> albo <code>3*4</code>: <code>cin &gt;&gt; a &gt;&gt; op &gt;&gt; b</code> sam rozdzieli liczbę, znak i drugą liczbę.</p><h3>Do zapamiętania</h3><table><tr><td><code>switch (op) { … }</code></td><td>sprawdza wartość zmiennej <code>op</code></td></tr><tr><td><code>case '+': … break;</code></td><td>gdy <code>op</code> to znak +; znak zawsze w apostrofach</td></tr><tr><td><code>case 3: … break;</code></td><td>gdy zmienna typu <code>int</code> jest równa 3; liczba bez apostrofów</td></tr><tr><td><code>break;</code></td><td>koniec przypadku: wyjście ze <code>switch</code></td></tr><tr><td><code>default: …</code></td><td>gdy żaden <code>case</code> nie pasuje, np. nieznany znak</td></tr></table><h3>Co można wpisać w case</h3><table><tr><td><code>case 'x': case 'X': …</code></td><td>kilka wartości z tym samym kodem</td></tr><tr><td><code>case 1: cout &lt;&lt; "a"; cout &lt;&lt; "b"; break;</code></td><td>kilka instrukcji po kolei, <code>break</code> na końcu</td></tr><tr><td><code>case 5: if (x &gt; 0) … else …; break;</code></td><td>w środku przypadku może być <code>if</code></td></tr><tr><td><code>case 2: { int y = 5; … } break;</code></td><td>nowa zmienna w przypadku: wtedy otocz go klamrami</td></tr></table><h3>Przykład</h3><pre>int wybor;
+      opis: R`<p><code>switch</code> wybiera jedną z wielu dróg na podstawie <b>jednej</b> wartości: liczby całkowitej (<code>int</code>) albo znaku (<code>char</code>). Zamiast długiego łańcucha <code>if … else if</code> piszesz listę przypadków <code>case</code>. Program skacze do przypadku, który pasuje, i wykonuje instrukcje aż do <code>break</code>.</p><p>Gdy program czeka, wpisz całe działanie, np. <code>3 * 4</code> albo <code>3*4</code>: <code>cin &gt;&gt; a &gt;&gt; op &gt;&gt; b</code> sam rozdzieli liczbę, znak i drugą liczbę.</p><h3>Do zapamiętania</h3><table><tr><td><code>switch (op) { … }</code></td><td>sprawdza wartość zmiennej <code>op</code></td></tr><tr><td><code>case '+': … break;</code></td><td>gdy <code>op</code> to znak +; znak zawsze w apostrofach</td></tr><tr><td><code>case 3: … break;</code></td><td>gdy zmienna typu <code>int</code> jest równa 3; liczba bez apostrofów</td></tr><tr><td><code>break;</code></td><td>koniec przypadku: wyjście ze <code>switch</code></td></tr><tr><td><code>default: …</code></td><td>gdy żaden <code>case</code> nie pasuje, np. nieznany znak</td></tr></table><h3>Co można wpisać w case</h3><table><tr><td><code>case 'x': case 'X': …</code></td><td>kilka wartości z tym samym kodem</td></tr><tr><td><code>case 1: cout &lt;&lt; "a"; cout &lt;&lt; "b"; break;</code></td><td>kilka instrukcji po kolei, <code>break</code> na końcu</td></tr><tr><td><code>case 5: if (x &gt; 0) … else …; break;</code></td><td>w środku przypadku może być <code>if</code></td></tr><tr><td><code>case 2: { int y = 5; … } break;</code></td><td>nowa zmienna w przypadku: wtedy otocz go klamrami</td></tr></table><h3>Przykład</h3><pre>int wybor;
 cin &gt;&gt; wybor;
 switch (wybor) {
     case 1: cout &lt;&lt; "Nowa gra" &lt;&lt; endl; break;
@@ -5674,7 +5676,7 @@ int main() {
 ` },
       ], },
     { tytul: "Pętle while i do-while – zgadywanie liczby", typ: "cpp",
-      opis: "<p>Kompilator online nie jest interaktywny – dane dla <code>cin</code> wpisujesz z góry (pole nad wynikiem), np. <code>50 25 37 43 40</code>. Grę „na żywo” uruchomisz w Code::Blocks.</p>",
+      opis: "<p>Gra czeka na każdy Twój strzał: wpisz liczbę w oknie „Wynik” i naciśnij Enter. Zacznij od <code>50</code>, a potem za każdym razem wybieraj środek tego, co zostało.</p><p>Gdy ktoś wpisze litery zamiast liczby, <code>cin</code> nic nie wczyta i pętla mogłaby kręcić się bez końca. Dlatego program sprawdza <code>if (!(cin &gt;&gt; strzal))</code>, czyli „jeśli nie udało się wczytać”, i wtedy kończy grę.</p>",
       zadania: [
         "Komputer losuje 1–100, gracz zgaduje z podpowiedziami, liczymy próby.",
         "Suma cyfr liczby (while, % 10, / 10).",
@@ -5692,8 +5694,8 @@ int main() {
     int strzal = 0, proby = 0;
     while (strzal != tajna) {
         cout << "Zgadnij (1-100): ";
-        if (!(cin >> strzal)) {          // skończyły się dane wejściowe
-            cout << "Koniec danych" << endl;
+        if (!(cin >> strzal)) {          // nie udało się wczytać liczby
+            cout << "To nie jest liczba. Koniec gry." << endl;
             return 0;
         }
         proby++;
@@ -5732,7 +5734,7 @@ int main() {
 </svg>
 <figcaption>Indeksy zaczynają się od 0, więc ostatni element tablicy na 6 liczb to t[5]. t[6] już do niej nie należy.</figcaption>
 </figure>
-<p>W polu „Dane wejściowe” wpisz najpierw, ile jest liczb, a potem same liczby, np. <code>5 3 8 1 9 4</code>.</p><h3>Do zapamiętania</h3><table><tr><td><code>int t[100];</code></td><td>tablica na 100 liczb całkowitych: od <code>t[0]</code> do <code>t[99]</code></td></tr><tr><td><code>int t[5] = {4, 8, 1, 9, 3};</code></td><td>tablica od razu z wartościami</td></tr><tr><td><code>int t[100] = {0};</code></td><td>wszystkie elementy równe 0</td></tr><tr><td><code>t[i]</code></td><td>element o indeksie <code>i</code>; można go wczytać, wypisać albo zmienić</td></tr><tr><td><code>for (int i = 0; i &lt; n; i++)</code></td><td>po kolei wszystkie <code>n</code> elementów, od pierwszego</td></tr><tr><td><code>for (int i = n - 1; i &gt;= 0; i--)</code></td><td>od ostatniego do pierwszego</td></tr></table><h3>Co można zrobić z tablicą w pętli</h3><table><tr><td><code>cin &gt;&gt; t[i];</code></td><td>wczytać kolejne elementy</td></tr><tr><td><code>suma += t[i];</code></td><td>dodać wszystkie elementy (suma na początku równa 0)</td></tr><tr><td><code>if (t[i] % 2 == 0) ile++;</code></td><td>policzyć elementy, które spełniają warunek</td></tr><tr><td><code>t[i] = 2 * t[i];</code></td><td>zmienić każdy element</td></tr></table><p><b>Największy element.</b> Załóż, że największy jest <code>t[0]</code>, i porównuj z nim kolejne elementy; gdy trafisz na większy, zapamiętaj go. Jeśli potrzebujesz też miejsca, w którym stoi maksimum, zapamiętuj jego <b>indeks</b>, a nie wartość: z indeksu zawsze odczytasz wartość. Średnią licz z rzutowaniem <code>(double)</code> (lekcja o dzieleniu całkowitym).</p><h3>Przykład</h3><pre>int t[6] = {4, 7, 2, 9, 5, 6};
+<p>Gdy program czeka, wpisz najpierw, ile jest liczb, a potem same liczby, np. <code>5 3 8 1 9 4</code>.</p><h3>Do zapamiętania</h3><table><tr><td><code>int t[100];</code></td><td>tablica na 100 liczb całkowitych: od <code>t[0]</code> do <code>t[99]</code></td></tr><tr><td><code>int t[5] = {4, 8, 1, 9, 3};</code></td><td>tablica od razu z wartościami</td></tr><tr><td><code>int t[100] = {0};</code></td><td>wszystkie elementy równe 0</td></tr><tr><td><code>t[i]</code></td><td>element o indeksie <code>i</code>; można go wczytać, wypisać albo zmienić</td></tr><tr><td><code>for (int i = 0; i &lt; n; i++)</code></td><td>po kolei wszystkie <code>n</code> elementów, od pierwszego</td></tr><tr><td><code>for (int i = n - 1; i &gt;= 0; i--)</code></td><td>od ostatniego do pierwszego</td></tr></table><h3>Co można zrobić z tablicą w pętli</h3><table><tr><td><code>cin &gt;&gt; t[i];</code></td><td>wczytać kolejne elementy</td></tr><tr><td><code>suma += t[i];</code></td><td>dodać wszystkie elementy (suma na początku równa 0)</td></tr><tr><td><code>if (t[i] % 2 == 0) ile++;</code></td><td>policzyć elementy, które spełniają warunek</td></tr><tr><td><code>t[i] = 2 * t[i];</code></td><td>zmienić każdy element</td></tr></table><p><b>Największy element.</b> Załóż, że największy jest <code>t[0]</code>, i porównuj z nim kolejne elementy; gdy trafisz na większy, zapamiętaj go. Jeśli potrzebujesz też miejsca, w którym stoi maksimum, zapamiętuj jego <b>indeks</b>, a nie wartość: z indeksu zawsze odczytasz wartość. Średnią licz z rzutowaniem <code>(double)</code> (lekcja o dzieleniu całkowitym).</p><h3>Przykład</h3><pre>int t[6] = {4, 7, 2, 9, 5, 6};
 int parzyste = 0;
 for (int i = 0; i &lt; 6; i++) {
     if (t[i] % 2 == 0) parzyste++;
@@ -5948,7 +5950,7 @@ int numer = c - 'a';                  // 10
 char nowa = 'a' + (numer + 5) % 26;   // przesunięcie o 5
 cout &lt;&lt; nowa &lt;&lt; endl;                 // p</pre><p><b>Odszyfrowanie</b> to przesunięcie w drugą stronę. Przesunięcie o <code>26 - k</code> daje to samo co cofnięcie o <code>k</code>: razem z szyfrowaniem robi pełne 26 kroków, czyli cały obrót alfabetu. Ujemnego klucza lepiej nie używać, bo w C++ <code>%</code> liczby ujemnej daje wynik ujemny (<code>-1 % 26</code> to -1).</p><p><b>Łamanie szyfru.</b> Gdy nie znasz klucza, możesz wypróbować wszystkie 26 kluczy i wypisać wyniki, a sensowny tekst znaleźć wzrokiem. To <b>atak siłowy</b>: działa, bo kluczy jest bardzo mało.</p><p><b>Uwaga:</b> <code>cin &gt;&gt; t</code> wczyta tylko jedno słowo. Cały wiersz ze spacjami wczytasz przez <code>getline(cin, t);</code>. Polskie litery (ą, ę, ż…) zajmują w napisie po 2 bajty i szyfr ich nie obsłuży, więc pisz bez ogonków.</p>`,
       zadania: [
-        "Wczytaj z pola „Dane wejściowe” tekst z pierwszego wiersza (<code>getline</code>) i klucz k z drugiego, i wypisz szyfrogram (małe litery, zawijanie z → a). Dla ala ma kota i klucza 3 ma wyjść dod pd nrwd.",
+        "Wczytaj tekst (<code>getline</code>), a po nim klucz k, i wypisz szyfrogram (małe litery, zawijanie z → a). Dla ala ma kota i klucza 3 ma wyjść dod pd nrwd.",
         "Odszyfruj szyfrogram tą samą funkcją z kluczem 26 − k. Ma wrócić tekst z danych.",
         "Rozszerz funkcję <code>cezar</code> o wielkie litery: A–Z przesuwają się tak samo jak małe i zostają wielkie, a spacje i inne znaki się nie zmieniają. Dla Ala Ma Kota i klucza 3 ma wyjść Dod Pd Nrwd.",
         "Łamanie szyfru: wypisz wszystkie 26 możliwości odszyfrowania słowa lqirupdwbnd, każdą z numerem przesunięcia, i znajdź wzrokiem właściwą.",
@@ -5980,9 +5982,9 @@ tekst:    b a n a n a
 i = 0:    a n a          b i a są różne, dalej nie sprawdzamy
 i = 1:      a n a        wszystkie znaki równe: wzorzec na pozycji 1
 i = 2:        a n a      n i a są różne
-i = 3:          a n a    wszystkie znaki równe: wzorzec na pozycji 3</pre><p>Wystąpienia mogą na siebie zachodzić: oba „ana” w „banana” mają wspólną literę a. Dalej niż do pozycji 3 nie ma sensu szukać, bo wzorzec wystawałby poza tekst.</p><h3>Do zapamiętania</h3><table><tr><td><code>(int)s.length()</code></td><td>długość napisu jako <code>int</code>; bez <code>(int)</code> kompilator ostrzega przy porównaniu z <code>int i</code></td></tr><tr><td><code>int licz[26] = {0};</code></td><td>tablica 26 liczników, wszystkie równe 0: <code>licz[0]</code> dla litery a, <code>licz[1]</code> dla b, …, <code>licz[25]</code> dla z</td></tr><tr><td><code>licz[c - 'a']++;</code></td><td>litera <code>c</code> zamieniona na numer: <code>'a' - 'a'</code> to 0, <code>'b' - 'a'</code> to 1, <code>'z' - 'a'</code> to 25. Działa tylko dla małych liter a–z: inny znak dałby numer spoza tablicy</td></tr><tr><td><code>while (cin &gt;&gt; s)</code></td><td>wczytuje kolejne słowa z pola „Dane wejściowe”, aż się skończą</td></tr><tr><td><code>tolower(c)</code></td><td>mała litera zamiast wielkiej (potrzebne <code>#include &lt;cctype&gt;</code>)</td></tr><tr><td><code>(warunek ? "tak" : "nie")</code></td><td>wybiera jeden z dwóch napisów do wypisania</td></tr></table><p><b>Uwaga na polskie litery.</b> W <code>string</code> litera z ogonkiem (ą, ć, ł, ż…) zajmuje 2 bajty (kodowanie UTF-8), a <code>s[i]</code> to zawsze jeden bajt. Dlatego napis „żółw” ma <code>length()</code> równe 7, a nie 4, a palindromy i anagramy z ogonkami psują się. W zadaniach używamy więc liter bez ogonków, np. „kobyla ma maly bok”.</p>`,
+i = 3:          a n a    wszystkie znaki równe: wzorzec na pozycji 3</pre><p>Wystąpienia mogą na siebie zachodzić: oba „ana” w „banana” mają wspólną literę a. Dalej niż do pozycji 3 nie ma sensu szukać, bo wzorzec wystawałby poza tekst.</p><h3>Do zapamiętania</h3><table><tr><td><code>(int)s.length()</code></td><td>długość napisu jako <code>int</code>; bez <code>(int)</code> kompilator ostrzega przy porównaniu z <code>int i</code></td></tr><tr><td><code>int licz[26] = {0};</code></td><td>tablica 26 liczników, wszystkie równe 0: <code>licz[0]</code> dla litery a, <code>licz[1]</code> dla b, …, <code>licz[25]</code> dla z</td></tr><tr><td><code>licz[c - 'a']++;</code></td><td>litera <code>c</code> zamieniona na numer: <code>'a' - 'a'</code> to 0, <code>'b' - 'a'</code> to 1, <code>'z' - 'a'</code> to 25. Działa tylko dla małych liter a–z: inny znak dałby numer spoza tablicy</td></tr><tr><td><code>while (cin &gt;&gt; s)</code></td><td>wczytuje kolejne słowa, aż dane się skończą; koniec danych podajesz klawiszami Ctrl+D</td></tr><tr><td><code>tolower(c)</code></td><td>mała litera zamiast wielkiej (potrzebne <code>#include &lt;cctype&gt;</code>)</td></tr><tr><td><code>(warunek ? "tak" : "nie")</code></td><td>wybiera jeden z dwóch napisów do wypisania</td></tr></table><p><b>Uwaga na polskie litery.</b> W <code>string</code> litera z ogonkiem (ą, ć, ł, ż…) zajmuje 2 bajty (kodowanie UTF-8), a <code>s[i]</code> to zawsze jeden bajt. Dlatego napis „żółw” ma <code>length()</code> równe 7, a nie 4, a palindromy i anagramy z ogonkami psują się. W zadaniach używamy więc liter bez ogonków, np. „kobyla ma maly bok”.</p>`,
       zadania: [
-        "Napisz funkcję <code>bool palindrom(string s)</code>, która porównuje znaki od zewnątrz do środka, bez odwracania napisu. Potem włącz w <code>main</code> gotową pętlę, która sprawdza słowa z pola „Dane wejściowe” (usuń <code>//</code> z jej dwóch linijek). Dla danych <code>kajak kotek potop radar sok</code> ma wyjść kolejno: tak, nie, tak, tak, nie.",
+        "Napisz funkcję <code>bool palindrom(string s)</code>, która porównuje znaki od zewnątrz do środka, bez odwracania napisu. Potem włącz w <code>main</code> gotową pętlę, która sprawdza wpisane słowa (usuń <code>//</code> z jej dwóch linijek). Wpisz <code>kajak kotek potop radar sok</code> i naciśnij Enter. Ma wyjść kolejno: tak, nie, tak, tak, nie. Program kończysz klawiszami Ctrl+D.",
         "Napisz funkcję <code>bool anagram(string a, string b)</code> z tablicą <code>int licz[26]</code>. Pary kartka i kratka oraz marka i karma mają dać tak, a kotek i kotki – nie.",
         "Napisz funkcję <code>void szukaj(string tekst, string wzorzec)</code>, która metodą naiwną wypisuje wszystkie pozycje wzorca, także zachodzące na siebie, a na końcu liczbę wystąpień. Dla banana i ana ma wyjść 1 3, dla abrakadabra i abra – 0 7, a dla aaaa i aa – 0 1 2.",
         "<b>(wyzwanie)</b> Sprawdź, czy zdanie jest palindromem, gdy pominiesz spacje i wielkość liter. „Kobyla ma maly bok” i „Elf ukladal kufle” mają dać tak, a „Ala ma kota” – nie.",
@@ -6017,7 +6019,7 @@ int main() {
     string s = "żółw";
     cout << s << " ma długość " << s.length() << endl;   // 7, a nie 4!
 
-    // ZADANIE 1: słowa z pola „Dane wejściowe”, np. kajak kotek potop radar sok
+    // ZADANIE 1: wpisane słowa, np. kajak kotek potop radar sok (Ctrl+D kończy)
     // Gdy funkcja palindrom będzie gotowa, usuń // z dwóch linijek niżej.
     // string slowo;
     // while (cin >> slowo) cout << slowo << ": " << (palindrom(slowo) ? "tak" : "nie") << endl;
@@ -6121,7 +6123,7 @@ wypisz(u);      // 2/3</pre>`,
         "Wypisz NWD i NWW liczb 6000000000 i 4000000000 (sześć i cztery miliardy). Ma wyjść 2000000000 i 12000000000. Sprawdź też, co wychodzi, gdy NWW liczysz jako <code>a * b / nwd(a, b)</code>, i wyjaśnij różnicę.",
         "Napisz funkcję <code>void skroc(Ulamek &amp;u)</code>. Po skróceniu 12/18 program ma wypisać 2/3, a po skróceniu 25/100 – 1/4.",
         "Napisz funkcję <code>Ulamek dodaj(Ulamek a, Ulamek b)</code>, która zwraca skróconą sumę. 1/2 + 1/3 ma dać 5/6, a 1/6 + 1/3 ma dać 1/2.",
-        "Wczytaj dwa ułamki z pola „Dane wejściowe”: licznik i mianownik pierwszego, potem drugiego. Wypisz, który jest większy (mnożenie na krzyż). Dla danych <code>3 7 2 5</code> ma wyjść <code>3/7 &gt; 2/5</code>.",
+        "Wczytaj dwa ułamki: licznik i mianownik pierwszego, potem drugiego. Wypisz, który jest większy (mnożenie na krzyż). Dla danych <code>3 7 2 5</code> ma wyjść <code>3/7 &gt; 2/5</code>.",
         "<b>(wyzwanie)</b> Policz sumę 1/1 + 1/2 + 1/3 + … + 1/10 jako ułamek skrócony. Ma wyjść 7381/2520.",
       ],
       pliki: [
@@ -6166,7 +6168,7 @@ int main() {
 
     // ZADANIE 1 i 2: NWW
 
-    // ZADANIE 5: który z dwóch ułamków z pola „Dane wejściowe” jest większy, np. 3 7 2 5
+    // ZADANIE 5: który z dwóch wpisanych ułamków jest większy, np. 3 7 2 5
 
     // Wyzwanie: 1/1 + 1/2 + ... + 1/10
 
@@ -6261,7 +6263,7 @@ long long w = fibRek(10);
 cout &lt;&lt; w &lt;&lt; " " &lt;&lt; wywolania &lt;&lt; endl;   // 55 177</pre>`,
       zadania: [
         "Zapisz w tablicy <code>long long f[100]</code> pierwsze 20 wyrazów ciągu (od F(0) do F(19)) i wypisz je w jednej linii. Ostatni ma być 4181.",
-        "Wczytaj <code>n</code> z pola „Dane wejściowe” i wypisz F(n). Dla danych <code>50</code> ma wyjść 12586269025.",
+        "Wczytaj <code>n</code> i wypisz F(n). Dla danych <code>50</code> ma wyjść 12586269025.",
         "Zmień typ tablicy <code>f</code> na <code>int</code> i wypisz pierwsze 50 wyrazów. Od którego wyrazu wyniki są złe? Wyjaśnij to, porównując prawdziwą wartość tego wyrazu (2971215073) z <code>INT_MAX</code>, a potem wróć do <code>long long</code>.",
         "Wypisz F(92) i F(93) obliczone w <code>long long</code>. Który wynik jest zły i dlaczego? Zmień typ na <code>unsigned long long</code>: teraz F(93) ma być równe 12200160415121876738.",
         "Dopisz wersję rekurencyjną z licznikiem wywołań (jak w przykładzie). Dla n = 10, 20 i 30 wypisz wynik i liczbę wywołań. Ma wyjść 177, 21891 i 2692537 wywołań. Ile dodawań wykonuje dla n = 30 pętla w funkcji <code>fib</code>?",
@@ -6290,7 +6292,7 @@ int main() {
 
     // ZADANIE 1: tablica f z pierwszymi 20 wyrazami
 
-    // ZADANIE 2: wczytaj n z pola „Dane wejściowe” (np. 50) i wypisz F(n)
+    // ZADANIE 2: wczytaj n (np. 50) i wypisz F(n)
 
     return 0;
 }
@@ -6491,7 +6493,7 @@ int main() {
 ` },
       ], },
     { tytul: "vector i sort z biblioteki standardowej", typ: "cpp",
-      opis: R`<p><code>vector</code> to tablica, która sama rośnie: nie musisz z góry podawać rozmiaru. Dokładasz elementy na koniec, a <code>vector</code> pamięta, ile ich ma. Elementy numerujesz jak w tablicy, od 0. Funkcja <code>sort</code> z biblioteki <code>&lt;algorithm&gt;</code> sortuje dużo szybciej niż sortowanie bąbelkowe i nie trzeba jej pisać samemu.</p><h3>Do zapamiętania</h3><table><tr><td><code>#include &lt;vector&gt;</code></td><td>biblioteka z <code>vector</code>; <code>sort</code> wymaga <code>#include &lt;algorithm&gt;</code></td></tr><tr><td><code>vector&lt;int&gt; v;</code></td><td>pusty vector liczb całkowitych</td></tr><tr><td><code>vector&lt;int&gt; v = {5, 2, 8};</code></td><td>vector od razu z wartościami</td></tr><tr><td><code>v.push_back(x);</code></td><td>dopisz <code>x</code> na koniec</td></tr><tr><td><code>v.size()</code></td><td>liczba elementów</td></tr><tr><td><code>v[i]</code></td><td>element o indeksie <code>i</code>, od <code>v[0]</code> do <code>v[v.size() - 1]</code></td></tr><tr><td><code>for (int e : v)</code></td><td>pętla po wszystkich elementach: <code>e</code> to kolejno każdy z nich</td></tr><tr><td><code>sort(v.begin(), v.end());</code></td><td>sortuje cały vector rosnąco</td></tr><tr><td><code>sort(v.begin(), v.end(), greater&lt;int&gt;());</code></td><td>sortuje malejąco</td></tr></table><h3>Co jeszcze można zrobić z vectorem</h3><table><tr><td><code>v.empty()</code></td><td><code>true</code>, gdy vector jest pusty</td></tr><tr><td><code>v.back()</code></td><td>ostatni element</td></tr><tr><td><code>v.pop_back();</code></td><td>usuń ostatni element</td></tr><tr><td><code>vector&lt;int&gt; v(10, 0);</code></td><td>10 elementów, wszystkie równe 0</td></tr><tr><td><code>vector&lt;string&gt; imiona;</code></td><td>vector napisów (vector może trzymać różne typy)</td></tr></table><p>Pętla <code>while (cin &gt;&gt; x &amp;&amp; x != 0)</code> działa, dopóki udało się wczytać liczbę i nie jest ona zerem. W polu „Dane wejściowe” wpisz np. <code>7 3 9 1 0</code>.</p><p><b>Mediana</b> to środkowa liczba po posortowaniu: dla 1 3 7 to 3. Gdy liczb jest parzyście wiele, mediana to średnia dwóch środkowych: dla 1 3 7 9 to (3 + 7) / 2 = 5. Pamiętaj, że indeksy zaczynają się od 0 i że średnia może wyjść z częścią ułamkową.</p><h3>Przykład</h3><pre>#include &lt;iostream&gt;
+      opis: R`<p><code>vector</code> to tablica, która sama rośnie: nie musisz z góry podawać rozmiaru. Dokładasz elementy na koniec, a <code>vector</code> pamięta, ile ich ma. Elementy numerujesz jak w tablicy, od 0. Funkcja <code>sort</code> z biblioteki <code>&lt;algorithm&gt;</code> sortuje dużo szybciej niż sortowanie bąbelkowe i nie trzeba jej pisać samemu.</p><h3>Do zapamiętania</h3><table><tr><td><code>#include &lt;vector&gt;</code></td><td>biblioteka z <code>vector</code>; <code>sort</code> wymaga <code>#include &lt;algorithm&gt;</code></td></tr><tr><td><code>vector&lt;int&gt; v;</code></td><td>pusty vector liczb całkowitych</td></tr><tr><td><code>vector&lt;int&gt; v = {5, 2, 8};</code></td><td>vector od razu z wartościami</td></tr><tr><td><code>v.push_back(x);</code></td><td>dopisz <code>x</code> na koniec</td></tr><tr><td><code>v.size()</code></td><td>liczba elementów</td></tr><tr><td><code>v[i]</code></td><td>element o indeksie <code>i</code>, od <code>v[0]</code> do <code>v[v.size() - 1]</code></td></tr><tr><td><code>for (int e : v)</code></td><td>pętla po wszystkich elementach: <code>e</code> to kolejno każdy z nich</td></tr><tr><td><code>sort(v.begin(), v.end());</code></td><td>sortuje cały vector rosnąco</td></tr><tr><td><code>sort(v.begin(), v.end(), greater&lt;int&gt;());</code></td><td>sortuje malejąco</td></tr></table><h3>Co jeszcze można zrobić z vectorem</h3><table><tr><td><code>v.empty()</code></td><td><code>true</code>, gdy vector jest pusty</td></tr><tr><td><code>v.back()</code></td><td>ostatni element</td></tr><tr><td><code>v.pop_back();</code></td><td>usuń ostatni element</td></tr><tr><td><code>vector&lt;int&gt; v(10, 0);</code></td><td>10 elementów, wszystkie równe 0</td></tr><tr><td><code>vector&lt;string&gt; imiona;</code></td><td>vector napisów (vector może trzymać różne typy)</td></tr></table><p>Pętla <code>while (cin &gt;&gt; x &amp;&amp; x != 0)</code> działa, dopóki udało się wczytać liczbę i nie jest ona zerem. Gdy program czeka, wpisz np. <code>7 3 9 1 0</code>.</p><p><b>Mediana</b> to środkowa liczba po posortowaniu: dla 1 3 7 to 3. Gdy liczb jest parzyście wiele, mediana to średnia dwóch środkowych: dla 1 3 7 9 to (3 + 7) / 2 = 5. Pamiętaj, że indeksy zaczynają się od 0 i że średnia może wyjść z częścią ułamkową.</p><h3>Przykład</h3><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
@@ -6556,7 +6558,7 @@ int main() {
 </svg>
 <figcaption>Pierwszy indeks to wiersz, drugi to kolumna, oba od 0. Gracz wpisuje numery od 1, więc program odejmuje 1.</figcaption>
 </figure>
-<h3>Co ma działać</h3><table><tr><td>ruchy</td><td>gracze ruszają się na zmianę, zaczyna X; po każdym ruchu widać planszę</td></tr><tr><td>zły ruch</td><td>pole zajęte albo spoza planszy (np. 0 albo 4) nie przepada: program mówi, że ruch jest zły, i ten sam gracz wybiera jeszcze raz</td></tr><tr><td>wygrana</td><td>osiem linii: 3 wiersze, 3 kolumny i 2 przekątne; po wygranej program wypisuje zwycięzcę i kończy grę</td></tr><tr><td>remis</td><td>wszystkie 9 pól zajętych i nikt nie wygrał</td></tr></table><p><b>Dane wejściowe.</b> Kompilator online nie czeka na ruchy, więc wszystkie ruchy obu graczy wpisujesz z góry, parami: wiersz i kolumna, np. <code>1 1 2 2 1 2 3 3 1 3</code> (tu X wygrywa w pierwszym wierszu). Gdy dane się skończą, <code>cin</code> nic nie wczyta: sprawdzaj to jak w lekcji o pętli while, np. <code>if (!(cin &gt;&gt; w &gt;&gt; k)) break;</code>. Grę „na żywo” uruchomisz w Code::Blocks.</p><p><b>Kolejność pracy.</b> Najpierw sprawdzanie ruchu (zakres i zajęte pole), potem funkcja <code>wygrana</code>, na końcu remis. Po każdym kroku uruchom grę na danych testowych: wygrana w wierszu, w kolumnie, na przekątnej, remis i ruch na zajęte pole. Jeśli pracujecie w parze, jedna osoba może pisać sprawdzanie ruchu, a druga funkcję <code>wygrana</code>; potem łączycie wszystko w <code>main</code>. Na pokazie każde z was musi umieć wyjaśnić funkcję <code>wygrana</code>.</p><p><b>Na co uważać:</b> zły ruch nie może zużyć jednego z 9 obrotów pętli <code>for</code> (pomyśl o pętli <code>while</code>, która pyta, aż ruch będzie dobry); zakres 1–3 sprawdzaj <b>przed</b> zajrzeniem do tablicy; wygraną sprawdzaj zaraz po postawieniu znaku, jeszcze przed zmianą gracza.</p><p>Gdy gra działa, możesz ją rozbudować: licznik partii, wybór, kto zaczyna, albo komputer, który stawia znak na losowym wolnym polu.</p>`,
+<h3>Co ma działać</h3><table><tr><td>ruchy</td><td>gracze ruszają się na zmianę, zaczyna X; po każdym ruchu widać planszę</td></tr><tr><td>zły ruch</td><td>pole zajęte albo spoza planszy (np. 0 albo 4) nie przepada: program mówi, że ruch jest zły, i ten sam gracz wybiera jeszcze raz</td></tr><tr><td>wygrana</td><td>osiem linii: 3 wiersze, 3 kolumny i 2 przekątne; po wygranej program wypisuje zwycięzcę i kończy grę</td></tr><tr><td>remis</td><td>wszystkie 9 pól zajętych i nikt nie wygrał</td></tr></table><p><b>Wpisywanie ruchów.</b> Program czeka na każdy ruch: gracz wpisuje wiersz i kolumnę, np. <code>1 1</code>, i naciska Enter. Żeby szybko sprawdzić całą partię, wpisz wszystkie ruchy naraz, np. <code>1 1 2 2 1 2 3 3 1 3</code> (tu X wygrywa w pierwszym wierszu). Gdy ktoś wpisze literę zamiast liczby, <code>cin</code> nic nie wczyta: sprawdzaj to jak w lekcji o pętli while, np. <code>if (!(cin &gt;&gt; w &gt;&gt; k)) break;</code>.</p><p><b>Kolejność pracy.</b> Najpierw sprawdzanie ruchu (zakres i zajęte pole), potem funkcja <code>wygrana</code>, na końcu remis. Po każdym kroku uruchom grę na danych testowych: wygrana w wierszu, w kolumnie, na przekątnej, remis i ruch na zajęte pole. Jeśli pracujecie w parze, jedna osoba może pisać sprawdzanie ruchu, a druga funkcję <code>wygrana</code>; potem łączycie wszystko w <code>main</code>. Na pokazie każde z was musi umieć wyjaśnić funkcję <code>wygrana</code>.</p><p><b>Na co uważać:</b> zły ruch nie może zużyć jednego z 9 obrotów pętli <code>for</code> (pomyśl o pętli <code>while</code>, która pyta, aż ruch będzie dobry); zakres 1–3 sprawdzaj <b>przed</b> zajrzeniem do tablicy; wygraną sprawdzaj zaraz po postawieniu znaku, jeszcze przed zmianą gracza.</p><p>Gdy gra działa, możesz ją rozbudować: licznik partii, wybór, kto zaczyna, albo komputer, który stawia znak na losowym wolnym polu.</p>`,
       zadania: [
         "Plansza 3×3 w tablicy <code>char plansza[3][3]</code>, funkcja rysująca planszę.",
         "Ruchy graczy na zmianę, sprawdzanie zajętego pola.",
@@ -6593,7 +6595,7 @@ int main() {
 ` },
       ], },
     { tytul: "Prezentacja projektów i podsumowanie roku", typ: "projekt",
-      opis: R`<p>Na pokaz gry masz 2 minuty. Przygotuj wcześniej dane wejściowe z ciekawą partią (np. wygrana na przekątnej) i sprawdź, że program się kompiluje. Plan pokazu:</p><ol><li>Co umie Twoja gra (jedno zdanie).</li><li>Pokaz partii.</li><li>Kod funkcji sprawdzającej wygraną: powiedz własnymi słowami, jak sprawdza wiersze, kolumny i przekątne.</li><li>Co było najtrudniejsze i co byś jeszcze dodał.</li></ol><p><b>Różnice między Pythonem a C++.</b> Porównaj ten sam program w obu językach (przykład niżej). Różnic szukaj np. w: uruchamianiu programu (kompilacja), typach zmiennych, wyznaczaniu bloków kodu, końcach instrukcji, pętli <code>for</code>, wczytywaniu i wypisywaniu danych, tablicach i listach, szybkości działania. Przy każdej różnicy zapisz krótki przykład kodu z obu języków. Tabelę możesz zrobić w zeszycie albo w Wordzie.</p><h3>Przykład</h3><pre>// C++
+      opis: R`<p>Na pokaz gry masz 2 minuty. Przygotuj wcześniej ruchy ciekawej partii (np. wygrana na przekątnej) i sprawdź, że program się kompiluje. Plan pokazu:</p><ol><li>Co umie Twoja gra (jedno zdanie).</li><li>Pokaz partii.</li><li>Kod funkcji sprawdzającej wygraną: powiedz własnymi słowami, jak sprawdza wiersze, kolumny i przekątne.</li><li>Co było najtrudniejsze i co byś jeszcze dodał.</li></ol><p><b>Różnice między Pythonem a C++.</b> Porównaj ten sam program w obu językach (przykład niżej). Różnic szukaj np. w: uruchamianiu programu (kompilacja), typach zmiennych, wyznaczaniu bloków kodu, końcach instrukcji, pętli <code>for</code>, wczytywaniu i wypisywaniu danych, tablicach i listach, szybkości działania. Przy każdej różnicy zapisz krótki przykład kodu z obu języków. Tabelę możesz zrobić w zeszycie albo w Wordzie.</p><h3>Przykład</h3><pre>// C++
 #include &lt;iostream&gt;
 using namespace std;
 
@@ -12058,10 +12060,32 @@ class Przestrzen {
     const jedenFolder = items.length === 1 && items[0].isDirectory;
     this.importujPliki(pliki, jedenFolder, cel);
   }
-  przyciskUruchom(gotowy) {
+  /* stan: true – można uruchomić, false – program działa, "stop" – działa i można go zatrzymać */
+  przyciskUruchom(stan) {
     const b = this.el.uruchom;
-    b.textContent = gotowy ? "Uruchom" : "Działa…";
-    if (gotowy) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
+    b.textContent = stan === "stop" ? "Zatrzymaj" : stan ? "Uruchom" : "Działa…";
+    this.moznaStop = stan === "stop";
+    if (stan) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
+  }
+  /* jedno uruchomienie programu w konsoli (Python, C++) */
+  nowyBieg() {
+    const b = this.bieg = { stop: false, od: performance.now() };
+    b.przerwany = new Promise(ok => { b.naStop = ok; });
+    return b;
+  }
+  zatrzymaj(zawsze = false) {
+    const b = this.bieg;
+    if (!b || b.stop) return;
+    if (!zawsze && (!this.moznaStop || performance.now() - b.od < 700)) return;      // 700 ms: drugi klik z podwójnego kliknięcia w Uruchom
+    b.stop = true; b.naStop(); this.kons.przerwij();
+  }
+  /* program pyta: uczeń pisze w konsoli, tuż za pytaniem */
+  async czekajNaWpis(podpowiedz = "Wpisz odpowiedź i naciśnij Enter") {
+    this.status.textContent = podpowiedz;
+    this.przyciskUruchom("stop");
+    const w = await this.kons.czytaj();
+    this.status.textContent = "";
+    return w;
   }
   // do nadpisania w językach:
   domWyniku() { return ""; }
@@ -12099,10 +12123,18 @@ function wczytajJSZip() {
   return jszipP;
 }
 
-/* ---------- konsola wyników ---------- */
+/* ---------- konsola: wyniki programu i wpisywanie odpowiedzi ---------- */
 class Konsola {
-  constructor(el) { this.el = el; this.bufor = ""; this.kl = ""; }
-  czysc() { this.bufor = ""; this.el.innerHTML = ""; }
+  constructor(el) {
+    this.el = el; this.bufor = ""; this.kl = "";
+    this.pole = null;       // pole do pisania na końcu konsoli; pojawia się, gdy program pierwszy raz o coś pyta
+    this.zapas = [];        // wiersze wpisane, zanim program o nie zapytał
+    this.czeka = null;      // gdy program czeka: funkcja, która odda mu wpisany wiersz
+    el.addEventListener("click", e => { if (this.pole && !e.target.closest("details") && getSelection().isCollapsed) this.pole.focus({ preventScroll: true }); });
+  }
+  czysc() { this.bufor = ""; for (const n of [...this.el.childNodes]) if (n !== this.pole) n.remove(); }
+  ostatni() { return this.pole ? this.pole.previousSibling : this.el.lastChild; }
+  wstaw(el) { if (this.pole) this.pole.before(el); else this.el.append(el); this.el.scrollTop = this.el.scrollHeight; }
   pisz(tekst, kl = "") {
     if (kl !== this.kl) { this.splucz(); this.kl = kl; }
     this.bufor += tekst;
@@ -12113,19 +12145,64 @@ class Konsola {
     cancelAnimationFrame(this._plan); this._plan = 0;
     if (!this.bufor) return;
     const t = this.bufor; this.bufor = "";
-    const ost = this.el.lastChild;
-    if (ost && ost.nodeType === 1 && ost.tagName === "SPAN" && ost.className === this.kl) ost.append(t);
-    else this.el.append(Object.assign(document.createElement("span"), { className: this.kl, textContent: t }));
-    this.el.scrollTop = this.el.scrollHeight;
+    const ost = this.ostatni();
+    if (ost && ost.nodeType === 1 && ost.tagName === "SPAN" && ost.className === this.kl) { ost.append(t); this.el.scrollTop = this.el.scrollHeight; }
+    else this.wstaw(Object.assign(document.createElement("span"), { className: this.kl, textContent: t }));
   }
   linia(tekst, kl = "") {
     this.splucz();
-    const ost = this.el.lastChild;
+    const ost = this.ostatni();
     if (ost && ost.tagName === "SPAN" && !ost.textContent.endsWith("\n")) this.pisz("\n", ost.className);
     this.pisz(tekst + "\n", kl); this.splucz();
   }
-  dodaj(el) { this.splucz(); this.el.append(el); this.el.scrollTop = this.el.scrollHeight; }
+  dodaj(el) { this.splucz(); this.wstaw(el); }
   obraz(src) { this.dodaj(Object.assign(document.createElement("img"), { src, alt: "Wykres" })); }
+
+  /* Program czeka na odpowiedź. Oddaje wpisany wiersz, null po Ctrl+D (koniec danych) albo undefined, gdy ktoś zatrzymał program. */
+  czytaj() {
+    this.splucz();
+    if (this.zapas.length) return Promise.resolve(this.zapas.shift());
+    if (!this.pole) this.zrobPole();
+    this.pole.classList.add("czeka");
+    this.el.scrollTop = this.el.scrollHeight;
+    this.pole.focus({ preventScroll: true });
+    return new Promise(ok => { this.czeka = ok; });
+  }
+  zrobPole() {
+    const p = this.pole = Object.assign(document.createElement("input"), { className: "wpis", type: "text", autocomplete: "off", spellcheck: false, enterKeyHint: "send" });
+    p.setAttribute("aria-label", "Wpisz odpowiedź i naciśnij Enter"); p.setAttribute("autocapitalize", "off");
+    const enter = () => { const t = p.value; p.value = ""; this.podaj(t); };
+    p.addEventListener("keydown", e => {
+      if (e.isComposing) return;
+      if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) { e.preventDefault(); enter(); }
+      else if (e.ctrlKey && !e.altKey && e.key.toLowerCase() === "d") { e.preventDefault(); if (p.value) enter(); this.podaj(null); }
+    });
+    // wklejone kilka wierszy: każdy to osobna odpowiedź, ostatni czeka na Enter
+    p.addEventListener("paste", e => {
+      const t = e.clipboardData.getData("text").replace(/\r\n?/g, "\n");
+      if (!t.includes("\n")) return;
+      e.preventDefault();
+      const w = (p.value.slice(0, p.selectionStart) + t + p.value.slice(p.selectionEnd)).split("\n");
+      p.value = w.pop();
+      for (const x of w) this.podaj(x);
+    });
+    this.el.append(p);
+  }
+  podaj(wiersz) {
+    const ok = this.czeka;
+    if (!ok) return this.zapas.push(wiersz);
+    this.czeka = null; this.pole.classList.remove("czeka");
+    ok(wiersz);
+  }
+  przerwij() { this.zapas = []; if (this.czeka) this.podaj(undefined); }
+  /* program się skończył: pole znika, a klawiatura zostaje w konsoli (Enter nie uruchomi niczego przypadkiem) */
+  koniecWpisu() {
+    this.zapas = []; this.czeka = null;
+    const p = this.pole; if (!p) return;
+    const pisal = document.activeElement === p;
+    this.pole = null; p.remove();
+    if (pisal) { this.el.tabIndex = -1; this.el.focus({ preventScroll: true }); }
+  }
 }
 
 /* =====================================================================
@@ -12432,7 +12509,7 @@ const PODPOWIEDZI_PY = [
   [/has no attribute '(\w+)'.*Did you mean:? '\.?(\w+)'/, "Nie ma polecenia „$1”. Może chodziło o „$2”?"],
   [/has no attribute '(\w+)'/, "Nie ma polecenia „$1”. Sprawdź, czy nie ma literówki."],
   [/FileNotFoundError.*'([^']+)'/, "Nie ma pliku „$1”. Sprawdź nazwę na liście plików."],
-  [/EOFError/, "Okienko zostało zamknięte bez odpowiedzi. Kliknij Uruchom i wpisz odpowiedź."],
+  [/EOFError/, "Program nie dostał odpowiedzi. Kliknij Uruchom i wpisz ją."],
   [/RecursionError/, "Funkcja uruchamia samą siebie bez końca. Sprawdź warunek, który ma ją zatrzymać."],
 ];
 function wyjasnijBlad(msg, glowny) {
@@ -12463,20 +12540,19 @@ class PrzestrzenPython extends Przestrzen {
     const o = this.el.out;
     this.kons = new Konsola($(".console", o));
     this.status = $(".status", o);
-    this.stdin = { value: "" };
     this.poResecie();
   }
   akcja(a, b) { if (a === "czysc") return this.kons.czysc(); return super.akcja(a, b); }
-  poResecie() { if (this.trwa) return; this.kons.czysc(); this.kons.linia("Kliknij Uruchom." + (pyodideP ? "" : " Za pierwszym razem trzeba chwilę poczekać."), "dim"); }
+  poResecie() { if (this.trwa) return this.zatrzymaj(true); this.kons.czysc(); this.kons.linia("Kliknij Uruchom." + (pyodideP ? "" : " Za pierwszym razem trzeba chwilę poczekać."), "dim"); }
   async uruchom() {
-    if (this.trwa) return;
+    if (this.trwa) return this.zatrzymaj();
     const glowny = rozszerzenie(this.aktywny || "") === "py" ? this.aktywny : this.domyslnyPlik();
     if (!glowny || rozszerzenie(glowny) !== "py") return toast("Kliknij na liście plik, który kończy się na .py.", "warn");
     this.zapiszTeraz();      // gdyby program zawiesił kartę, kod jest już bezpieczny
     if (this.aktywny !== glowny) this.otworz(glowny);
     this.pokazOkno("wynik", true);
     this.trwa = true; this.przyciskUruchom(false);
-    const k = this.kons, tryb = this.tryb; k.czysc();
+    const k = this.kons, tryb = this.tryb, bieg = this.nowyBieg(); k.czysc();
     let zyje = 0;
     try {
       let py;
@@ -12505,22 +12581,16 @@ class PrzestrzenPython extends Przestrzen {
       const kod = this.pliki.get(glowny).t;
       // wyjście
       const dec = new TextDecoder(), decE = new TextDecoder();
-      let ogon = "", wypisano = 0;      // wypisano: liczba znaków; pętla bez końca z print nie może zapchać pamięci
+      let ogon = "", wypisano = 0, limit = Infinity, pytaj = Infinity;      // wypisano: liczba znaków; pętla bez końca z print nie może zapchać pamięci
       py.setStdout({ write: buf => { const t = dec.decode(buf, { stream: true }); if ((wypisano += t.length) < ZA_DUZO) { k.pisz(t); ogon = (ogon + t).slice(-1500); } return buf.length; } });
       py.setStderr({ write: buf => { k.pisz(decE.decode(buf, { stream: true }), "err"); return buf.length; } });
-      const dane = this.stdin.value ? this.stdin.value.replace(/\r/g, "").split("\n") : [];
-      if (dane.length && dane[dane.length - 1] === "") dane.pop();
-      let nr = 0, limit = Infinity, pytaj = Infinity;
+      // okienko: tylko w starszej przeglądarce, w której program nie umie poczekać na konsolę (patrz _wiersz niżej)
       py.setStdin({
         stdin: () => {
-          let odp;
-          if (nr < dane.length) odp = dane[nr++];
-          else {
-            k.splucz();
-            odp = prompt(ogon.split("\n").slice(-15).join("\n").trim() || "Program czeka. Wpisz odpowiedź:", "");
-            limit = performance.now() + 10000; pytaj = performance.now() + 30000;
-            if (odp === null) return null;
-          }
+          k.splucz();
+          const odp = prompt(ogon.split("\n").slice(-15).join("\n").trim() || "Program czeka. Wpisz odpowiedź:", "");
+          limit = performance.now() + 10000; pytaj = performance.now() + 30000;
+          if (odp === null) return null;
           k.pisz(odp + "\n", "in"); ogon = "";
           return odp + "\n";
         },
@@ -12572,6 +12642,37 @@ def _spij(s):
     if _stop(): raise KeyboardInterrupt
 time.sleep = _spij
 `, { filename: "/lib/sen.py" });      // nazwa z /lib, żeby błąd w time.sleep wskazywał linię ucznia
+      // input() i sys.stdin: program zatrzymuje się i czeka na wiersz z konsoli (run_sync, czyli JSPI – Chrome, Edge i Opera od wersji 137)
+      let poStopie = 0, porzuc;
+      const porzucony = new Promise(ok => { porzuc = ok; });
+      py.globals.set("_wiersz", async () => {
+        if (bieg.stop && poStopie) { porzuc(); return new Promise(() => {}); }      // zatrzymany program złapał wyjątek (except:) i pyta dalej: zostawiamy go
+        spi = true;
+        const w = bieg.stop ? undefined : await this.czekajNaWpis();
+        spi = false; pytaj = performance.now() + 30000; odNowa();
+        this.przyciskUruchom(false);
+        if (w === undefined) { poStopie++; return "stop"; }
+        if (w === null) return "";      // Ctrl+D: koniec danych
+        k.pisz(w + "\n", "in");
+        return w + "\n";
+      });
+      py.runPython(`
+import io, sys
+from pyodide.ffi import run_sync
+try: from pyodide.ffi import can_run_sync
+except ImportError: can_run_sync = lambda: False
+class _Konsola(io.TextIOBase):
+    encoding = "utf-8"
+    def readable(self): return True
+    def readline(self, size=-1):
+        sys.stdout.flush()
+        if not can_run_sync(): return sys.__stdin__.readline()
+        w = run_sync(_wiersz())
+        if w == "stop": raise KeyboardInterrupt
+        return w
+    def read(self, size=-1): return "".join(self)
+sys.stdin = _Konsola()
+`, { filename: "/lib/konsola.py" });
       const straznik = {
         get 0() {
           if (spi) return 0;
@@ -12586,14 +12687,15 @@ time.sleep = _spij
         set 0(v) { sygnal = v; },
       };
       try { py.setInterruptBuffer(straznik); } catch { /* starszy Pyodide */ }
-      try { await py.runPythonAsync(kod, { globals: g, filename: glowny }); }
+      try { await Promise.race([py.runPythonAsync(kod, { globals: g, filename: glowny }), porzucony]); }
       catch (e) { blad = e; }
       try { py.setInterruptBuffer(undefined); } catch { /* starszy Pyodide */ }
       try { py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()"); } catch {}
       g.destroy && g.destroy();
       k.splucz();
       const msg = blad ? oczyscTraceback(String(blad.message || blad)) : "", wyjscie = /(^|\n)SystemExit/.test(msg);      // exit() to nie błąd
-      if (/KeyboardInterrupt/.test(msg)) k.linia((wypisano >= ZA_DUZO ? "Program wypisał za dużo, więc został zatrzymany." : "Program zatrzymany.") + " Sprawdź, czy pętla kiedyś się kończy.", "warn");
+      if (bieg.stop) k.linia("Program zatrzymany.", "dim");
+      else if (/KeyboardInterrupt/.test(msg)) k.linia((wypisano >= ZA_DUZO ? "Program wypisał za dużo, więc został zatrzymany." : "Program zatrzymany.") + " Sprawdź, czy pętla kiedyś się kończy.", "warn");
       else if (wyjscie) { const tekst = msg.split("SystemExit: ")[1]; if (tekst && tekst !== "None" && isNaN(tekst)) k.linia(tekst); }      // exit("tekst")
       else if (blad) {
         const w = wyjasnijBlad(msg, glowny);
@@ -12637,12 +12739,12 @@ _out`).toJs();
         if (zmienione.includes(this.aktywny)) this.otworz(this.aktywny);
         for (const p of zmienione) k.linia(`Program zapisał plik ${p}. Jest na liście plików.`, "ok");
       }
-      if (!blad || wyjscie) k.linia("Koniec programu.", "dim");
+      if (!bieg.stop && (!blad || wyjscie)) k.linia("Koniec programu.", "dim");
     } catch (e) {
       console.error(e);
       k.linia("Coś poszło nie tak. Odśwież stronę (F5). Kod nie zniknie.", "err");
     } finally {
-      clearInterval(zyje);
+      clearInterval(zyje); k.koniecWpisu();
       this.trwa = false; this.przyciskUruchom(true);
       if (tryb !== this.tryb) this.poResecie();
     }
@@ -12650,15 +12752,102 @@ _out`).toJs();
 }
 
 /* =====================================================================
-   C++ – kompilator g++ online (Wandbox / Compiler Explorer)
+   C++ – kompilator g++ online (Compiler Explorer / Wandbox)
          + tryb offline (JSCPP – interpreter podstaw C++, wbudowany w ten plik)
+
+   Wpisywanie w konsoli (cin): kompilatory online przyjmują dane tylko z góry, w całości. Dlatego program, który
+   coś wczytuje, dostaje dodatek DODATEK_CPP. Gdy danych brakuje, dodatek kończy program znakiem ZNAK_CZEKA, strona
+   pyta ucznia w konsoli i uruchamia program od początku z dopisanym wierszem, a pokazuje tylko to, co nowe.
+   Dodatek pilnuje, żeby za każdym razem wyszło to samo: time(), zegary i random_device startują od tej samej chwili.
    ===================================================================== */
 const SILNIKI_CPP = {
   auto: "Automatycznie (online → offline)",
-  wandbox: "Online: g++ (Wandbox)",
   godbolt: "Online: g++ (Compiler Explorer)",
+  wandbox: "Online: g++ (Wandbox)",
   offline: "Offline: podstawy C++ (JSCPP)",
 };
+const ZNAK_CZEKA = "@@KONSOLA-CZEKA@@", ZNAK_WIERSZA = "@@KONSOLA-WIERSZ@@", PLIK_DODATKU = "konsola-strony.cpp";
+const DODATEK_CPP = String.raw`#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <iostream>
+#include <string>
+#include <ext/stdio_sync_filebuf.h>
+#include <sys/syscall.h>
+#include <sys/time.h>
+#include <unistd.h>
+// Dane: w pierwszym wierszu "start koniec" (sekundy, 0/1), dalej "ms tekst": co i kiedy wpisał uczeń.
+namespace {
+const long long S = 1000000000;
+std::string dane;
+size_t poz = 0, kon = 0;
+bool koniec = false;
+long long start = 0, pierwszy = 0, dodane = 0;      // czas w nanosekundach
+long long teraz() {
+  timespec t; syscall(SYS_clock_gettime, CLOCK_MONOTONIC, &t);
+  long long z = t.tv_sec * S + t.tv_nsec;
+  if (!pierwszy) pierwszy = z;
+  return start + dodane + z - pierwszy;
+}
+void znak(const char* z) {
+  std::cout.flush(); fflush(stdout);
+  if (write(1, z, strlen(z)) < 0) _exit(1);
+}
+ssize_t czytaj(void*, char* cel, size_t ile) {
+  if (poz == kon) {
+    if (poz >= dane.size()) {
+      if (koniec) return 0;
+      znak("${ZNAK_CZEKA}"); _exit(0);
+    }
+    long long brak = start + atoll(dane.c_str() + poz) * 1000000 - teraz();
+    if (brak > 0) dodane += brak;
+    poz = dane.find(' ', poz) + 1; kon = dane.find('\n', poz) + 1;
+  }
+  size_t n = kon - poz < ile ? kon - poz : ile;
+  memcpy(cel, dane.data() + poz, n); poz += n;
+  if (poz == kon) znak("${ZNAK_WIERSZA}");
+  return n;
+}
+struct Start {
+  Start() {
+    char b[4096]; ssize_t n;
+    while ((n = read(0, b, sizeof b)) > 0) dane.append(b, n);
+    char* reszta;
+    start = strtoll(dane.c_str(), &reszta, 10) * S; koniec = atoi(reszta);
+    poz = kon = dane.find('\n') + 1;
+    cookie_io_functions_t f = {czytaj, nullptr, nullptr, nullptr};
+    stdin = fopencookie(nullptr, "r", f);
+    static __gnu_cxx::stdio_sync_filebuf<char> bufor(stdin);
+    std::cin.rdbuf(&bufor);
+  }
+} uruchom;
+int spij(const timespec* t) { teraz(); dodane += t->tv_sec * S + t->tv_nsec; return 0; }
+}
+extern "C" {
+time_t time(time_t* t) noexcept { time_t w = teraz() / S; if (t) *t = w; return w; }
+int clock_gettime(clockid_t, timespec* t) noexcept { long long w = teraz(); t->tv_sec = w / S; t->tv_nsec = w % S; return 0; }
+int nanosleep(const timespec* t, timespec*) { return spij(t); }
+int clock_nanosleep(clockid_t, int, const timespec* t, timespec*) { return spij(t); }
+int usleep(useconds_t u) { timespec t = {(time_t)(u / 1000000), (long)(u % 1000000) * 1000}; return spij(&t); }
+unsigned sleep(unsigned s) { timespec t = {(time_t)s, 0}; return spij(&t); }
+bool _ZNSt8ios_base15sync_with_stdioEb(bool) { return true; }      // std::ios::sync_with_stdio: zostaje czytanie z konsoli
+unsigned _ZNSt13random_device9_M_getvalEv(void*) {                 // std::random_device
+  static unsigned long long x = start / S;
+  x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+  return x >> 32;
+}
+}
+`;
+const CZYTA_DANE = /\b(cin|getline|w?scanf|getchar|fgetc|getc|f?gets|stdin)\b/;
+const daneDlaCpp = we => we ? `${we.start} ${we.koniec ? 1 : 0}\n` + we.wiersze.map(w => `${w.ms} ${w.t}\n`).join("") : "";
+/* pozostałe pliki projektu (bez innych programów z main) i dodatek konsoli */
+function plikiDoKompilacji(glowny, pliki, we) {
+  const inne = [...pliki].filter(([p, w]) => p !== glowny && w.t !== undefined).map(([p, w]) => [p, w.t]);
+  const cpp = inne.filter(([p, t]) => /\.(cpp|cc|cxx)$/i.test(p) && !/\bint\s+main\s*\(/.test(t)).map(([p]) => p);
+  if (we) { inne.push([PLIK_DODATKU, DODATEK_CPP]); cpp.push(PLIK_DODATKU); }
+  return { inne, cpp };
+}
 const PODPOWIEDZI_CPP = [
   [/expected ['‘]?;['’]? before|expected ';'/, "Brakuje średnika ; na końcu poprzedniej instrukcji."],
   [/['‘](cout|cin|endl|string|vector)['’] was not declared|['‘](cout|cin|endl)['’] is not a member/, "Dopisz na górze #include <iostream> i using namespace std; (albo pisz std::cout)."],
@@ -12668,13 +12857,13 @@ const PODPOWIEDZI_CPP = [
   [/multiple definition of [`'‘]main/, "Kilka plików .cpp ma funkcję main – uruchamiaj je pojedynczo."],
   [/no match for ['‘]operator>>['’]|no match for ['‘]operator<<['’]/, "Sprawdź kierunek strzałek: cout << … oraz cin >> …"],
 ];
-function bezAnsi(s) { return String(s || "").replace(/\x1b\[[0-9;]*m/g, ""); }
+function bezAnsi(s) { return String(s || "").replace(/\x1b\[[0-9;]*[mK]/g, ""); }
 async function zTimeoutem(url, opcje, ms) {
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
   try { return await fetch(url, { ...opcje, signal: ac.signal }); } finally { clearTimeout(t); }
 }
 let wandboxKompilator = null;
-async function uruchomWandbox(glowny, pliki, wejscie) {
+async function uruchomWandbox(glowny, pliki, we) {
   if (!wandboxKompilator) {
     wandboxKompilator = "gcc-head";
     try {
@@ -12684,16 +12873,16 @@ async function uruchomWandbox(glowny, pliki, wejscie) {
       if (gcc.length) wandboxKompilator = gcc[0].name;
     } catch { /* zostaje gcc-head */ }
   }
-  const inne = [...pliki].filter(([p, w]) => p !== glowny && w.t !== undefined);
-  const dodatkoweCpp = inne.filter(([p, w]) => /\.(cpp|cc|cxx)$/i.test(p) && !/\bint\s+main\s*\(/.test(w.t)).map(([p]) => p);
+  const { inne, cpp } = plikiDoKompilacji(glowny, pliki, we);
   const body = {
-    compiler: wandboxKompilator, code: pliki.get(glowny).t, stdin: wejscie, save: false,
-    codes: inne.map(([p, w]) => ({ file: p, code: w.t })),
-    "compiler-option-raw": ["-std=c++17", "-O2", "-Wall", ...dodatkoweCpp].join("\n"),
+    compiler: wandboxKompilator, code: pliki.get(glowny).t, stdin: daneDlaCpp(we), save: false,
+    codes: inne.map(([p, t]) => ({ file: p, code: t })),
+    "compiler-option-raw": ["-std=c++17", "-O2", "-Wall", ...cpp].join("\n"),
   };
   const r = await zTimeoutem("https://wandbox.org/api/compile.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, 45000);
   if (!r.ok) throw new Error("Wandbox: HTTP " + r.status);
   const d = await r.json();
+  if (/^Error: OCI runtime/.test(d.program_error || "")) throw new Error("Wandbox: serwer przeciążony");
   const zamien = s => bezAnsi(s).replace(/prog\.cc/g, glowny);
   return {
     silnik: `g++ (${wandboxKompilator}, Wandbox)`,
@@ -12703,10 +12892,11 @@ async function uruchomWandbox(glowny, pliki, wejscie) {
     kod: d.status, sygnal: d.signal,
   };
 }
-async function uruchomGodbolt(glowny, pliki, wejscie) {
+async function uruchomGodbolt(glowny, pliki, we) {
+  const { inne, cpp } = plikiDoKompilacji(glowny, pliki, we);
   const body = {
-    source: pliki.get(glowny).t,
-    options: { userArguments: "-std=c++17 -O2 -Wall", executeParameters: { args: [], stdin: wejscie }, compilerOptions: { executorRequest: true }, filters: { execute: true }, tools: [], libraries: [] },
+    source: pliki.get(glowny).t, files: inne.map(([p, t]) => ({ filename: p, contents: t })),
+    options: { userArguments: ["-std=c++17 -O2 -Wall", ...cpp.map(p => `"${p}"`)].join(" "), executeParameters: { args: [], stdin: daneDlaCpp(we) }, compilerOptions: { executorRequest: true }, filters: { execute: true }, tools: [], libraries: [] },
     lang: "c++", allowStoreCodeDebug: false,
   };
   const r = await zTimeoutem("https://godbolt.org/api/compiler/g132/compile", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) }, 45000);
@@ -12715,12 +12905,14 @@ async function uruchomGodbolt(glowny, pliki, wejscie) {
   const txt = a => bezAnsi((a || []).map(x => x.text).join("\n")).replace(/<source>/g, glowny);
   const br = d.buildResult || {};
   const kompilacjaOk = (br.code === 0 || br.code === undefined) && d.didExecute !== false;
+  const bledy = txt(d.stderr), sygnal = bledy.match(/Program terminated with signal:? (SIG\w+)/);
   return {
     silnik: "g++ 13.2 (Compiler Explorer)",
-    bladKompilacji: kompilacjaOk ? "" : (txt(br.stderr) || txt(d.stderr) || "Błąd kompilacji"),
+    bladKompilacji: kompilacjaOk ? "" : (txt(br.stderr) || bledy || "Błąd kompilacji"),
     ostrzezenia: txt(br.stderr),
-    wyjscie: txt(d.stdout) + ((d.stdout || []).length ? "\n" : ""), bledy: kompilacjaOk ? txt(d.stderr) : "",
-    kod: kompilacjaOk ? d.code : undefined,
+    wyjscie: txt(d.stdout) + ((d.stdout || []).length ? "\n" : ""),
+    bledy: kompilacjaOk ? bledy.replace(/^(Killed - |Program terminated with signal).*$/gm, "").trim() : "",
+    kod: kompilacjaOk ? d.code : undefined, sygnal: sygnal && sygnal[1], zaDlugo: d.timedOut, zaDuzo: d.truncated,
   };
 }
 function wczytajJSCPP() {
@@ -12730,23 +12922,50 @@ function wczytajJSCPP() {
   const s = document.createElement("script"); s.textContent = src.textContent; document.head.appendChild(s);
   return window.JSCPP;
 }
-function uruchomOffline(glowny, pliki, wejscie) {
+/* dane dla JSCPP: udaje napis, a gdy się skończy, bierze następny wiersz od ucznia */
+class DaneOffline {
+  constructor(nastepny, t = "") { this.nastepny = nastepny; this.t = t; }
+  toString() {
+    while (!this.t) {
+      const w = this.nastepny();
+      if (w === null) break;
+      this.t = this.pomin ? w.trimStart() : w;
+    }
+    return this.t;
+  }
+  get length() { return this.toString().length; }
+  get 0() { return this.toString()[0]; }
+  charAt(i) { return this.toString().charAt(i); }
+  indexOf(x) { return this.toString().indexOf(x); }
+  substring(a) { const d = new DaneOffline(this.nastepny, this.toString().substring(a)); d.pomin = !this.t.trim(); return d; }      // pomin: >> opuszcza puste wiersze
+  substr(a, ile) { return ile === undefined ? this.substring(a) : this.toString().substr(a, ile); }
+}
+function uruchomOffline(glowny, pliki, we) {
   const JS = wczytajJSCPP();
   let kod = pliki.get(glowny).t.replace(/\bstd::/g, "");
   if (!/using\s+namespace\s+std\s*;/.test(kod)) kod = kod.replace(/((?:^\s*#include[^\n]*\n)+)/m, "$1using namespace std;\n");
-  let wyjscie = "";
+  let wyjscie = "", nr = 0, czeka = false;
+  const silnik = "JSCPP (offline)";
+  const nastepny = () => {
+    if (we && nr < we.wiersze.length) { wyjscie += ZNAK_WIERSZA; return we.wiersze[nr++].t + "\n"; }
+    if (!we || we.koniec) return null;
+    czeka = true; throw new Error("czeka na dane");
+  };
+  const zegar = Date.now, t0 = zegar();
+  if (we) Date.now = () => we.start * 1000 + zegar() - t0;      // te same liczby losowe przy każdym uruchomieniu
   try {
-    const kodWyj = JS.run(kod, wejscie, { stdio: { write: s => { wyjscie += s; } }, maxTimeout: 5000, unsigned_overflow: "warn" });
-    return { silnik: "JSCPP (offline)", wyjscie, kod: kodWyj };
+    const kodWyj = JS.run(kod, "", { stdio: { drain: () => new DaneOffline(nastepny), write: s => { wyjscie += s; } }, maxTimeout: 5000, unsigned_overflow: "warn" });
+    return { silnik, wyjscie, kod: kodWyj };
   } catch (e) {
+    if (czeka) return { silnik, wyjscie: wyjscie + ZNAK_CZEKA };
     let m = String(e.message || e);
     const lib = m.match(/cannot find library: (\S+)/);
     if (lib) m = `Tryb offline nie obsługuje biblioteki <${lib[1]}>. Ten program uruchomisz kompilatorem online.`;
-    else if (/Time limit exceeded/.test(m)) m = "Program działał za długo (ponad 5 s) – może pętla nigdy się nie kończy?";
-    else if (/overflow of NaN/.test(m)) m = "Program próbował wczytać liczbę (cin), ale zabrakło danych wejściowych.";
+    else if (/Time limit exceeded/.test(m)) return { silnik, wyjscie, zaDlugo: true };
+    else if (/overflow of NaN|input format mismatch/.test(m)) m = "Program czekał na liczbę (cin), a dostał coś innego.";
     else if (/Parsing Failure/.test(m)) m = "Błąd składni (albo konstrukcja, której tryb offline nie zna):\n" + m.replace(/^ERROR: Parsing Failure:\n?/, "").split("\n").slice(0, 3).join("\n");
-    return { silnik: "JSCPP (offline)", wyjscie, bledy: m, kod: 1, bladOffline: true };
-  }
+    return { silnik, wyjscie, bledy: m, kod: 1, bladOffline: true };
+  } finally { Date.now = zegar; }
 }
 
 class PrzestrzenCpp extends Przestrzen {
@@ -12754,83 +12973,98 @@ class PrzestrzenCpp extends Przestrzen {
     return `<div class="out-bar"><span class="lbl">Wynik</span>
       ${TRYB_NAUCZYCIELA ? `<select data-r="silnik" title="Czym uruchamiać program">${Object.entries(SILNIKI_CPP).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>` : ""}
       <span class="status" style="color:var(--muted)"></span><span style="flex:1"></span>
-      <button class="btn sm" data-a="czysc">Wyczyść</button></div>
-      <details class="stdin-box"><summary>Dane wejściowe dla cin (wpisz przed uruchomieniem)</summary><textarea spellcheck="false" placeholder="np.  5 7"></textarea></details>
-      <pre class="console"></pre>`;
+      <button class="btn sm" data-a="czysc">Wyczyść wynik</button></div>
+      <pre class="console" role="log" aria-label="Wynik programu"></pre>`;
   }
   initWynik() {
     const o = this.el.out;
     this.kons = new Konsola($(".console", o));
     this.status = $(".status", o);
-    this.box = $(".stdin-box", o);
-    this.stdin = $("textarea", this.box);
     // wybór kompilatora widzi tylko nauczyciel; uczeń ma zawsze „Automatycznie”
     this.silnik = $('[data-r="silnik"]', o) || { value: "auto" };
     if (this.silnik.addEventListener) {
       this.silnik.value = this.stan.silnik || "auto";
       this.silnik.addEventListener("change", () => { this.stan.silnik = this.silnik.value; this.zapisz(); });
     }
-    this.stdin.value = this.stan.stdin || "";
-    if (this.stdin.value) this.box.open = true;
-    this.stdin.addEventListener("input", () => { this.stan.stdin = this.stdin.value; this.zapisz(); });
-    this.kons.linia("Kliknij Uruchom. Jeśli program używa cin – wpisz dane w polu powyżej.", "dim");
+    this.poResecie();
   }
   akcja(a, b) { if (a === "czysc") return this.kons.czysc(); return super.akcja(a, b); }
+  poResecie() { if (this.trwa) return this.zatrzymaj(true); this.kons.czysc(); this.kons.linia("Kliknij Uruchom.", "dim"); }
+  /* kompiluje i uruchamia program raz; we: co uczeń wpisał do tej pory (null, gdy program nic nie wczytuje) */
+  async wykonaj(glowny, pliki, we, bieg) {
+    const tryb = this.silnik.value, uwagi = [];
+    const kolejka = tryb === "auto" ? ["godbolt", "wandbox", "offline"].sort((a, b) => (b === this.ostatniDzialajacy) - (a === this.ostatniDzialajacy)) : [tryb];
+    for (const s of kolejka) {
+      if (bieg.stop) break;
+      try {
+        const w = await { godbolt: uruchomGodbolt, wandbox: uruchomWandbox, offline: uruchomOffline }[s](glowny, pliki, we);
+        if (tryb === "auto" && s !== "offline") this.ostatniDzialajacy = s;
+        return w;
+      } catch (e) { uwagi.push(`(${SILNIKI_CPP[s]} – niedostępny: ${e.name === "AbortError" ? "przekroczono czas" : e.message})`); }
+    }
+    return { uwagi };
+  }
   async uruchom() {
-    if (this.trwa) return;
+    if (this.trwa) return this.zatrzymaj();
     const glowny = /^(cpp|cc|cxx|c)$/.test(rozszerzenie(this.aktywny || "")) ? this.aktywny : this.domyslnyPlik();
     if (!glowny || !this.pliki.get(glowny) || this.pliki.get(glowny).t === undefined) return toast("Otwórz plik .cpp, który chcesz uruchomić.", "warn");
     this.pokazOkno("wynik", true);
-    const kod = this.pliki.get(glowny).t;
-    let wejscie = this.stdin.value;
-    if (!wejscie.trim() && /\bcin\s*>>/.test(kod)) {
-      const odp = prompt("Program wczytuje dane (cin).\nWpisz je tutaj (kilka wartości oddziel spacjami):", "");
-      if (odp === null) return;
-      wejscie = odp;
-    }
-    if (wejscie && !wejscie.endsWith("\n")) wejscie += "\n";
-    this.trwa = true; this.przyciskUruchom(false);
-    const k = this.kons; k.czysc();
-    k.linia(`Kompiluję ${glowny}…`, "dim");
+    const k = this.kons, tryb = this.tryb, bieg = this.nowyBieg(), start = Date.now();
+    this.trwa = true; this.przyciskUruchom("stop");
+    k.czysc(); k.linia(`Kompiluję ${glowny}…`, "dim");
     this.status.textContent = "kompilacja…";
-    const tryb = this.silnik.value;
-    const kolejka = tryb === "auto" ? (this.ostatniDzialajacy ? [this.ostatniDzialajacy, ...["wandbox", "godbolt", "offline"].filter(x => x !== this.ostatniDzialajacy)] : ["wandbox", "godbolt", "offline"]) : [tryb];
-    const t0 = performance.now();
-    let w = null;
+    const pliki = new Map([...this.pliki].map(([p, w]) => [p, { ...w }]));      // uczeń może poprawiać kod, gdy program czeka
+    const zrodla = [...pliki].filter(([p, w]) => /\.(cpp|cc|cxx|c|h|hpp)$/i.test(p) && w.t !== undefined).map(([, w]) => w.t).join("\n");
+    const we = CZYTA_DANE.test(zrodla) ? { start: Math.floor(start / 1000), wiersze: [], koniec: false } : null;
+    // while (cin >> x) czyta aż do końca danych, więc uczeń musi wiedzieć, jak go podać
+    const doKonca = /while\s*\(\s*(cin\s*(>>\s*\w+(\[\w+\])?\s*)+|getline\s*\([^()]*\)\s*)\)/.test(zrodla);
+    let pokazane = 0, odbite = 0;      // ile części wyniku i ile wierszy ucznia jest już w konsoli
     try {
-      for (const s of kolejka) {
-        try {
-          if (s === "wandbox") w = await uruchomWandbox(glowny, this.pliki, wejscie);
-          else if (s === "godbolt") w = await uruchomGodbolt(glowny, this.pliki, wejscie);
-          else {
-            w = uruchomOffline(glowny, this.pliki, wejscie);
-          }
-          if (tryb === "auto" && s !== "offline") this.ostatniDzialajacy = s;
-          break;
-        } catch (e) {
-          k.linia(`(${SILNIKI_CPP[s]} – niedostępny: ${e.name === "AbortError" ? "przekroczono czas" : e.message})`, "dim");
+      for (;;) {
+        const t0 = performance.now();
+        const w = await Promise.race([this.wykonaj(glowny, pliki, we, bieg), bieg.przerwany]);
+        if (bieg.stop) { k.linia("Program zatrzymany.", "dim"); return; }
+        if (w.uwagi) { for (const u of w.uwagi) k.linia(u, "dim"); k.linia("Nie udało się uruchomić programu. Sprawdź internet.", "err"); return; }
+        if (!pokazane) {
+          k.czysc();
+          k.linia(`${glowny} · ${w.silnik}`, "dim");
+          if (this.silnik.value === "auto" && w.silnik.startsWith("JSCPP")) k.linia("Brak połączenia z kompilatorem online – tryb offline (podstawy C++: iostream, cmath, pętle, tablice, funkcje).", "info");
         }
-      }
-      if (!w) { k.linia("Nie udało się uruchomić programu.", "err"); return; }
-      k.czysc();
-      k.linia(`${glowny} · ${w.silnik}`, "dim");
-      if (tryb === "auto" && w.silnik.startsWith("JSCPP")) k.linia("Brak połączenia z kompilatorem online – tryb offline (podstawy C++: iostream, cmath, pętle, tablice, funkcje).", "info");
-      if (w.bladKompilacji) {
-        k.linia("Błąd kompilacji:\n", "err");
-        k.linia(w.bladKompilacji.trim(), "err");
-        const p = PODPOWIEDZI_CPP.find(([re]) => re.test(w.bladKompilacji));
-        if (p) k.linia("\n" + p[1], "warn");
+        if (w.bladKompilacji) {
+          k.linia("Błąd kompilacji:\n", "err");
+          k.linia(w.bladKompilacji.trim(), "err");
+          const p = PODPOWIEDZI_CPP.find(([re]) => re.test(w.bladKompilacji));
+          if (p) k.linia("\n" + p[1], "warn");
+          return;
+        }
+        if (!pokazane && w.ostrzezenia && w.ostrzezenia.trim()) k.linia("Ostrzeżenia kompilatora:\n" + w.ostrzezenia.trim() + "\n", "warn");
+        // wynik jest zawsze od początku programu: dopisujemy tylko nowe części, każdą po wierszu, który wpisał uczeń
+        const [wynik, czeka] = String(w.wyjscie || "").split(ZNAK_CZEKA), czesci = wynik.split(ZNAK_WIERSZA);
+        for (; pokazane < czesci.length; pokazane++) {
+          if (pokazane > odbite) { k.pisz(we.wiersze[pokazane - 1].t + "\n", "in"); odbite = pokazane; }
+          k.pisz(czesci[pokazane]);
+        }
+        if (czeka !== undefined) {
+          let wpis = await this.czekajNaWpis("Wpisz odpowiedź i naciśnij Enter" + (doKonca ? ". Koniec danych: Ctrl+D" : ""));
+          if (typeof wpis === "string") { k.pisz(wpis + "\n", "in"); odbite = we.wiersze.length + 1; }
+          for (; ; wpis = k.zapas.shift()) {      // razem z tym, co uczeń wpisał albo wkleił na zapas
+            if (wpis === null) we.koniec = true; else if (wpis !== undefined) we.wiersze.push({ t: wpis, ms: Date.now() - start });
+            if (we.koniec || !k.zapas.length) break;
+          }
+          this.status.textContent = "program działa…";
+          continue;
+        }
+        if (w.bledy) k.linia(w.bledy, "err");
+        if (w.bladOffline && this.silnik.value === "offline") k.linia("Spróbuj trybu „Automatycznie” albo „Online” – pełny kompilator g++.", "warn");
+        if (w.zaDlugo || w.zaDuzo) return k.linia(`Program ${w.zaDlugo ? "działał za długo" : "wypisał za dużo"}, więc został zatrzymany. Sprawdź, czy pętla kiedyś się kończy.`, "warn");
+        const kodW = w.kod === undefined || w.kod === null ? "?" : w.kod;
+        k.linia(`\n— program zakończony${w.sygnal ? " sygnałem " + w.sygnal : ", kod " + kodW} · ${((performance.now() - t0) / 1000).toFixed(2)} s —`, String(kodW) === "0" ? "dim" : "warn");
         return;
       }
-      if (w.ostrzezenia && w.ostrzezenia.trim()) k.linia("Ostrzeżenia kompilatora:\n" + w.ostrzezenia.trim() + "\n", "warn");
-      if (wejscie.trim()) k.linia("wejście: " + wejscie.trim().replace(/\n/g, " ⏎ "), "in");
-      k.pisz(w.wyjscie || "");
-      if (w.bledy) k.linia(w.bledy, "err");
-      if (w.bladOffline && tryb === "offline") k.linia("Spróbuj trybu „Automatycznie” albo „Online” – pełny kompilator g++.", "warn");
-      const kodW = w.kod === undefined || w.kod === null ? "?" : w.kod;
-      k.linia(`\n— program zakończony${w.sygnal ? " sygnałem " + w.sygnal : ", kod " + kodW} · ${((performance.now() - t0) / 1000).toFixed(2)} s —`, String(kodW) === "0" ? "dim" : "warn");
     } finally {
+      k.koniecWpisu();
       this.trwa = false; this.przyciskUruchom(true); this.status.textContent = "";
+      if (tryb !== this.tryb) this.poResecie();
     }
   }
 }
@@ -14583,6 +14817,7 @@ function pomoc() {
     html ? ["Jak dodać zdjęcie?", "Kliknij <b>Wgraj plik</b>. Potem kliknij zdjęcie na liście plików i <b>Kopiuj kod obrazka</b>."]
       : sql ? ["Jak uruchomić zapytania?", "Kliknij <b>Uruchom</b> albo naciśnij <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Każde zapytanie kończy się średnikiem <b>;</b>"]
       : ["Jak uruchomić program?", "Kliknij <b>Uruchom</b> albo naciśnij <kbd>Ctrl</kbd>+<kbd>Enter</kbd>."],
+    ...(html || sql ? [] : [["Program o coś pyta?", "Wpisz odpowiedź w oknie <b>Wynik</b>, zaraz za pytaniem, i naciśnij <kbd>Enter</kbd>."]]),
     sql ? ["Gdzie są tabele?", "Każdy plik .csv na liście plików to tabela. <b>Schemat</b> pokazuje tabele i relacje, a <b>Dane</b> – wiersze tabeli. Nową tabelę zrobisz przyciskiem <b>Nowa tabela</b>."]
       : ["Jak zrobić folder?", "Kliknij <b>Nowy folder</b>. Plik przeniesiesz do niego przyciskiem <b>Przenieś</b>."],
     ["Za małe litery?", "Kliknij <b>Przybliż</b> pod tym oknem. Możesz też przytrzymać <kbd>Ctrl</kbd> i kręcić kółkiem myszy."],
